@@ -1,0 +1,19 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.caja {
+    width: 200px;
+    height: 200px;
+    font-size: 40px;
+    background-color: gray;
+    margin: 20px;
+}
+
+.posicionada {
+    background-color: green;
+    position: fixed;
+    top: 0%;
+    right: 0%;
+}
