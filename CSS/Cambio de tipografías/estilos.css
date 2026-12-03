@@ -1,0 +1,396 @@
+/* ==========================================================================
+   PRÁCTICA: CAMBIO DE TIPOGRAFÍAS
+   Objetivo: maquetar un cuaderno antiguo (hoja arrugada, marco de cuero,
+   hebilla fija y esquina rota) donde cada capítulo vive en una caja.
+   Las cajas se acomodan con Flexbox y cada una usa una tipografía
+   escrita a mano diferente.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 20px;      /* ancho del marco de cuero */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior para que el texto no quede debajo del marco ni de la hebilla */
+    padding: 60px 110px 60px 60px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   La hebilla también es un contenedor flex: alinea la argolla y la correa
+   en una fila y las centra verticalmente.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: row-reverse;   /* la correa sale del borde y la argolla queda adentro */
+    align-items: center;
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.correa {
+    width: 90px;
+    height: 34px;
+    background: linear-gradient(#6b4220, #4a2c14 50%, #2e1a0b);
+    border: 2px dashed rgba(214, 165, 85, 0.7);
+    border-right: none;
+    border-radius: 18px 0 0 18px;
+}
+
+.argolla {
+    width: 30px;
+    height: 54px;
+    margin-right: -12px;           /* se encima un poco sobre la correa */
+    border: 7px solid var(--dorado);
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px #7a5212, 0 0 0 1px #7a5212;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 130px;
+    height: 130px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO
+   -------------------------------------------------------------------------- */
+.encabezado {
+    max-width: 900px;
+    margin: 0 auto 40px;
+}
+
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Caveat", cursive;
+    font-size: 78px;
+    line-height: 1;
+}
+
+.subtitulo {
+    font-family: "Kalam", cursive;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.introduccion {
+    font-size: 21px;
+    max-width: 720px;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTENEDOR PADRE (FLEXBOX)
+   display: flex        convierte a .capitulos en contenedor flex
+   flex-flow            junta flex-direction (row) y flex-wrap (wrap)
+   justify-content      reparte las cajas en el eje horizontal
+   align-items: stretch hace que las cajas de una misma fila midan lo mismo de alto
+   gap                  separación entre cajas (sin usar margin)
+   -------------------------------------------------------------------------- */
+.capitulos {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 34px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   CAJAS (ELEMENTOS FLEX)
+   flex: 1 1 320px significa:
+   - flex-grow 1    la caja puede crecer para llenar el espacio libre
+   - flex-shrink 1  la caja puede encogerse si falta espacio
+   - flex-basis     tamaño ideal de 320px antes de crecer o encogerse
+   Cada caja es, a su vez, un contenedor flex en columna para ordenar su
+   contenido de arriba hacia abajo.
+   -------------------------------------------------------------------------- */
+.caja {
+    flex: 1 1 320px;
+    max-width: 560px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 26px 24px 18px;
+    background-color: var(--papel-claro);
+    border: 2px solid var(--tinta);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;   /* borde chueco, como dibujado a mano */
+    box-shadow: 4px 6px 0 rgba(30, 20, 12, 0.35);
+    position: relative;
+    transform: rotate(-0.6deg);
+}
+
+/* Las cajas pares se inclinan hacia el otro lado (pseudo-clase :nth-child) */
+.caja:nth-child(even) {
+    transform: rotate(0.7deg);
+}
+
+/* Cinta adhesiva arriba de cada caja */
+.caja::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 110px;
+    height: 28px;
+    background-color: rgba(240, 225, 170, 0.8);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+/* Caja ancha: su flex-basis es 100%, así ocupa una fila completa */
+.caja-ancha {
+    flex-basis: 100%;
+    max-width: 1120px;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTENIDO DE LAS CAJAS
+   -------------------------------------------------------------------------- */
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    color: var(--tinta-roja);
+}
+
+.caja h2 {
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.mini-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    color: var(--tinta-roja);
+}
+
+.caja ul {
+    padding-left: 22px;
+}
+
+.caja li::marker {
+    color: var(--tinta-roja);
+}
+
+blockquote {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    line-height: 1.15;
+    padding-left: 14px;
+    border-left: 4px solid var(--tinta-roja);
+}
+
+/* Etiqueta con el nombre de la tipografía.
+   margin-top: auto la empuja al fondo de la caja (truco de flexbox en columna)
+   y align-self: flex-end la manda a la derecha solo a ella. */
+.fuente {
+    margin-top: auto;
+    align-self: flex-end;
+    font-size: 15px;
+    padding: 2px 10px;
+    border: 1.5px dashed var(--tinta);
+    border-radius: 12px;
+}
+
+
+/* --------------------------------------------------------------------------
+   TABLA DEL CAPÍTULO 8
+   -------------------------------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    text-align: left;
+    color: var(--tinta-roja);
+    border-bottom: 2px solid var(--tinta);
+    padding: 6px 8px;
+}
+
+td {
+    padding: 8px;
+    border-bottom: 1.5px dashed rgba(30, 20, 12, 0.45);
+    vertical-align: top;
+}
+
+td:first-child {
+    font-weight: bold;
+    width: 45%;
+}
+
+
+/* --------------------------------------------------------------------------
+   CAMBIO DE TIPOGRAFÍAS
+   Cada clase cambia la letra de los títulos de una caja.
+   El segundo valor (cursive) es el respaldo si la fuente no carga.
+   -------------------------------------------------------------------------- */
+.tipo-caveat h2      { font-family: "Caveat", cursive; font-size: 40px; }
+.tipo-kalam h2       { font-family: "Kalam", cursive; }
+.tipo-indie h2       { font-family: "Indie Flower", cursive; }
+.tipo-shadows h2     { font-family: "Shadows Into Light", cursive; font-weight: bold; }
+.tipo-gloria h2      { font-family: "Gloria Hallelujah", cursive; font-size: 28px; }
+.tipo-architects h2  { font-family: "Architects Daughter", cursive; font-size: 30px; }
+.tipo-gochi h2       { font-family: "Gochi Hand", cursive; }
+.tipo-handlee h2     { font-family: "Handlee", cursive; }
+.tipo-covered h2     { font-family: "Covered By Your Grace", cursive; font-size: 38px; }
+.tipo-nanum h2       { font-family: "Nanum Pen Script", cursive; font-size: 44px; }
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    max-width: 900px;
+    margin: 50px auto 0;
+    text-align: center;
+    font-size: 17px;
+}
+
+.pie p {
+    margin-bottom: 8px;
+}
+
+.pie a {
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   PANTALLAS PEQUEÑAS (CELULAR)
+   @media aplica estas reglas solo cuando la ventana mide 600px o menos.
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    :root {
+        --grosor-marco: 12px;
+    }
+
+    body {
+        padding: 34px 54px 40px 26px;
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 54px;
+    }
+
+    .correa {
+        width: 46px;
+        height: 26px;
+    }
+
+    .argolla {
+        width: 22px;
+        height: 40px;
+        border-width: 5px;
+    }
+
+    .esquina-rota {
+        width: 80px;
+        height: 80px;
+    }
+
+    /* En celular las cajas ya no se inclinan */
+    .caja,
+    .caja:nth-child(even) {
+        transform: none;
+    }
+}
