@@ -86,8 +86,8 @@ body {
 
 /* --------------------------------------------------------------------------
    HEBILLA (siempre visible a la mitad del borde derecho)
-   La hebilla también es un contenedor flex: alinea la argolla y la correa
-   en una fila y las centra verticalmente.
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
    top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
    -------------------------------------------------------------------------- */
 .hebilla {
@@ -95,30 +95,16 @@ body {
     top: 50%;
     right: 0;
     transform: translateY(-50%);
-    display: flex;
-    flex-direction: row-reverse;   /* la correa sale del borde y la argolla queda adentro */
-    align-items: center;
+    width: 120px;
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
     z-index: 11;
     filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
 }
 
-.correa {
-    width: 90px;
-    height: 34px;
-    background: linear-gradient(#6b4220, #4a2c14 50%, #2e1a0b);
-    border: 2px dashed rgba(214, 165, 85, 0.7);
-    border-right: none;
-    border-radius: 18px 0 0 18px;
-}
-
-.argolla {
-    width: 30px;
-    height: 54px;
-    margin-right: -12px;           /* se encima un poco sobre la correa */
-    border: 7px solid var(--dorado);
-    border-radius: 6px;
-    background: transparent;
-    box-shadow: inset 0 0 0 1px #7a5212, 0 0 0 1px #7a5212;
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 
@@ -372,15 +358,8 @@ td:first-child {
         font-size: 54px;
     }
 
-    .correa {
-        width: 46px;
-        height: 26px;
-    }
-
-    .argolla {
-        width: 22px;
-        height: 40px;
-        border-width: 5px;
+    .hebilla {
+        width: 70px;
     }
 
     .esquina-rota {
