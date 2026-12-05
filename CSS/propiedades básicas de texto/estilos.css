@@ -1,0 +1,667 @@
+/* ==========================================================================
+   PRÁCTICA: PROPIEDADES DE TEXTO Y COLOR
+   Objetivo: maquetar la investigación de Copito de Nieve como un cuaderno
+   antiguo, con las cajas de los capítulos en horizontal (una sola fila con
+   scroll) y un ejemplo de propiedad de texto o color en cada caja.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 20px;      /* ancho del marco de cuero */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior para que el texto no quede debajo del marco ni de la hebilla */
+    padding: 60px 110px 60px 60px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 120px;
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 130px;
+    height: 130px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO EN HORIZONTAL
+   display: flex pone el texto y la foto lado a lado.
+   align-items: center los alinea al centro en vertical.
+   -------------------------------------------------------------------------- */
+.encabezado {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+}
+
+.encabezado-texto {
+    flex: 1 1 380px;
+}
+
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Caveat", cursive;
+    font-size: 84px;
+    line-height: 1;
+}
+
+.subtitulo {
+    font-family: "Kalam", cursive;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.introduccion {
+    font-size: 21px;
+}
+
+/* Foto pegada con cinta */
+.foto {
+    flex: 1 1 380px;
+    max-width: 540px;
+    background-color: #f6ecd2;
+    padding: 12px 12px 8px;
+    box-shadow: 0 12px 22px rgba(60, 30, 5, 0.4);
+    transform: rotate(2deg);
+    position: relative;
+}
+
+.foto::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 120px;
+    height: 30px;
+    background-color: rgba(240, 225, 170, 0.8);
+    transform: translateX(-50%) rotate(-4deg);
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: sepia(0.3);              /* tono antiguo */
+}
+
+.foto figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    text-align: center;
+    padding-top: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   LÍNEA DE TIEMPO (otro contenedor flex en fila)
+   justify-content: space-between reparte las fechas a lo ancho.
+   -------------------------------------------------------------------------- */
+.linea-tiempo {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto 26px;
+    padding-top: 14px;
+    border-top: 3px solid var(--tinta);
+}
+
+.fecha {
+    flex: 1 1 140px;
+    font-size: 16px;
+}
+
+.fecha span {
+    display: block;
+    font-family: "Caveat", cursive;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--tinta-roja);
+    line-height: 1;
+}
+
+.pista {
+    max-width: 1200px;
+    margin: 0 auto 10px;
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    text-align: right;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTENEDOR PADRE EN HORIZONTAL (FLEXBOX)
+   flex-flow: row nowrap   todas las cajas en UNA sola fila, sin saltar de línea
+   overflow-x: auto        si no caben, aparece una barra para desplazarse
+   scroll-snap-type        al soltar el scroll, se "imanta" al inicio de una caja
+   align-items: stretch    todas las cajas miden lo mismo de alto
+   -------------------------------------------------------------------------- */
+.capitulos {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--tinta-roja) rgba(30, 20, 12, 0.15);   /* color de la barra de scroll */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 46px 14px 30px;     /* espacio arriba para clips, chinches y cordones */
+}
+
+
+/* --------------------------------------------------------------------------
+   CAJAS (ELEMENTOS FLEX)
+   flex: 0 0 360px significa:
+   - flex-grow 0    no crece
+   - flex-shrink 0  no se encoge (por eso las cajas se quedan en fila)
+   - flex-basis     cada caja mide 360px de ancho
+   scroll-snap-align: start indica dónde se "imanta" cada caja.
+   -------------------------------------------------------------------------- */
+.caja {
+    flex: 0 0 360px;
+    scroll-snap-align: start;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 26px 22px 18px;
+    background-color: var(--papel-claro);
+    border: 2px solid var(--tinta);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 4px 6px 0 rgba(30, 20, 12, 0.35);
+    position: relative;
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    color: var(--tinta-roja);
+}
+
+.caja h2 {
+    font-family: "Kalam", cursive;
+    font-size: 28px;
+    line-height: 1.15;
+}
+
+blockquote {
+    font-family: "Caveat", cursive;
+    font-size: 25px;
+    line-height: 1.15;
+    padding-left: 12px;
+    border-left: 4px solid var(--tinta-roja);
+}
+
+/* Fichas de "Dato sorprendente", "Mito vs. realidad", etc. */
+.ficha {
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 1.5px dashed var(--tinta);
+    border-radius: 10px;
+}
+
+/* Etiqueta con la propiedad que se practica en la caja.
+   margin-top: auto la empuja al fondo de la caja. */
+.propiedad {
+    margin-top: auto;
+    align-self: flex-start;
+    font-family: "Courier New", monospace;   /* letra de código para distinguirla */
+    font-size: 13px;
+    padding: 3px 10px;
+    color: #f1e2b6;
+    background-color: var(--tinta);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESTILOS DE CUADERNO DE CAMPO (UNO DISTINTO POR CAJA)
+   Cada clase cambia el papel y la forma en que la nota está "pegada".
+   ::before y ::after son pseudo-elementos: cajas extra que el CSS dibuja
+   sin escribir más HTML. Necesitan content: "" para aparecer.
+   -------------------------------------------------------------------------- */
+
+/* 1. Cinta adhesiva arriba */
+.estilo-cinta {
+    transform: rotate(-1deg);
+}
+
+.estilo-cinta::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 100px;
+    height: 26px;
+    background-color: rgba(240, 225, 170, 0.85);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+/* 2. Clip de metal: dos óvalos con borde, uno dentro del otro */
+.estilo-clip {
+    transform: rotate(0.8deg);
+}
+
+.estilo-clip::before,
+.estilo-clip::after {
+    content: "";
+    position: absolute;
+    border: 3px solid #8c8c8c;
+    border-radius: 12px;
+}
+
+.estilo-clip::before {
+    top: -26px;
+    right: 40px;
+    width: 22px;
+    height: 64px;
+}
+
+.estilo-clip::after {
+    top: -16px;
+    right: 46px;
+    width: 10px;
+    height: 46px;
+}
+
+/* 3. Ficha bibliográfica: renglones azules y margen rojo.
+   repeating-linear-gradient repite una línea cada 28px. */
+.estilo-ficha {
+    background-color: #fbf6e6;
+    background-image:
+        linear-gradient(90deg, transparent 38px, rgba(200, 60, 50, 0.6) 38px, rgba(200, 60, 50, 0.6) 40px, transparent 40px),
+        repeating-linear-gradient(transparent 0 27px, rgba(70, 110, 170, 0.35) 27px 28px);
+    border: none;
+    border-radius: 2px;
+    padding-left: 54px;
+    transform: rotate(-0.5deg);
+}
+
+/* 4. Hoja arrancada de un cuaderno de espiral: agujeros a la izquierda.
+   radial-gradient dibuja un círculo y background-repeat lo repite hacia abajo. */
+.estilo-espiral {
+    padding-left: 46px;
+    border-radius: 4px;
+    transform: rotate(1deg);
+}
+
+.estilo-espiral::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: 10px;
+    width: 18px;
+    background-image: radial-gradient(circle, var(--papel) 5px, var(--tinta) 6px, transparent 7px);
+    background-size: 18px 30px;
+    background-repeat: repeat-y;
+}
+
+/* 5. Esquinas de álbum de fotos: dos triángulos oscuros con clip-path */
+.estilo-esquinas {
+    border-radius: 3px;
+    transform: rotate(-0.8deg);
+}
+
+.estilo-esquinas::before,
+.estilo-esquinas::after {
+    content: "";
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background-color: var(--cuero);
+}
+
+.estilo-esquinas::before {
+    top: -6px;
+    left: -6px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.estilo-esquinas::after {
+    bottom: -6px;
+    right: -6px;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* 6. Nota adhesiva amarilla */
+.estilo-postit {
+    background-color: #f7e27a;
+    border: none;
+    border-radius: 0 0 4px 30px / 0 0 4px 12px;
+    box-shadow: 2px 10px 12px -4px rgba(30, 20, 12, 0.45);
+    transform: rotate(1.5deg);
+}
+
+/* 7. Papel cuadriculado: dos degradados, uno horizontal y uno vertical */
+.estilo-cuadricula {
+    background-color: #f8f3e2;
+    background-image:
+        linear-gradient(rgba(70, 110, 170, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 110, 170, 0.18) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-radius: 2px;
+    transform: rotate(-1.2deg);
+}
+
+/* 8. Esquina doblada arriba a la derecha */
+.estilo-doblez {
+    border-radius: 3px;
+    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+    transform: rotate(0.6deg);
+}
+
+.estilo-doblez::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(225deg, transparent 50%, #c9a45e 50%, #e8d39e 100%);
+    box-shadow: -2px 2px 4px rgba(30, 20, 12, 0.3);
+}
+
+/* 9. Chinche roja clavada al centro */
+.estilo-chinche {
+    transform: rotate(-1.5deg);
+}
+
+.estilo-chinche::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f07a6a, #a3241a 60%, #5e120c);
+    box-shadow: 2px 4px 4px rgba(30, 20, 12, 0.4);
+    transform: translateX(-50%);
+}
+
+/* 10. Etiqueta de museo con ojal y cordón */
+.estilo-etiqueta {
+    background-color: #efe0b6;
+    border-radius: 30px 6px 6px 6px;
+    transform: rotate(1deg);
+}
+
+.estilo-etiqueta::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--papel);
+    border: 3px solid var(--tinta);
+}
+
+.estilo-etiqueta::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 24px;
+    width: 3px;
+    height: 58px;
+    background-color: #8a6a3c;
+    transform: rotate(-12deg);
+}
+
+
+/* --------------------------------------------------------------------------
+   PROPIEDADES DE TEXTO Y COLOR (UNA POR CAJA)
+   -------------------------------------------------------------------------- */
+
+/* 1. font-size y font-weight: tamaño y grosor de la letra */
+.prop-1 h2 {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* 2. font-style y color en hexadecimal (#RRGGBB) */
+.prop-2 h2 {
+    font-style: italic;
+    color: #2f5d8a;
+}
+
+/* 3. text-transform y letter-spacing: mayúsculas y espacio entre letras */
+.prop-3 h2 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 24px;
+}
+
+/* 4. text-decoration: subrayado ondulado y de color */
+.prop-4 h2 {
+    text-decoration: underline wavy var(--tinta-roja);
+    text-underline-offset: 6px;
+}
+
+.subrayado {
+    text-decoration: underline;
+    text-decoration-color: var(--tinta-roja);
+    text-decoration-thickness: 2px;
+}
+
+/* 5. text-align y line-height: alineación y altura de línea */
+.prop-5 h2 {
+    text-align: center;
+}
+
+.prop-5 p {
+    line-height: 1.9;
+}
+
+/* 6. text-indent y word-spacing: sangría y espacio entre palabras */
+.prop-6 p {
+    text-indent: 28px;
+}
+
+.prop-6 h2 {
+    word-spacing: 10px;
+}
+
+/* 7. text-shadow y color en rgba (rojo, verde, azul, transparencia) */
+.prop-7 h2 {
+    color: rgba(138, 47, 23, 0.9);
+    text-shadow: 2px 2px 0 rgba(30, 20, 12, 0.25);
+}
+
+/* 8. color en hsl (tono, saturación, luminosidad) y background-color */
+.prop-8 h2 {
+    color: hsl(150, 45%, 25%);
+}
+
+mark {
+    background-color: hsl(45, 90%, 65%);
+    color: var(--tinta);
+    padding: 0 4px;
+}
+
+/* 9. font-variant y opacity: versalitas y transparencia */
+.prop-9 h2 {
+    font-variant: small-caps;
+}
+
+.prop-9 .ficha {
+    opacity: 0.8;
+}
+
+/* 10. text-align: justify y color con nombre */
+.prop-10 h2 {
+    color: darkred;
+}
+
+.prop-10 p {
+    text-align: justify;
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    max-width: 900px;
+    margin: 40px auto 0;
+    text-align: center;
+    font-size: 17px;
+}
+
+.pie p {
+    margin-bottom: 8px;
+}
+
+.pie a {
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   PANTALLAS PEQUEÑAS (CELULAR)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    :root {
+        --grosor-marco: 12px;
+    }
+
+    body {
+        padding: 34px 54px 40px 26px;
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 58px;
+    }
+
+    .hebilla {
+        width: 70px;
+    }
+
+    .esquina-rota {
+        width: 80px;
+        height: 80px;
+    }
+
+    .caja {
+        flex-basis: 280px;
+    }
+
+    .foto {
+        transform: none;
+    }
+}

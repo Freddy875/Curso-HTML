@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Copito de Nieve - Animales famosos</title>
+
+        <!-- Tipografías escritas a mano desde Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+        <!-- Encabezado en horizontal: texto a la izquierda y foto a la derecha -->
+        <header class="encabezado">
+            <div class="encabezado-texto">
+                <p class="etiqueta">Cuaderno de campo · Animales famosos</p>
+                <h1>Copito de Nieve</h1>
+                <p class="subtitulo">El gorila blanco que conquistó Barcelona</p>
+                <p class="introduccion">
+                    Una investigación por capítulos sobre el animal más singular del Zoo de Barcelona:
+                    su <strong>albinismo</strong>, su vida en cautiverio y su <em>legado científico</em>.
+                    Fue el único gorila albino del que se tiene registro.
+                </p>
+            </div>
+            <figure class="foto">
+                <img src="copito.jpg" alt="Gorila de pelaje blanco y piel rosada junto a unas rocas con cascada">
+                <figcaption>Copito de Nieve (ilustración)</figcaption>
+            </figure>
+        </header>
+
+        <!-- Línea de tiempo -->
+        <section class="linea-tiempo">
+            <div class="fecha"><span>1964</span>Nace en Río Muni</div>
+            <div class="fecha"><span>1966</span>Llega a Barcelona</div>
+            <div class="fecha"><span>1967</span>Portada de National Geographic</div>
+            <div class="fecha"><span>2003</span>Muere en el zoo</div>
+            <div class="fecha"><span>2013</span>Se descifra su genoma</div>
+        </section>
+
+        <p class="pista">Desliza las cajas hacia la derecha →</p>
+
+        <!-- Contenedor padre en horizontal: las cajas van en una sola fila con scroll -->
+        <main class="capitulos">
+
+            <article class="caja estilo-cinta prop-1">
+                <span class="numero">Capítulo 1</span>
+                <h2>El gorila que no parecía gorila</h2>
+                <p>
+                    Copito de Nieve era un gorila occidental de llanura, la especie que vive en las selvas del centro
+                    y oeste de África. Pero no se parecía a ningún otro: tenía el pelo blanco, la piel rosada y los
+                    ojos claros.
+                </p>
+                <p>
+                    Nació hacia 1964 en Río Muni, en la entonces Guinea Española, hoy Guinea Ecuatorial. El pueblo
+                    fang lo llamó <em>Nfumu Ngui</em>, que significa “gorila blanco”.
+                </p>
+                <blockquote>“Entre gorilas de pelaje oscuro apareció uno blanco. Nadie sabía todavía que se convertiría en una estrella mundial.”</blockquote>
+                <span class="propiedad">font-size · font-weight</span>
+            </article>
+
+            <article class="caja estilo-clip prop-2">
+                <span class="numero">Capítulo 2</span>
+                <h2>Albinismo: la ciencia detrás del blanco</h2>
+                <p>
+                    El albinismo no es una raza ni una enfermedad contagiosa: es una alteración genética que impide
+                    producir <strong>melanina</strong>, el pigmento que da color a la piel, el pelo y los ojos.
+                </p>
+                <p>
+                    No es lo mismo que el leucismo, en el que el animal pierde color en parte del cuerpo pero sus
+                    ojos conservan su color normal. El albinismo, además, vuelve los ojos sensibles a la luz y la
+                    piel muy vulnerable al sol.
+                </p>
+                <p class="ficha"><strong>Ciencia detrás de la historia:</strong> en poblaciones pequeñas, donde los parientes se cruzan entre sí, es más probable que aparezca el albinismo.</p>
+                <span class="propiedad">font-style · color (hexadecimal)</span>
+            </article>
+
+            <article class="caja estilo-ficha prop-3">
+                <span class="numero">Capítulo 3</span>
+                <h2>De la selva al zoo</h2>
+                <p>
+                    El 1 de octubre de 1966, un agricultor llamado Benito Mañé encontró a la cría después de que el
+                    resto de su grupo de gorilas fuera abatido. Lo tuvo cuatro días en su casa y luego lo llevó a
+                    Bata, donde lo compró el primatólogo Jordi Sabater Pi.
+                </p>
+                <p>
+                    En noviembre de 1966 llegó al Zoo de Barcelona. Medía apenas 54 centímetros y pesaba menos de
+                    9 kilos. Los zoológicos de los años sesenta tenían jaulas pequeñas y pensaban más en exhibir
+                    que en conservar.
+                </p>
+                <span class="propiedad">text-transform · letter-spacing</span>
+            </article>
+
+            <article class="caja estilo-espiral prop-4">
+                <span class="numero">Capítulo 4</span>
+                <h2>La portada que lo hizo famoso</h2>
+                <p>
+                    En 1967, la revista <em>National Geographic</em> lo puso en su portada con el título
+                    <span class="subrayado">“Snowflake, the world’s first white gorilla”</span>. De ahí viene su
+                    nombre: <em>Snowflake</em> en inglés, <em>Floquet de Neu</em> en catalán y Copito de Nieve en
+                    español.
+                </p>
+                <p>
+                    La fotografía lo convirtió en una celebridad internacional. Zoólogos y turistas de todo el
+                    mundo viajaban a Barcelona solo para verlo.
+                </p>
+                <span class="propiedad">text-decoration</span>
+            </article>
+
+            <article class="caja estilo-esquinas prop-5">
+                <span class="numero">Capítulo 5</span>
+                <h2>Vida en el zoo: el rey de Barcelona</h2>
+                <p>
+                    Copito pasó casi 37 años en el Zoo de Barcelona. Como todo gorila macho adulto, se volvió un
+                    “espalda plateada”: el líder de su grupo, encargado de proteger a las hembras y a las crías.
+                </p>
+                <p>
+                    Sus cuidadores procuraban que estuviera a la sombra, porque su piel sin pigmento se quemaba con
+                    facilidad. Murió el 24 de noviembre de 2003 por un cáncer de piel, con unos 39 años.
+                </p>
+                <span class="propiedad">text-align · line-height</span>
+            </article>
+
+            <article class="caja estilo-postit prop-6">
+                <span class="numero">Capítulo 6</span>
+                <h2>Familia y descendencia</h2>
+                <p>
+                    Tuvo 22 crías con tres hembras, y ninguna nació albina. Para que un gorila sea albino necesita
+                    heredar el gen alterado de su padre <strong>y</strong> de su madre; sus hijos solo recibieron una
+                    copia.
+                </p>
+                <p>
+                    Su caso recuerda por qué la diversidad genética es tan importante: en poblaciones pequeñas y
+                    emparentadas, los problemas genéticos aparecen con más frecuencia.
+                </p>
+                <span class="propiedad">text-indent · word-spacing</span>
+            </article>
+
+            <article class="caja estilo-cuadricula prop-7">
+                <span class="numero">Capítulo 7</span>
+                <h2>El precio de la rareza</h2>
+                <p>
+                    La historia también tiene sombras: la muerte de su grupo, la venta de la cría, el viaje en avión
+                    y décadas de exhibición como atracción turística.
+                </p>
+                <p>
+                    Copito representa una época en que los animales salvajes se veían como espectáculo. Hoy los
+                    buenos zoológicos se orientan a la conservación, la investigación y el bienestar animal.
+                </p>
+                <p class="ficha"><strong>Mito vs. realidad:</strong> “Copito vivió como un rey”. Fue muy querido, pero vivió lejos de su selva y de su especie en libertad.</p>
+                <span class="propiedad">text-shadow · color (rgba)</span>
+            </article>
+
+            <article class="caja estilo-doblez prop-8">
+                <span class="numero">Capítulo 8</span>
+                <h2>El legado científico</h2>
+                <p>
+                    En 2013, científicos del Instituto de Biología Evolutiva de Barcelona secuenciaron su genoma y
+                    encontraron la causa de su color: una mutación en el gen <mark>SLC45A2</mark>.
+                </p>
+                <p>
+                    También descubrieron que sus padres eran parientes cercanos, probablemente tío y sobrina. La
+                    endogamia explicaba el albinismo, y una curiosidad mediática se convirtió en conocimiento
+                    científico.
+                </p>
+                <span class="propiedad">color (hsl) · background-color</span>
+            </article>
+
+            <article class="caja estilo-chinche prop-9">
+                <span class="numero">Capítulo 9</span>
+                <h2>Copito como símbolo cultural</h2>
+                <p>
+                    Fue protagonista de libros, recuerdos, ilustraciones y hasta de la película animada
+                    <em>Copito de Nieve</em>, estrenada en 2011. Para varias generaciones de barceloneses, visitarlo
+                    era parte de la infancia.
+                </p>
+                <p>
+                    Barcelona lo sigue considerando uno de sus animales más emblemáticos y ha mantenido viva su
+                    memoria con exposiciones y producciones culturales.
+                </p>
+                <p class="ficha"><strong>Dato sorprendente:</strong> tras su muerte, el zoo recibió peticiones para clonarlo.</p>
+                <span class="propiedad">font-variant · opacity</span>
+            </article>
+
+            <article class="caja estilo-etiqueta prop-10">
+                <span class="numero">Capítulo 10</span>
+                <h2>El último copo de nieve</h2>
+                <p>
+                    Su muerte en 2003 dejó un vacío en Barcelona. Hoy el gorila occidental está en peligro crítico
+                    por la caza furtiva, la pérdida de selva y las enfermedades.
+                </p>
+                <blockquote>“Copito de Nieve fue único no solo por su color, sino porque hizo visible una pregunta que sigue vigente: ¿qué debemos hacer con los animales cuando los sacamos de su mundo para mostrarlos al nuestro?”</blockquote>
+                <span class="propiedad">text-align: justify · color (nombre)</span>
+            </article>
+
+        </main>
+
+        <footer class="pie">
+            <p>Serie de investigación: animales famosos · La imagen de portada es una ilustración.</p>
+            <p>
+                Fuentes: <a href="https://es.wikipedia.org/wiki/Copito_de_Nieve">Wikipedia</a> ·
+                <a href="https://www.barcelona.cat/barcelonacultura/es/recomanem/floquet-de-neu">Barcelona Cultura</a> ·
+                <a href="https://www.bbc.com/mundo/noticias/2013/06/130605_ciencia_causa_albinismo_copito_ar">BBC Mundo</a> ·
+                <a href="https://www.revistadelauniversidad.mx/articles/53461dcc-5627-4745-b7d4-fa26df8ffa28/copito-de-nieve-un-gorila-con-el-corazon-tan-blanco">Revista de la Universidad de México</a>
+            </p>
+        </footer>
+
+    </body>
+</html>
