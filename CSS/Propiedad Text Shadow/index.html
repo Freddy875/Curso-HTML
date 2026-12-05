@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Acantilados: las murallas de la Tierra</title>
+
+        <!-- Tipografías escritas a mano desde Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+        <!-- Encabezado en horizontal: texto a la izquierda y foto a la derecha -->
+        <header class="encabezado">
+            <div class="encabezado-texto">
+                <p class="etiqueta">Cuaderno de campo · Accidentes geográficos</p>
+                <h1>Acantilados</h1>
+                <p class="subtitulo">Las murallas de la Tierra</p>
+                <p class="introduccion">
+                    Una investigación por capítulos sobre cómo se forman, por qué son peligrosos y qué hace únicos
+                    a los acantilados más famosos del mundo: <strong>paredes verticales</strong> creadas por la
+                    erosión, la tectónica, los glaciares o los volcanes.
+                </p>
+            </div>
+            <figure class="foto">
+                <img src="acantilado.jpg" alt="Acantilados de roca oscura cubiertos de pasto verde que caen sobre un mar azul">
+                <figcaption>Paredes de roca frente al océano (ilustración)</figcaption>
+            </figure>
+        </header>
+
+        <!-- Datos rápidos -->
+        <section class="linea-tiempo">
+            <div class="fecha"><span>~110 m</span>Dover, Reino Unido</div>
+            <div class="fecha"><span>~214 m</span>Moher, Irlanda</div>
+            <div class="fecha"><span>~1,250 m</span>Monte Thor, Canadá</div>
+            <div class="fecha"><span>+1 km</span>Torres del Trango, Pakistán</div>
+        </section>
+
+        <!-- Bitácora: cada entrada es una fila horizontal y se leen de arriba hacia abajo -->
+        <main class="bitacora">
+
+            <article class="entrada sombra-1">
+                <aside class="margen">
+                    <span class="num">01</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10 70 H40 V20 H90"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M50 30 V62 M45 57 L50 64 L55 57"/></svg>
+                    <span class="categoria">Definición</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 1 · Registro de campo</p>
+                    <h2>¿Qué es un acantilado?</h2>
+                <p>
+                    Un acantilado es una pendiente abrupta, casi siempre vertical, que separa dos niveles del
+                    terreno. Solemos imaginarlos junto al mar, pero también aparecen en cañones, ríos, montañas y
+                    bordes de mesetas.
+                </p>
+                <p>
+                    No es lo mismo que una ladera, que es una pendiente más suave, ni que un barranco, que es una
+                    hendidura profunda abierta casi siempre por el agua. Lo que hace imponente a un acantilado es
+                    su pared: corta, desnuda y vertical.
+                </p>
+                </div>
+                <aside class="notas">
+                    
+                    <div class="sello"><b>Sombra sólida</b><small>text-shadow: 3px 3px 0</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-2">
+                <aside class="margen">
+                    <span class="num">02</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M60 15 V75 H90"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M5 55 q10-10 20 0 t20 0 M5 68 q10-10 20 0 t20 0"/></svg>
+                    <span class="categoria">Proceso</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 2 · Registro de campo</p>
+                    <h2>La fábrica de acantilados: erosión</h2>
+                <p>
+                    El proceso más común ocurre en la costa: el mar golpea la base, debilita la roca y provoca
+                    derrumbes. Con el tiempo, la línea de costa retrocede y deja una pared vertical.
+                </p>
+                <ol>
+                    <li>Las olas golpean la base de la roca.</li>
+                    <li>El agua, el viento y la sal agrandan grietas y fisuras.</li>
+                    <li>La base se debilita y ocurren derrumbes.</li>
+                    <li>El acantilado retrocede y cambia de forma durante miles de años.</li>
+                </ol>
+                <blockquote>“Un acantilado no nace terminado: es una escultura lenta hecha por olas, viento, lluvia y gravedad.”</blockquote>
+                </div>
+                <aside class="notas">
+                    
+                    <div class="sello"><b>Sombra difuminada</b><small>text-shadow: 3px 4px 8px</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-3">
+                <aside class="margen">
+                    <span class="num">03</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10 25 H90 M10 40 H90 M10 55 H90 M10 70 H90"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M30 25 V40 M60 40 V55 M40 55 V70"/></svg>
+                    <span class="categoria">Geología</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 3 · Registro de campo</p>
+                    <h2>Roca dura y roca blanda</h2>
+                <p>
+                    El tipo de roca decide la forma del acantilado. Las rocas resistentes crean paredes altas y
+                    espectaculares; las blandas se erosionan más rápido y cambian de forma constantemente.
+                </p>
+                <table>
+                    <thead>
+                        <tr><th>Material</th><th>Comportamiento</th><th>Paisaje</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Caliza y creta</td><td>Forma paredes blancas y en capas</td><td>Acantilados de Dover</td></tr>
+                        <tr><td>Basalto</td><td>Lava enfriada que puede formar columnas</td><td>Costas volcánicas</td></tr>
+                        <tr><td>Granito</td><td>Muy resistente, crea paredes casi verticales</td><td>Montañas y fiordos</td></tr>
+                        <tr><td>Arcilla y arenisca</td><td>Se desgasta con facilidad</td><td>Costas cambiantes</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <aside class="notas">
+                    
+                    <div class="sello"><b>Resplandor</b><small>text-shadow: 0 0 12px</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-4">
+                <aside class="margen">
+                    <span class="num">04</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10 15 H40 V70"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M45 60 q10-8 20 0 t20 0 M45 72 q10-8 20 0 t20 0"/></svg>
+                    <span class="categoria">Costa</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 4 · Registro de campo</p>
+                    <h2>Acantilados marinos: la frontera entre tierra y océano</h2>
+                <p>
+                    Son los más conocidos. Se forman sobre todo por la erosión de las olas, aunque también influyen
+                    la elevación del terreno y la resistencia de la roca.
+                </p>
+                <p>
+                    Al retroceder, el acantilado deja a sus pies una plataforma de abrasión: una superficie de roca
+                    plana que queda descubierta cuando baja la marea.
+                </p>
+                </div>
+                <aside class="notas">
+                    <p class="ficha"><strong>Peligro natural:</strong> el aumento del nivel del mar y las tormentas más intensas aceleran la erosión de muchas costas.</p>
+                    <div class="sello"><b>Relieve</b><small>text-shadow: 1px 1px 0 blanco</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-5">
+                <aside class="margen">
+                    <span class="num">05</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 70 L30 30 L45 50 L65 15 L95 70 Z"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M48 40 L55 62"/></svg>
+                    <span class="categoria">Relieve</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 5 · Registro de campo</p>
+                    <h2>Acantilados de montaña, río y falla</h2>
+                <p>
+                    No todos nacen junto al mar. También surgen cuando un río corta la roca, cuando se mueve una
+                    falla tectónica, cuando hay un gran derrumbe o cuando un glaciar talla un valle.
+                </p>
+                <p>Un <strong>escarpe</strong> es un acantilado ligado a una falla o a un colapso del terreno.</p>
+                <ul>
+                    <li>Cañones fluviales.</li>
+                    <li>Paredes de fiordos glaciares.</li>
+                    <li>Escarpes tectónicos.</li>
+                    <li>Paredes volcánicas.</li>
+                </ul>
+                </div>
+                <aside class="notas">
+                    
+                    <div class="sello"><b>Efecto 3D</b><small>text-shadow: 5 capas de 1px</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-6">
+                <aside class="margen">
+                    <span class="num">06</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M30 75 V10 M30 10 H70 M30 75 H70"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M50 15 V70 M45 20 L50 12 L55 20 M45 65 L50 73 L55 65"/></svg>
+                    <span class="categoria">Récords</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 6 · Registro de campo</p>
+                    <h2>Los gigantes: acantilados famosos</h2>
+                <table>
+                    <thead>
+                        <tr><th>Acantilado</th><th>Ubicación</th><th>Por qué es famoso</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Acantilados blancos de Dover</td><td>Reino Unido</td><td>Paredes de creta blanca frente al mar</td></tr>
+                        <tr><td>Étretat</td><td>Francia</td><td>Arcos naturales y una aguja de roca</td></tr>
+                        <tr><td>Moher</td><td>Irlanda</td><td>Más de 200 metros sobre el Atlántico</td></tr>
+                        <tr><td>Cabo Kaliakra</td><td>Bulgaria</td><td>Acantilados rojizos sobre el mar Negro</td></tr>
+                        <tr><td>Torres del Trango</td><td>Pakistán</td><td>Paredes de granito de más de un kilómetro</td></tr>
+                        <tr><td>Monte Thor</td><td>Canadá</td><td>La mayor caída vertical de la Tierra</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <aside class="notas">
+                    <p class="ficha"><strong>Dato geológico:</strong> la pared del monte Thor, en la isla de Baffin, cae unos 1,250 metros y en parte está inclinada hacia afuera.</p>
+                    <div class="sello"><b>Contorno</b><small>text-shadow: 4 sombras de 2px</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-7">
+                <aside class="margen">
+                    <span class="num">07</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 45 q15-15 30 0 q15-15 30 0"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M35 65 q-10 -10 0 -18 q10 8 0 18 M65 65 q-10 -10 0 -18 q10 8 0 18"/></svg>
+                    <span class="categoria">Fauna y flora</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 7 · Registro de campo</p>
+                    <h2>Vida en el borde</h2>
+                <p>
+                    Los acantilados también son hábitats. Sus grietas, repisas y cimas albergan aves marinas,
+                    rapaces, líquenes y plantas adaptadas al viento y la sal.
+                </p>
+                <p>
+                    Las aves marinas, como los frailecillos y las gaviotas, anidan en las repisas porque ahí los
+                    depredadores terrestres casi no pueden llegar, y el mar les queda a un vuelo de distancia.
+                </p>
+                </div>
+                <aside class="notas">
+                    
+                    <div class="sello"><b>Retro</b><small>text-shadow: dos colores</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-8">
+                <aside class="margen">
+                    <span class="num">08</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M50 10 L90 75 H10 Z"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M50 32 V55 M50 64 V66"/></svg>
+                    <span class="categoria">Riesgo</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 8 · Registro de campo</p>
+                    <h2>El peligro de la gravedad</h2>
+                <p>
+                    La erosión, la lluvia, las raíces, los sismos y la actividad humana pueden debilitar un
+                    acantilado y provocar caídas repentinas.
+                </p>
+                <p class="mini-titulo">Señales de riesgo</p>
+                <ul>
+                    <li>Grietas nuevas en el terreno.</li>
+                    <li>Rocas sueltas o caídas recientes.</li>
+                    <li>Árboles o postes inclinados.</li>
+                    <li>Agua que brota de la pared.</li>
+                    <li>Avisos o cierres en los senderos.</li>
+                </ul>
+                <blockquote>“Mirarlo es seguro; acercarse demasiado al borde, no.”</blockquote>
+                </div>
+                <aside class="notas">
+                    
+                    <div class="sello"><b>Flotante</b><small>text-shadow: 0 8px 10px</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-9">
+                <aside class="margen">
+                    <span class="num">09</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M40 75 V30 H60 V75 M35 30 L50 12 L65 30"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M60 30 L90 20 M60 34 L90 44"/></svg>
+                    <span class="categoria">Personas</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 9 · Registro de campo</p>
+                    <h2>Acantilados y seres humanos</h2>
+                <p>
+                    Atraen turismo, escaladores, pescadores y fotógrafos. En sus cimas hay faros y pueblos costeros
+                    que viven del paisaje.
+                </p>
+                <p>
+                    Para reducir accidentes y erosión, se construyen miradores con barandales, se señalizan las
+                    rutas y se cierran los senderos inestables. La regla de oro: no salirse del camino marcado.
+                </p>
+                </div>
+                <aside class="notas">
+                    <p class="ficha"><strong>Mito vs. realidad:</strong> “el borde se ve firme”. Muchas cimas están socavadas por debajo y pueden ceder sin aviso.</p>
+                    <div class="sello"><b>Negativa</b><small>text-shadow: -3px -3px 0</small></div>
+                </aside>
+            </article>
+
+            <article class="entrada sombra-10">
+                <aside class="margen">
+                    <span class="num">10</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><circle fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="45" r="30"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M50 45 L50 22 M50 45 L66 55"/></svg>
+                    <span class="categoria">Futuro</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 10 · Registro de campo</p>
+                    <h2>Conservación y futuro</h2>
+                <p>
+                    El cambio climático, las tormentas más intensas y la presión turística pueden acelerar la
+                    erosión. Conservar un acantilado es proteger tanto su roca como la vida que depende de él.
+                </p>
+                <blockquote>“Un acantilado parece eterno, pero está cambiando constantemente. Es una muralla del pasado geológico y, al mismo tiempo, una obra en construcción.”</blockquote>
+                </div>
+                <aside class="notas">
+                    
+                    <div class="sello"><b>Fuego</b><small>text-shadow: 0 0 4px · 0 0 14px</small></div>
+                </aside>
+            </article>
+        </main>
+
+        <footer class="pie">
+            <p>Serie de investigación: accidentes geográficos · La imagen de portada es una ilustración.</p>
+            <p>
+                Fuentes: <a href="https://es.wikipedia.org/wiki/Acantilado">Wikipedia: Acantilado</a> ·
+                <a href="https://enciclopedia.banrepcultural.org/Accidentes_geogr%C3%A1ficos">Enciclopedia Banrepcultural</a> ·
+                <a href="https://www.ecured.cu/Acantilado">EcuRed</a>
+            </p>
+        </footer>
+
+    </body>
+</html>
