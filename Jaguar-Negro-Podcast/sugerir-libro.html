@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaguar Negro Podcast | Sugerir un libro</title>
+</head>
+<body>
+
+    <h1>Sugiere un libro para el podcast</h1>
+    <p>Cuéntanos qué libro te gustaría escuchar en un próximo episodio.</p>
+
+    <!-- Formulario de sugerencias -->
+    <form action="#" method="post">
+
+        <!-- Primer grupo: datos del oyente -->
+        <fieldset>
+            <legend>Tus datos</legend>
+
+            <!-- Campo de texto para el nombre -->
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required>
+            <br><br>
+
+            <!-- Campo de correo electrónico -->
+            <label for="correo">Correo electrónico:</label>
+            <input type="email" id="correo" name="correo" required>
+            <br><br>
+
+            <!-- Lista desplegable para elegir la plataforma -->
+            <label for="plataforma">¿Dónde escuchas el podcast?</label>
+            <select id="plataforma" name="plataforma">
+                <option value="spotify">Spotify</option>
+                <option value="youtube">YouTube</option>
+                <option value="ambas">En las dos</option>
+            </select>
+        </fieldset>
+
+        <br>
+
+        <!-- Segundo grupo: datos del libro sugerido -->
+        <fieldset>
+            <legend>El libro que sugieres</legend>
+
+            <!-- Campo de texto para el título -->
+            <label for="titulo">Título del libro:</label>
+            <input type="text" id="titulo" name="titulo" required>
+            <br><br>
+
+            <!-- Campo de texto para el autor -->
+            <label for="autor">Autor:</label>
+            <input type="text" id="autor" name="autor">
+            <br><br>
+
+            <!-- Botones de opción para elegir el tema -->
+            <p>Tema del libro:</p>
+            <input type="radio" id="tema-salud" name="tema" value="salud">
+            <label for="tema-salud">Ejercicio y salud</label>
+            <br>
+            <input type="radio" id="tema-productividad" name="tema" value="productividad">
+            <label for="tema-productividad">Productividad</label>
+            <br>
+            <input type="radio" id="tema-aprendizaje" name="tema" value="aprendizaje">
+            <label for="tema-aprendizaje">Aprendizaje</label>
+            <br><br>
+
+            <!-- Campo de URL (no visto en clase): enlace al libro -->
+            <label for="enlace">Enlace donde se puede encontrar el libro:</label>
+            <input type="url" id="enlace" name="enlace" placeholder="https://">
+            <br><br>
+
+            <!-- Control deslizante (no visto en clase): qué tanto lo recomienda -->
+            <label for="recomendacion">¿Qué tanto lo recomiendas? (1 a 10):</label>
+            <input type="range" id="recomendacion" name="recomendacion" min="1" max="10" value="5">
+            <br><br>
+
+            <!-- Casilla de verificación para recibir aviso -->
+            <input type="checkbox" id="aviso" name="aviso" value="si">
+            <label for="aviso">Avísame por correo cuando salga el episodio</label>
+        </fieldset>
+
+        <br>
+
+        <!-- Botón para enviar el formulario -->
+        <input type="submit" value="Enviar sugerencia">
+
+    </form>
+
+    <!-- Enlace de regreso a la página de inicio -->
+    <p><a href="index.html">Volver al inicio</a></p>
+
+</body>
+</html>
