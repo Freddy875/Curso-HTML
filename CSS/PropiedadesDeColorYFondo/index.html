@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>El último gigante de Pinta</title>
+
+        <!-- Tipografías escritas a mano desde Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- Encabezado en horizontal: texto a la izquierda y foto a la derecha -->
+            <header class="encabezado portada">
+                <div class="encabezado-texto">
+                    <p class="etiqueta">Cuaderno de campo · Animales famosos</p>
+                    <h1>El último gigante de Pinta</h1>
+                    <p class="subtitulo">Bitácora de campo de una tortuga de Galápagos</p>
+                    <p class="introduccion">
+                        Una investigación por capítulos sobre la tortuga más famosa de Galápagos: el último
+                        ejemplar de la tortuga gigante de Pinta, <em>Chelonoidis abingdonii</em>, que murió el
+                        24 de junio de 2012, y lo que su soledad enseñó a la conservación.
+                    </p>
+                </div>
+                <figure class="foto">
+                    <img src="jorge.jpg" alt="Tortuga gigante de caparazón oscuro sobre roca volcánica, con nopales y el mar al fondo">
+                    <figcaption>Una tortuga gigante de Galápagos · ilustración</figcaption>
+                </figure>
+            </header>
+
+            <!-- Línea de tiempo -->
+            <section class="linea-tiempo">
+                <div class="fecha"><span>1971</span>Hallazgo en Pinta</div>
+                <div class="fecha"><span>1972</span>Traslado a Santa Cruz</div>
+                <div class="fecha"><span>2012</span>Muere Jorge</div>
+                <div class="fecha"><span>2018</span>Se secuencia su genoma</div>
+                <div class="fecha"><span>2019</span>Hallan a Fernanda</div>
+            </section>
+
+            <!-- Bitácora: cada entrada es una fila horizontal y se leen de arriba hacia abajo -->
+            <main class="bitacora">
+
+            <!-- Entrada 1: hoja verde pálido -->
+            <article class="entrada hoja-1" id="galapagos">
+                <aside class="margen">
+                    <span class="num">01</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10 60 q15-20 30 0 M55 55 q10-14 20 0 M75 35 q8-10 16 0"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M5 72 q10-5 20 0 t20 0 t20 0 t20 0"/></svg>
+                    <span class="categoria">Evolución</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 1 · Registro de campo</p>
+                    <h2>Galápagos: el laboratorio de la evolución</h2>
+                    <p>Las islas Galápagos, en Ecuador, están a casi mil kilómetros de la costa. Cuando Charles Darwin las visitó en 1835, notó que los animales cambiaban de una isla a otra: las tortugas, los pinzones y las iguanas eran parecidos, pero no iguales.</p>
+                    <p>Cada isla tenía sus propias tortugas gigantes. En las islas secas, como Pinta, el caparazón tenía forma de <strong>silla de montar</strong>: levantado al frente para estirar el cuello y alcanzar las plantas altas. En las islas húmedas, con pasto abundante, el caparazón era de <strong>cúpula</strong>.</p>
+                    <p>La tortuga de Pinta, <em>Chelonoidis abingdonii</em>, solo existía en la isla Pinta.</p>
+                </div>
+                <aside class="notas">
+                    <p class="ficha"><strong>Ciencia detrás de la historia:</strong> Como las tortugas no nadan de una isla a otra, cada población quedó aislada y evolucionó por su cuenta durante miles de años.</p>
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: #e3eee9</code>
+                    <span class="nombre-color">Verde pálido · hexadecimal</span>
+                </footer>
+            </article>
+            <!-- Entrada 2: hoja durazno -->
+            <article class="entrada hoja-2" id="desaparecida">
+                <aside class="margen">
+                    <span class="num">02</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 70 L85 70 L75 55 L25 55 Z M50 55 V20 L75 45 H50"/></svg>
+                    <span class="categoria">Amenaza</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 2 · Registro de campo</p>
+                    <h2>Una especie dada por desaparecida</h2>
+                    <p>Durante los siglos XVIII y XIX, balleneros y marineros se llevaron miles de tortugas gigantes. Podían sobrevivir meses sin comer ni beber en las bodegas de los barcos, así que eran carne fresca para los viajes largos.</p>
+                    <p>En 1959 llegaron cabras a Pinta. Sin depredadores, se multiplicaron y arrasaron la vegetación que necesitaban las tortugas. Para entonces, los científicos ya daban por extinta a la tortuga de Pinta.</p>
+                    <blockquote>“Todos daban por perdida a la tortuga de Pinta. Pero en una isla seca y llena de cabras, alguien vio algo moverse entre los arbustos.”</blockquote>
+                </div>
+                <aside class="notas">
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: rgb(246, 221, 199)</code>
+                    <span class="nombre-color">Durazno · RGB</span>
+                </footer>
+            </article>
+            <!-- Entrada 3: hoja amarillo arena -->
+            <article class="entrada hoja-3" id="hallazgo">
+                <aside class="margen">
+                    <span class="num">03</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><circle fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="40" cy="38" r="22"/><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M56 54 L85 80"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M30 38 q10-8 20 0"/></svg>
+                    <span class="categoria">1971</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 3 · Registro de campo</p>
+                    <h2>El hallazgo de 1971</h2>
+                    <p>El 1 de diciembre de 1971, el biólogo húngaro József Vágvölgyi y su esposa María buscaban caracoles en Pinta cuando se toparon con una tortuga gigante.</p>
+                    <p>Tomaron la primera fotografía y avisaron a los científicos de la Fundación Charles Darwin. Era un macho, y no había rastro de ninguna hembra.</p>
+                </div>
+                <aside class="notas">
+                    <p class="ficha"><strong>Dato sorprendente:</strong> Un descubrimiento enorme salió de una búsqueda de caracoles: muchos hallazgos de la ciencia llegan por casualidad.</p>
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: hsl(46, 78%, 85%)</code>
+                    <span class="nombre-color">Amarillo arena · HSL</span>
+                </footer>
+            </article>
+            <!-- Entrada 4: hoja azul cielo -->
+            <article class="entrada hoja-4" id="traslado">
+                <aside class="margen">
+                    <span class="num">04</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10 55 H90 L80 72 H20 Z M50 55 V20 M50 22 L72 50 H50"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M5 80 q10-5 20 0 t20 0 t20 0 t20 0"/></svg>
+                    <span class="categoria">1972</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 4 · Registro de campo</p>
+                    <h2>La captura y el traslado</h2>
+                    <p>En 1972, una expedición de la Fundación Charles Darwin y del Parque Nacional Galápagos regresó a Pinta. Los guardaparques Manuel Cruz y Francisco Castañeda vieron algo que parecía una cabra… y era la tortuga.</p>
+                    <p>Al día siguiente la llevaron en barco al centro de crianza de la isla Santa Cruz. La captura lo salvó de un hábitat destruido, pero también confirmó lo peor: no quedaban más tortugas de su especie en la isla.</p>
+                </div>
+                <aside class="notas">
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: #dce7f3</code>
+                    <span class="nombre-color">Azul cielo · hexadecimal</span>
+                </footer>
+            </article>
+            <!-- Entrada 5: hoja lila -->
+            <article class="entrada hoja-5" id="estrella">
+                <aside class="margen">
+                    <span class="num">05</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M50 10 L60 38 L90 38 L66 55 L75 82 L50 65 L25 82 L34 55 L10 38 L40 38 Z"/></svg>
+                    <span class="categoria">Fama</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 5 · Registro de campo</p>
+                    <h2>Una estrella mundial sin compañera</h2>
+                    <p>Lo bautizaron <strong>Solitario Jorge</strong> (<em>Lonesome George</em> en inglés) y lo llamaron el animal más raro del mundo. Vivió en el centro de crianza de Puerto Ayora, donde su cuidador durante décadas fue Fausto Llerena.</p>
+                    <p>Se volvió símbolo de la conservación y del ecoturismo en Galápagos. Miles de turistas lo visitaban cada año, y su foto apareció en periódicos de todo el mundo.</p>
+                </div>
+                <aside class="notas">
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: rgb(234, 221, 238)</code>
+                    <span class="nombre-color">Lila · RGB</span>
+                </footer>
+            </article>
+            <!-- Entrada 6: hoja verde musgo -->
+            <article class="entrada hoja-6" id="apareamiento">
+                <aside class="margen">
+                    <span class="num">06</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><ellipse fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="35" cy="50" rx="16" ry="20"/><ellipse fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="65" cy="52" rx="16" ry="20"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M30 40 l6 8 M60 44 l6 6"/></svg>
+                    <span class="categoria">Esperanza</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 6 · Registro de campo</p>
+                    <h2>Los intentos de apareamiento</h2>
+                    <p>Los científicos buscaron hembras de especies muy cercanas, de otras islas, para intentar conservar al menos parte de sus genes. Jorge convivió con ellas durante años.</p>
+                    <p>Las hembras llegaron a poner dos tandas de huevos, pero ninguno era fértil. Así que el apodo de “solitario” era más genético que real: tuvo compañía, pero no descendencia.</p>
+                </div>
+                <aside class="notas">
+                    <p class="ficha"><strong>Mito vs. realidad:</strong> “Vivió solo toda su vida.” En realidad compartió su corral con hembras de otras islas; lo que no encontró fue a otra tortuga de su especie.</p>
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: hsl(92, 38%, 84%)</code>
+                    <span class="nombre-color">Verde musgo · HSL</span>
+                </footer>
+            </article>
+            <!-- Entrada 7: hoja gris piedra -->
+            <article class="entrada hoja-7" id="muerte">
+                <aside class="margen">
+                    <span class="num">07</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10 70 q20-30 40-30 q20 0 40 30 Z"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M50 10 V32 M42 18 H58"/></svg>
+                    <span class="categoria">2012</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 7 · Registro de campo</p>
+                    <h2>La muerte de Jorge</h2>
+                    <p>El 24 de junio de 2012, Fausto Llerena lo encontró sin vida. Los científicos confirmaron que murió por causas naturales.</p>
+                    <p>Su muerte dio la vuelta al mundo porque con él se extinguió su especie. Su edad exacta es incierta: se calcula que tenía alrededor de 100 años, aunque algunas fuentes mencionan más.</p>
+                </div>
+                <aside class="notas">
+                    <!-- Recuerdo: la foto se desvanece con opacity, como un retrato antiguo -->
+                    <figure class="recuerdo">
+                        <img src="jorge.jpg" alt="Tortuga gigante, en una foto desvanecida a modo de recuerdo">
+                        <figcaption>En memoria · 24 de junio de 2012</figcaption>
+                    </figure>
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: #e6e0d6</code>
+                    <span class="nombre-color">Gris piedra · hexadecimal</span>
+                </footer>
+            </article>
+            <!-- Entrada 8: hoja coral -->
+            <article class="entrada hoja-8" id="ciencia">
+                <aside class="margen">
+                    <span class="num">08</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M30 10 C70 30 30 55 70 80"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M70 10 C30 30 70 55 30 80"/><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M38 22 H62 M36 45 H64 M38 68 H62"/></svg>
+                    <span class="categoria">2018</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 8 · Registro de campo</p>
+                    <h2>La ciencia después de Jorge</h2>
+                    <p>Su cuerpo fue preservado por taxidermistas y se exhibió en 2014 en el Museo Americano de Historia Natural de Nueva York. En 2017 regresó a Galápagos.</p>
+                    <p>En 2018, un equipo internacional secuenció su genoma completo. Encontraron variantes en genes relacionados con la reparación del ADN y el sistema inmune, pistas que podrían explicar por qué estas tortugas viven tanto.</p>
+                </div>
+                <aside class="notas">
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: rgb(248, 214, 205)</code>
+                    <span class="nombre-color">Coral · RGB</span>
+                </footer>
+            </article>
+            <!-- Entrada 9: hoja turquesa mar -->
+            <article class="entrada hoja-9" id="esperanza">
+                <aside class="margen">
+                    <span class="num">09</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M50 80 V40"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M50 50 q-25 -5 -25 -25 q20 0 25 25 M50 45 q20 -5 22 -22 q-18 0 -22 22"/></svg>
+                    <span class="categoria">Futuro</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 9 · Registro de campo</p>
+                    <h2>¿Realmente se perdió todo?</h2>
+                    <p>Hay un giro esperanzador: en el volcán Wolf, en la isla Isabela, los científicos encontraron tortugas vivas con ancestros de Pinta, probablemente porque los marineros llevaron y dejaron tortugas de una isla a otra. Con ellas se planean cruzas para recuperar parte de ese linaje.</p>
+                    <p>Y en 2019 se encontró en la isla Fernandina a <strong>Fernanda</strong>, una hembra de una especie que se creía extinta desde hacía más de un siglo. A veces, los “perdidos” reaparecen.</p>
+                </div>
+                <aside class="notas">
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: hsl(188, 46%, 85%)</code>
+                    <span class="nombre-color">Turquesa mar · HSL</span>
+                </footer>
+            </article>
+            <!-- Entrada 10: hoja crema -->
+            <article class="entrada hoja-10" id="lecciones">
+                <aside class="margen">
+                    <span class="num">10</span>
+                    <svg class="boceto" viewBox="0 0 100 85" aria-hidden="true"><path fill="none" stroke="#1e140c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 60 q20-25 35-10 q15-15 35 10 q-20 15-35 5 q-15 10-35-5 Z"/><path fill="none" stroke="#a0401f" stroke-width="3" stroke-linecap="round" d="M50 40 V20"/></svg>
+                    <span class="categoria">Lección</span>
+                </aside>
+                <div class="contenido">
+                    <p class="registro">Entrada 10 · Registro de campo</p>
+                    <h2>Lecciones para la conservación</h2>
+                    <p>Las especies invasoras, la pérdida de hábitat y la sobreexplotación borraron a la tortuga de Pinta. Las cabras de Pinta se eliminaron por completo a principios de los 2000, demasiado tarde para Jorge.</p>
+                    <p>Jorge no fue solo una curiosidad: fue la prueba viva de cómo la actividad humana puede borrar una especie, y de por qué hay que actuar a tiempo.</p>
+                    <blockquote>“Jorge no murió solo porque era viejo: murió como el último testigo de una historia que empezó mucho antes de que él naciera.”</blockquote>
+                </div>
+                <aside class="notas">
+                </aside>
+                <!-- Franja al pie: el color de fondo de esta hoja -->
+                <footer class="color-hoja">
+                    <span class="gota"></span>
+                    <code>background-color: #f1e6c8</code>
+                    <span class="nombre-color">Crema · hexadecimal</span>
+                </footer>
+            </article>
+
+            </main>
+
+            <footer class="pie">
+                <p>Serie de investigación: animales famosos · La imagen de portada es una ilustración.</p>
+                <p>
+                    Fuentes: <a href="https://www.darwinfoundation.org/es/noticias/todas-las-noticias/recordando-a-lonesome-george-lecciones-de-una-especie-desaparecida/">Fundación Charles Darwin</a> ·
+                    <a href="https://www.wwf.org.mx/?205403/ElSolitarioJorgelaltimatortugadelaisladePintahamuerto">WWF México</a> ·
+                    <a href="https://www.bbc.com/mundo/noticias-46440579">BBC Mundo</a> ·
+                    <a href="https://www.amnh.org/exhibitions/lonesome-george">AMNH</a>
+                </p>
+            </footer>
+
+        </div>
+
+    </body>
+</html>

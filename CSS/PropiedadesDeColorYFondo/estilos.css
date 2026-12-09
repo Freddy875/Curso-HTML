@@ -1,0 +1,567 @@
+/* ==========================================================================
+   PRÁCTICA: COLORES, FONDOS, TRANSPARENCIA Y CONTAINER
+   Objetivo: maquetar la investigación del Solitario Jorge como una bitácora
+   de campo donde cada capítulo es una hoja de otro color:
+   - background-color en hexadecimal, RGB y HSL (uno distinto por hoja)
+   - background con imagen y degradados (marca de agua de la portada)
+   - transparencia con rgba(), hsla() y opacity aplicada a las imágenes
+   - un .container que centra y limita el ancho de toda la página
+
+   Recordatorio: un mismo color se puede escribir de tres formas.
+   #1f5f5b            hexadecimal: rojo, verde y azul en pares de 00 a ff
+   rgb(31, 95, 91)    RGB: rojo, verde y azul de 0 a 255
+   hsl(176, 51%, 25%) HSL: tono (0-360°), saturación y luminosidad
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 20px;      /* ancho del marco de cuero */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior para que el texto no quede debajo del marco ni de la hebilla */
+    padding: 60px 110px 60px 60px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 120px;
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 130px;
+    height: 130px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO EN HORIZONTAL
+   display: flex pone el texto y la foto lado a lado.
+   align-items: center los alinea al centro en vertical.
+   -------------------------------------------------------------------------- */
+.encabezado {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.encabezado-texto {
+    flex: 1 1 380px;
+}
+
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Caveat", cursive;
+    font-size: 84px;
+    line-height: 1;
+}
+
+.subtitulo {
+    font-family: "Kalam", cursive;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.introduccion {
+    font-size: 21px;
+}
+
+/* Foto pegada con cinta */
+.foto {
+    flex: 1 1 380px;
+    max-width: 540px;
+    background-color: #f6ecd2;
+    padding: 12px 12px 8px;
+    box-shadow: 0 12px 22px rgba(60, 30, 5, 0.4);
+    transform: rotate(2deg);
+    position: relative;
+}
+
+.foto::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 120px;
+    height: 30px;
+    background-color: rgba(240, 225, 170, 0.8);
+    transform: translateX(-50%) rotate(-4deg);
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: sepia(0.3);              /* tono antiguo */
+}
+
+.foto figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    text-align: center;
+    padding-top: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   LÍNEA DE TIEMPO (otro contenedor flex en fila)
+   justify-content: space-between reparte las fechas a lo ancho.
+   -------------------------------------------------------------------------- */
+.linea-tiempo {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding-top: 14px;
+    border-top: 3px solid var(--tinta);
+}
+
+.fecha {
+    flex: 1 1 140px;
+    font-size: 16px;
+}
+
+.fecha span {
+    display: block;
+    font-family: "Caveat", cursive;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--tinta-roja);
+    line-height: 1;
+}
+
+
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   .container envuelve toda la página. Es el patrón más común para centrar:
+   max-width   el contenido nunca mide más de 1150px, aunque la pantalla sea enorme
+   margin: 0 auto   reparte el espacio sobrante a la izquierda y a la derecha
+   width: 100%      en pantallas pequeñas ocupa todo el ancho disponible
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   PORTADA CON MARCA DE AGUA (BACKGROUND + TRANSPARENCIA)
+   El encabezado tiene dos capas de fondo, separadas por comas:
+   1) arriba, un degradado de color papel con rgba() casi opaco (0.86):
+      funciona como un velo que deja ver la foto apenas, como marca de agua
+   2) abajo, la foto de la tortuga con url()
+   background-size: cover       la foto cubre todo el encabezado
+   background-position: center  se centra
+   background-repeat: no-repeat no se repite como mosaico
+   -------------------------------------------------------------------------- */
+.portada {
+    padding: 30px;
+    border: 2px solid var(--tinta);
+    border-radius: 6px;
+    background-image:
+        linear-gradient(90deg, rgba(246, 236, 208, 0.95) 40%, rgba(246, 236, 208, 0.78)),
+        url("jorge.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 6px 8px 0 rgba(30, 20, 12, 0.3);
+}
+
+/* Pie de la foto sobre un velo hsla(): el texto se lee y la foto se intuye */
+.foto {
+    position: relative;
+}
+
+.foto figcaption {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    padding: 6px 10px;
+    color: #fffaf0;
+    background-color: hsla(176, 51%, 18%, 0.75);
+}
+
+
+/* --------------------------------------------------------------------------
+   BITÁCORA (CONTENEDOR DE ENTRADAS)
+   flex-direction: column apila las entradas de arriba hacia abajo.
+   -------------------------------------------------------------------------- */
+.bitacora {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENTRADA DE CAMPO (CADA CAPÍTULO ES UNA HOJA DE OTRO COLOR)
+   Cada hoja define dos variables:
+   --papel   el color de fondo de la hoja (en hexadecimal, RGB o HSL)
+   --acento  un tono oscuro del mismo color para número, título y margen
+   Las reglas usan var() para pintar la hoja con sus propios colores.
+   Sobre el color van los renglones con un degradado que se repite.
+   -------------------------------------------------------------------------- */
+.entrada {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: stretch;
+    gap: 22px 26px;
+    padding: 26px 28px 0 0;
+    background-color: var(--papel);
+    background-image:
+        linear-gradient(90deg, transparent 150px, var(--acento) 150px, var(--acento) 152px, transparent 152px),
+        repeating-linear-gradient(transparent 0 31px, rgba(30, 20, 12, 0.08) 31px 32px);
+    border: 2px solid var(--tinta);
+    border-left: 10px solid var(--acento);     /* lomo de color, como separador de libreta */
+    border-radius: 4px;
+    box-shadow: 6px 8px 0 rgba(30, 20, 12, 0.3);
+    overflow: hidden;
+}
+
+.margen {
+    flex: 0 0 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.num {
+    font-family: "Caveat", cursive;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--acento);
+}
+
+/* opacity en los bocetos: se ven suaves, como dibujos a lápiz */
+.boceto {
+    width: 90px;
+    height: auto;
+    opacity: 0.75;
+}
+
+.categoria {
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--acento);
+}
+
+.contenido {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+}
+
+.registro {
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+    color: var(--acento);
+}
+
+.contenido h2 {
+    font-family: "Kalam", cursive;
+    font-size: 34px;
+    line-height: 1.15;
+    color: var(--acento);
+}
+
+blockquote {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    line-height: 1.15;
+    padding-left: 12px;
+    border-left: 4px solid var(--acento);
+}
+
+.notas {
+    flex: 0 1 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 20px;
+}
+
+/* Ficha con fondo blanco semitransparente: el color de la hoja se asoma */
+.ficha {
+    font-size: 16px;
+    padding: 10px 12px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-left: 5px solid var(--acento);
+    box-shadow: 2px 3px 0 rgba(30, 20, 12, 0.2);
+}
+
+/* Recuerdo (capítulo 7): opacity desvanece la foto y grayscale le quita el color,
+   como un retrato viejo en memoria de Jorge */
+.recuerdo {
+    background-color: #fffaf0;
+    padding: 8px 8px 6px;
+    box-shadow: 0 8px 14px rgba(30, 20, 12, 0.35);
+    transform: rotate(-2deg);
+}
+
+.recuerdo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0.6;
+    filter: grayscale(1);
+}
+
+.recuerdo figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+    text-align: center;
+    padding-top: 4px;
+}
+
+/* Franja al pie de cada hoja: muestra su background-color.
+   flex-basis: 100% hace que ocupe toda una fila dentro de la entrada. */
+.color-hoja {
+    flex-basis: 100%;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-right: -28px;          /* compensa el padding derecho para llegar al borde */
+    padding: 10px 18px;
+    background-color: var(--acento);
+    color: #fffaf0;
+}
+
+/* Gota de muestra pintada con el color de la hoja */
+.gota {
+    width: 26px;
+    height: 26px;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--papel);
+    border: 2px solid #fffaf0;
+    transform: rotate(-45deg);
+}
+
+.color-hoja code {
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nombre-color {
+    margin-left: auto;
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+}
+
+
+/* --------------------------------------------------------------------------
+   COLORES DE CADA HOJA
+   Se alternan las tres formas de escribir un color:
+   hexadecimal (#RRGGBB) · rgb(rojo, verde, azul) · hsl(tono, saturación, luz)
+   -------------------------------------------------------------------------- */
+.hoja-1  { --papel: #e3eee9;            --acento: #1f5f5b; }   /* verde pálido   */
+.hoja-2  { --papel: rgb(246, 221, 199); --acento: rgb(160, 64, 31); }   /* durazno */
+.hoja-3  { --papel: hsl(46, 78%, 85%);  --acento: hsl(38, 70%, 30%); }  /* amarillo arena */
+.hoja-4  { --papel: #dce7f3;            --acento: #2c4f7c; }   /* azul cielo     */
+.hoja-5  { --papel: rgb(234, 221, 238); --acento: rgb(100, 56, 120); }  /* lila */
+.hoja-6  { --papel: hsl(92, 38%, 84%);  --acento: hsl(100, 40%, 26%); } /* verde musgo */
+.hoja-7  { --papel: #e6e0d6;            --acento: #4a423a; }   /* gris piedra    */
+.hoja-8  { --papel: rgb(248, 214, 205); --acento: rgb(150, 50, 40); }   /* coral */
+.hoja-9  { --papel: hsl(188, 46%, 85%); --acento: hsl(190, 60%, 24%); } /* turquesa mar */
+.hoja-10 { --papel: #f1e6c8;            --acento: #6b4a1e; }   /* crema          */
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.pie p {
+    margin-bottom: 8px;
+}
+
+.pie a {
+    color: #a0401f;
+}
+
+
+/* --------------------------------------------------------------------------
+   PANTALLAS PEQUEÑAS (CELULAR)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    :root {
+        --grosor-marco: 12px;
+    }
+
+    body {
+        padding: 34px 54px 40px 26px;
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 58px;
+    }
+
+    .hebilla {
+        width: 70px;
+    }
+
+    .esquina-rota {
+        width: 80px;
+        height: 80px;
+    }
+
+    .foto {
+        transform: none;
+    }
+
+    /* La línea roja del margen se quita y las columnas se apilan */
+    .entrada {
+        padding: 20px 18px 0;
+        background-image: repeating-linear-gradient(transparent 0 31px, rgba(30, 20, 12, 0.08) 31px 32px);
+    }
+
+    .color-hoja {
+        margin: 0 -18px;
+    }
+
+    .nombre-color {
+        margin-left: 0;
+    }
+
+    .portada {
+        padding: 18px;
+    }
+
+    .margen {
+        flex-basis: 100%;
+        flex-direction: row;
+        gap: 14px;
+    }
+
+    .boceto {
+        width: 60px;
+    }
+
+    .contenido,
+    .notas {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+}
