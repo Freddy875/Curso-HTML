@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>En busca de El Dorado</title>
+
+        <!-- Tipografías escritas a mano desde Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&family=Old+Standard+TT:wght@700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+
+        <!-- Reproductor fijo arriba: lee la página en voz alta (lectura.js) -->
+        <div class="reproductor" role="region" aria-label="Lectura en voz alta">
+            <div class="estado">
+                <b id="estadoTitulo">Escúchalo en voz alta</b>
+                <span id="estadoTexto">Toca reproducir para empezar desde el título.</span>
+                <div class="progreso"><i id="barra"></i></div>
+            </div>
+            <div class="controles">
+                <button id="capAnterior" aria-label="Capítulo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><span>Cap. ant.</span></button>
+                <button id="atrasar" aria-label="Atrasar una frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-9-6zM21 6v12l-9-6z"/></svg><span>Atrasar</span></button>
+                <button id="reproducir" class="principal" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span id="textoReproducir">Reproducir</span></button>
+                <button id="adelantar" aria-label="Adelantar una frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12l9-6zM13 6v12l9-6z"/></svg><span>Adelantar</span></button>
+                <button id="capSiguiente" aria-label="Siguiente capítulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg><span>Sig. cap.</span></button>
+                <button id="reiniciar" aria-label="Volver a empezar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span>Reiniciar</span></button>
+            </div>
+            <label class="velocidad">Voz
+                <select id="tipoVoz">
+                    <option value="mujer">Mujer</option>
+                    <option value="hombre">Hombre</option>
+                </select>
+            </label>
+            <label class="velocidad">Velocidad <input type="range" id="velocidad" min="0.6" max="1.6" step="0.1" value="1"></label>
+        </div>
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- Portada -->
+            <header class="encabezado portada">
+                <div class="encabezado-texto">
+                    <p class="etiqueta">Cuaderno de campo · Leyendas de América</p>
+                    <h1>En busca de El Dorado</h1>
+                    <p class="subtitulo">El oro que nunca estuvo y el tesoro que sí</p>
+                    <p class="introduccion">
+                        Primero el mito y su origen, después la arqueología y al final la conclusión:
+                        un viaje desde la laguna de Guatavita hasta el desierto de Atacama.
+                    </p>
+                </div>
+                <figure class="foto">
+                    <img src="templo.jpg" alt="Templo piramidal de oro en medio de la selva, iluminado por rayos de sol">
+                    <figcaption>La ciudad dorada que nunca existió · ilustración</figcaption>
+                </figure>
+            </header>
+
+            <main>
+            <!-- Parte 1 · Mito y origen -->
+            <section class="parte">
+                <h2 class="titulo-parte">Parte 1 · Mito y origen</h2>
+                <!-- Capítulo 1: recorte lineal · papel envejecido -->
+                <article class="caja caja-1 lineal" id="mito">
+                    <span class="numero">Capítulo 1</span>
+                    <h3>Mito o realidad</h3>
+<p class="veredicto"><strong>Veredicto:</strong> El Dorado fue real como persona y como ritual. Como ciudad de oro, es un mito.</p>
+                    <ul>
+                        <li><strong>Lo real:</strong> el nombre se refiere a los reyes muiscas, que habitaron los Andes del norte, en la actual Colombia, entre los años 600 y 1600. Se asocia sobre todo con su ritual de coronación en la laguna de Guatavita, al norte de Bogotá. Para los muiscas, El Dorado nunca fue un lugar, sino un gobernante tan rico que se cubría de oro.</li>
+                        <li><strong>Lo legendario:</strong> con el tiempo, el nombre pasó a designar una ciudad dorada perdida y hasta una región entera. Esa ciudad nunca se ha encontrado.</li>
+                    </ul>
+                    <table>
+                        <thead><tr><th>Lo histórico</th><th>Lo legendario</th></tr></thead>
+                        <tbody><tr><td>La laguna fue un santuario muisca de ofrendas; las crónicas y los hallazgos de oro en sus orillas lo respaldan.</td><td>Una ciudad entera pavimentada de oro, que los conquistadores nunca encontraron.</td></tr></tbody>
+                    </table>
+                    <div class="sello"><b>Lineal · papel envejecido</b><small>linear-gradient(180deg,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+                <!-- Capítulo 2: recorte radial · papel envejecido -->
+                <article class="caja caja-2 radial" id="origen">
+                    <span class="numero">Capítulo 2</span>
+                    <h3>El origen: el hombre dorado</h3>
+                    <p>Los españoles que llegaron a Sudamérica a inicios del siglo XVI oyeron hablar de una tribu de los Andes. Cuando asumía un nuevo jefe, su reinado empezaba con una ceremonia en la laguna de Guatavita.</p>
+                    <p class="mini-titulo">La ceremonia, según las crónicas</p>
+                    <ol>
+                        <li>El futuro rey se preparaba con un periodo de abstinencia: se recluía en una cueva y no podía comer chile ni sal.</li>
+                        <li>Viajaba a la laguna de Guatavita, formada en el cráter de un volcán extinto.</li>
+                        <li>Lo cubrían con resina y le soplaban polvo de oro encima. De ahí viene el «hombre dorado».</li>
+                        <li>Subía a una balsa de juncos cargada de oro y esmeraldas, con ayudantes y quemadores de incienso.</li>
+                        <li>En el centro de la laguna arrojaba las ofrendas, y el pueblo en las orillas lanzaba las suyas.</li>
+                        <li>El nuevo gobernante se sumergía y salía limpio de oro. Entonces se convertía en el zipa.</li>
+                    </ol>
+                    <p>Los relatos varían, pero todos coinciden en que se arrojaban oro y joyas al lago para apaciguar a un dios que vivía bajo el agua.</p>
+                    <div class="sello"><b>Radial · papel envejecido</b><small>radial-gradient(circle,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+                <!-- Capítulo 3: recorte lineal · papel envejecido -->
+                <article class="caja caja-3 lineal" id="ciudad">
+                    <span class="numero">Capítulo 3</span>
+                    <h3>Cómo un ritual se volvió una ciudad</h3>
+                    <p>La ceremonia habría terminado a finales del siglo XV, cuando otro pueblo conquistó a quienes la practicaban. Aun así, los europeos encontraron tanto oro entre los pueblos de la costa norte que dieron por hecho que en el interior había un lugar de enorme riqueza.</p>
+                    <p>El folclorista Jim Griffith lo resume así: El Dorado «cambió de ubicación geográfica» hasta significar una fuente de riqueza incalculable en algún lugar de América. Para los muiscas, en cambio, el oro tenía un valor espiritual ligado al sol: lo ofrecían a los dioses y lo enterraban en lugares sagrados.</p>
+                    <p class="ficha"><strong>Prueba material:</strong> la Balsa Muisca, una pieza de oro que representa la ceremonia, apareció en 1969 en una cueva de Pasca. Hoy está en el Museo del Oro de Bogotá.</p>
+                    <div class="sello"><b>Lineal · papel envejecido</b><small>linear-gradient(180deg,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+                <!-- Capítulo 4: recorte radial · papel envejecido -->
+                <article class="caja caja-4 radial" id="fiebre">
+                    <span class="numero">Capítulo 4</span>
+                    <h3>La fiebre de la búsqueda</h3>
+                    <ul>
+                        <li><strong>1545:</strong> los españoles intentaron drenar la laguna de Guatavita. Bajaron el nivel lo suficiente para hallar cientos de piezas de oro en la orilla, pero el supuesto tesoro del fondo siguió fuera de su alcance.</li>
+                        <li><strong>Década de 1580:</strong> Antonio de Sepúlveda abrió un corte en el borde del cráter para vaciarla. Un deslave bloqueó el corte y abandonaron la búsqueda.</li>
+                        <li><strong>1909:</strong> la compañía inglesa Contractors Limited excavó un túnel bajo la laguna. El lodo del fondo se endureció como cemento, el túnel se bloqueó y la laguna volvió a llenarse.</li>
+                        <li><strong>Walter Raleigh:</strong> el cortesano inglés hizo dos viajes a la Guayana. En 1617 envió a su hijo Wat río arriba por el Orinoco, donde murió en combate con los españoles. De regreso en Inglaterra, el rey Jacobo ordenó decapitarlo, entre otras cosas por desobedecer órdenes.</li>
+                    </ul>
+                    <p>La búsqueda costó innumerables vidas.</p>
+                    <div class="sello"><b>Radial · papel envejecido</b><small>radial-gradient(circle,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+            </section>
+            <!-- Parte 2 · Arqueología: los tesoros que sí estaban -->
+            <section class="parte">
+                <h2 class="titulo-parte">Parte 2 · Arqueología: los tesoros que sí estaban</h2>
+                <p class="parte-intro">Imagina una expedición por el norte del desierto de Atacama, en Chile. Un supuesto mapa promete llevar a la ciudad perdida del oro. Cada pista conduce a un hallazgo real. Al final no hay oro, pero sí un patrimonio enorme.</p>
+                <!-- Capítulo 5: recorte lineal · papel envejecido -->
+                <article class="caja caja-5 lineal" id="huellas">
+                    <span class="numero">Capítulo 5</span>
+                    <h3>Huellas de dinosaurio</h3>
+                    <figure class="foto-capitulo"><img src="huellas.jpg" alt="Huellas de dinosaurio de tres dedos marcadas en la tierra"><figcaption>Huellas de un terópodo (ilustración)</figcaption></figure>
+                    <ul>
+                        <li>Son cinco pisadas de un dinosaurio carnívoro, de las más grandes halladas en América: miden casi un metro de largo.</li>
+                        <li>Se atribuyen a un gran terópodo, un carnívoro que corría sobre dos patas; en el relato de la expedición se le compara con el giganotosaurio, aún más grande que el tiranosaurio rex.</li>
+                        <li>Hace unos 100 millones de años la zona tenía vegetación abundante y bosques.</li>
+                        <li>A simple vista parecen hoyos, pero las pisadas son piezas de estudio tan importantes como los huesos.</li>
+                    </ul>
+                    <div class="sello"><b>Lineal · papel envejecido</b><small>linear-gradient(180deg,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+                <!-- Capítulo 6: recorte radial · papel envejecido -->
+                <article class="caja caja-6 radial" id="geoglifos">
+                    <span class="numero">Capítulo 6</span>
+                    <h3>Geoglifos</h3>
+                    <ul>
+                        <li>Son dibujos gigantes sobre los cerros, hechos por los primeros habitantes de la zona hace más de mil años.</li>
+                        <li>Algunos pensaron que servían para comunicarse con extraterrestres. En realidad son arte rupestre y reflejan la gran odisea de vida de esos pueblos.</li>
+                        <li>La figura más llamativa es un humanoide de unos 86 metros. Su mano derecha, en forma de «V», marca el norte.</li>
+                    </ul>
+                    <div class="sello"><b>Radial · papel envejecido</b><small>radial-gradient(circle,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+                <!-- Capítulo 7: recorte lineal · papel envejecido -->
+                <article class="caja caja-7 lineal" id="petroglifos">
+                    <span class="numero">Capítulo 7</span>
+                    <h3>Petroglifos</h3>
+                    <ul>
+                        <li>Son grabados en roca que muestran escenas de la vida cotidiana.</li>
+                        <li>Datan de entre los años 800 y 1200 y expresan la concepción del mundo de los pueblos precolombinos.</li>
+                        <li>Una de las figuras es un perro de doce patas tallado en la piedra, que señala el camino hacia Arica.</li>
+                    </ul>
+                    <div class="sello"><b>Lineal · papel envejecido</b><small>linear-gradient(180deg,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+                <!-- Capítulo 8: recorte radial · papel envejecido -->
+                <article class="caja caja-8 radial" id="chinchorro">
+                    <span class="numero">Capítulo 8</span>
+                    <h3>Momias chinchorro</h3>
+                    <ul>
+                        <li>Se exhiben en el Museo Arqueológico de Arica. Son más antiguas que las egipcias y las hicieron los chinchorro, pescadores que habitaron la costa.</li>
+                        <li>Retiraban la piel y los órganos del difunto, y luego reconstruían el cuerpo con barro, paja y una sustancia resinosa.</li>
+                        <li>Vivían en bandas, en refugios cavados en la arena, y fabricaban con gran habilidad sus utensilios de pesca.</li>
+                        <li>En 2021 la UNESCO inscribió el sitio como Patrimonio Mundial: contiene la evidencia arqueológica más antigua conocida de momificación artificial.</li>
+                        <li>Las momias más antiguas vienen del sitio Camarones 14, con unos 7,600 años de antigüedad.</li>
+                    </ul>
+                    <div class="sello"><b>Radial · papel envejecido</b><small>radial-gradient(circle,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+                <!-- Capítulo 9: recorte lineal · papel envejecido -->
+                <article class="caja caja-9 lineal" id="pucara">
+                    <span class="numero">Capítulo 9</span>
+                    <h3>El pucará</h3>
+                    <ul>
+                        <li>Es una fortaleza defensiva construida entre los años 1000 y 1400.</li>
+                        <li>Los pucarás se levantaban en valles cordilleranos para defenderse de pueblos rivales del altiplano.</li>
+                        <li>Varios formaban una especie de confederación bajo un caudillo, para controlar la tierra y la distribución de alimentos.</li>
+                    </ul>
+                    <div class="sello"><b>Lineal · papel envejecido</b><small>linear-gradient(180deg,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+            </section>
+            <!-- Parte 3 · Conclusión -->
+            <section class="parte">
+                <h2 class="titulo-parte">Parte 3 · Conclusión</h2>
+                <!-- Capítulo 10: recorte radial · papel envejecido -->
+                <article class="caja caja-10 radial" id="conclusion">
+                    <span class="numero">Capítulo 10</span>
+                    <h3>El tesoro estaba en el camino</h3>
+                    <p>Al final de la ruta no hay ciudad ni oro, solo piedras y tierra. La revelación es que el mapa era un invento para llevar al explorador a conocer todos esos restos arqueológicos.</p>
+                    <ul>
+                        <li><strong>Lo profesional:</strong> El Dorado empezó como una ceremonia real de coronación muisca. La codicia europea la convirtió en una ciudad imaginaria, y esa ciudad nunca se encontró. José Oliver, profesor de arqueología en el University College London, explica que la leyenda perdura porque «queremos que sea cierta».</li>
+                        <li><strong>Lo divertido:</strong> los conquistadores drenaron lagunas, cavaron túneles y cruzaron selvas por un tesoro que no existía. Mientras tanto, a un paso había huellas de dinosaurio, dibujos de 86 metros y momias más antiguas que las egipcias.</li>
+                        <li><strong>La enseñanza:</strong> los restos modestos también tienen sentido. No somos los primeros ni los últimos en existir; somos apenas una anécdota en el tiempo. Cegado por la ambición, el explorador no vio el tesoro que tenía delante. Nuestro deber es valorarlo y preservarlo.</li>
+                    </ul>
+                    <blockquote>El oro de El Dorado se quedó en el fondo de una laguna. El verdadero tesoro está en los museos y en el desierto, y hay que cuidarlo.</blockquote>
+                    <div class="sello"><b>Radial · papel envejecido</b><small>radial-gradient(circle,<br>crema, ocre, sepia)<br>border-radius: 24px · box-shadow</small></div>
+                </article>
+            </section>
+            </main>
+
+            <footer class="pie">
+                <p>Serie de investigación: leyendas de América · Las imágenes son ilustraciones.</p>
+                <p>
+                    Fuentes: <a href="https://www.worldhistory.org/trans/es/1-12551/el-dorado/">Enciclopedia de la Historia del Mundo</a> ·
+                    <a href="https://www.bbc.com/mundo/noticias/2013/01/130115_cultura_eldorado_yv">BBC Mundo</a> ·
+                    <a href="https://chile.un.org/es/137604-patrimonio-mundial-asentamiento-y-momificaci%C3%B3n-artificial-de-la-cultura-chinchorro-es">ONU Chile: cultura chinchorro</a>
+                </p>
+            </footer>
+
+        </div>
+
+        <script src="lectura.js"></script>
+    </body>
+</html>

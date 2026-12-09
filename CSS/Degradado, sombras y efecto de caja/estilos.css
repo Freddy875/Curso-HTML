@@ -1,0 +1,667 @@
+/* ==========================================================================
+   PRÁCTICA: EFECTOS DE CAJA (BORDES, SOMBRAS Y DEGRADADOS)
+   Objetivo: maquetar la investigación de El Dorado como un cuaderno de campo
+   donde cada capítulo vive en una caja con un efecto distinto:
+   - border-radius   esquinas redondeadas (iguales, distintas o elípticas)
+   - box-shadow      sombras: simples, en capas, interiores (inset) y de brillo
+   - linear-gradient y radial-gradient   degradados de fondo
+   Sintaxis de box-shadow:
+   box-shadow: [inset] desplazamiento-x desplazamiento-y desenfoque expansión color;
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 20px;      /* ancho del marco de cuero */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior para que el texto no quede debajo del marco ni de la hebilla */
+    padding: 0 110px 60px 60px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 120px;
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 130px;
+    height: 130px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO EN HORIZONTAL
+   display: flex pone el texto y la foto lado a lado.
+   align-items: center los alinea al centro en vertical.
+   -------------------------------------------------------------------------- */
+.encabezado {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.encabezado-texto {
+    flex: 1 1 380px;
+}
+
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Caveat", cursive;
+    font-size: 84px;
+    line-height: 1;
+}
+
+.subtitulo {
+    font-family: "Kalam", cursive;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.introduccion {
+    font-size: 21px;
+}
+
+/* Foto pegada con cinta */
+.foto {
+    flex: 1 1 380px;
+    max-width: 540px;
+    background-color: #f6ecd2;
+    padding: 12px 12px 8px;
+    box-shadow: 0 12px 22px rgba(60, 30, 5, 0.4);
+    transform: rotate(2deg);
+    position: relative;
+}
+
+.foto::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 120px;
+    height: 30px;
+    background-color: rgba(240, 225, 170, 0.8);
+    transform: translateX(-50%) rotate(-4deg);
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: sepia(0.3);              /* tono antiguo */
+}
+
+.foto figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    text-align: center;
+    padding-top: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   .container envuelve toda la página. Es el patrón más común para centrar:
+   max-width   el contenido nunca mide más de 1150px, aunque la pantalla sea enorme
+   margin: 0 auto   reparte el espacio sobrante a la izquierda y a la derecha
+   width: 100%      en pantallas pequeñas ocupa todo el ancho disponible
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   PORTADA CON MARCA DE AGUA (BACKGROUND + TRANSPARENCIA)
+   El encabezado tiene dos capas de fondo, separadas por comas:
+   1) arriba, un degradado de color papel con rgba() casi opaco (0.86):
+      funciona como un velo que deja ver la foto apenas, como marca de agua
+   2) abajo, la foto del templo con url()
+   background-size: cover       la foto cubre todo el encabezado
+   background-position: center  se centra
+   background-repeat: no-repeat no se repite como mosaico
+   -------------------------------------------------------------------------- */
+.portada {
+    padding: 30px;
+    border: 2px solid var(--tinta);
+    border-radius: 6px;
+    background-image:
+        linear-gradient(90deg, rgba(246, 236, 208, 0.95) 40%, rgba(246, 236, 208, 0.78)),
+        url("templo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 6px 8px 0 rgba(30, 20, 12, 0.3);
+}
+
+/* Pie de la foto sobre un velo hsla(): el texto se lee y la foto se intuye */
+.foto {
+    position: relative;
+}
+
+.foto figcaption {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    padding: 6px 10px;
+    color: #fffaf0;
+    background-color: hsla(30, 60%, 12%, 0.75);
+}
+
+
+/* --------------------------------------------------------------------------
+   REPRODUCTOR (FIJO ARRIBA)
+   position: sticky lo deja pegado arriba mientras haces scroll.
+   Sus botones también usan border-radius y box-shadow.
+   -------------------------------------------------------------------------- */
+.reproductor {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 10px 18px;
+    max-width: 1150px;
+    margin: 0 auto 30px;
+    padding: 12px 18px;
+    background-image: linear-gradient(180deg, #4a2c14, #2e1a0b);   /* cuero de arriba a abajo */
+    color: #f6e7c1;
+    border-radius: 0 0 16px 16px;                                    /* solo las esquinas de abajo */
+    box-shadow: 0 8px 18px rgba(30, 20, 12, 0.45);
+}
+
+.estado {
+    flex: 1 1 240px;
+    font-size: 15px;
+}
+
+.estado b {
+    display: block;
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    color: #e8b64a;
+}
+
+.progreso {
+    height: 8px;
+    margin-top: 6px;
+    background-color: rgba(246, 231, 193, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progreso i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background-image: linear-gradient(90deg, #c8952e, #f3d36b);
+}
+
+.controles {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 6px;
+}
+
+.controles button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 56px;
+    min-height: 48px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #f6e7c1;
+    background-color: transparent;
+    border: 2px solid #f6e7c1;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.controles button svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* Botón principal: degradado dorado y brillo */
+.controles .principal {
+    color: #2e1a0b;
+    border-color: #f3d36b;
+    background-image: linear-gradient(180deg, #f3d36b, #c8952e);
+    box-shadow: 0 0 12px rgba(243, 211, 107, 0.6);
+}
+
+.controles button:hover {
+    box-shadow: 0 0 0 3px rgba(246, 231, 193, 0.35);
+}
+
+.velocidad {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+}
+
+.velocidad input {
+    accent-color: #c8952e;
+}
+
+/* Lista para elegir voz de mujer u hombre */
+.velocidad select {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 4px 8px;
+    color: #2e1a0b;
+    background-image: linear-gradient(180deg, #f6e7c1, #e0c98f);
+    border: 2px solid #f3d36b;
+    border-radius: 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   PARTES (1, 2 Y 3)
+   Cada parte es una sección con su título en una banda con degradado.
+   Las cajas dentro de la parte se acomodan con flexbox en dos columnas.
+   -------------------------------------------------------------------------- */
+.parte {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 46px 34px;
+    margin-top: 40px;
+}
+
+.titulo-parte {
+    flex-basis: 100%;
+    padding: 10px 22px;
+    font-family: "Caveat", cursive;
+    font-size: 36px;
+    color: #fff8e6;
+    background-image: linear-gradient(90deg, #7a4a12, #c8952e 60%, rgba(200, 149, 46, 0));
+    border-radius: 999px 0 0 999px;   /* un valor enorme deja el lado izquierdo totalmente redondo */
+}
+
+.parte-intro {
+    flex-basis: 100%;
+    font-size: 19px;
+    font-style: italic;
+}
+
+
+/* --------------------------------------------------------------------------
+   RECORTE DE PERIÓDICO (BASE DE CADA CAPÍTULO)
+   Cada capítulo es una hoja pegada en el cuaderno; el degradado se
+   intercala (lineal, radial). Variables:
+   --tinta-caja    color del texto
+   --acento-caja   color del número, viñetas y sello
+   --corte          color de la línea punteada de corte
+   -------------------------------------------------------------------------- */
+.caja {
+    --tinta-caja: #1a1a1a;
+    --acento-caja: #8a2f17;
+    --corte: rgba(0, 0, 0, 0.35);
+    position: relative;
+    flex: 1 1 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 28px 22px;
+    color: var(--tinta-caja);
+    /* Línea de corte punteada por dentro: outline sigue el border-radius */
+    outline: 2px dashed var(--corte);
+    outline-offset: -12px;
+    transition: transform 0.3s;
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    color: var(--acento-caja);
+}
+
+/* Titular de periódico: letra de imprenta con doble raya abajo */
+.caja h3 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 30px;
+    line-height: 1.15;
+    padding-bottom: 8px;
+    border-bottom: 4px double var(--tinta-caja);
+}
+
+.caja ul,
+.caja ol {
+    padding-left: 22px;
+}
+
+.caja li {
+    margin-bottom: 6px;
+}
+
+.caja li::marker {
+    color: var(--acento-caja);
+}
+
+.mini-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    color: var(--acento-caja);
+}
+
+.veredicto {
+    font-size: 20px;
+}
+
+.ficha {
+    padding: 10px 12px;
+    background-color: var(--resalte);
+    border-left: 5px solid var(--acento-caja);
+    border-radius: 0 10px 10px 0;
+}
+
+blockquote {
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+    line-height: 1.15;
+    padding: 10px 16px;
+    border-left: 5px solid var(--acento-caja);
+    background-color: var(--resalte);
+    border-radius: 0 12px 12px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    text-align: left;
+    color: var(--acento-caja);
+    border-bottom: 2px solid var(--tinta-caja);
+    padding: 4px 8px;
+}
+
+td {
+    padding: 8px;
+    vertical-align: top;
+    border-bottom: 1.5px dashed var(--corte);
+}
+
+/* Foto del capítulo 5: esquinas redondeadas y sombra */
+.foto-capitulo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 6px 12px rgba(30, 20, 12, 0.45);
+}
+
+.foto-capitulo figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* Sello al pie: dice qué tinta y qué efectos usa el recorte.
+   margin-top: auto lo empuja al fondo de la caja. */
+.sello {
+    margin-top: auto;
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 14px 6px;
+    color: var(--acento-caja);
+    border: 4px double var(--acento-caja);
+    border-radius: 10px;
+    transform: rotate(-4deg);
+    text-align: center;
+}
+
+.sello b {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sello small {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Resaltado de le/* --------------------------------------------------------------------------
+   COLORES DE LOS DEGRADADOS: PAPEL ENVEJECIDO
+   Tres colores para todas las cajas: crema → ocre → sepia,
+   como hojas que se oscurecen con el tiempo.
+   El texto es tinta oscura y los detalles van en tinta roja.
+   -------------------------------------------------------------------------- */
+.caja {
+    --crema: #f8eed6;
+    --ocre: #e6c283;
+    --sepia: #b98a52;
+    --tinta-caja: #1e140c;
+    --acento-caja: #8a2f17;
+    --corte: rgba(30, 20, 12, 0.4);
+    --resalte: rgba(255, 255, 255, 0.5);
+}
+
+
+/* --------------------------------------------------------------------------
+   DOS DEGRADADOS INTERCALADOS (MISMOS COLORES)
+   .lineal  (capítulos impares)  crema arriba, ocre en medio, sepia abajo
+   .radial  (capítulos pares)    crema al centro, ocre y sepia en las orillas
+   En el radial, "crema 35%" deja el centro claro un buen tramo antes de cambiar.
+   -------------------------------------------------------------------------- */
+.lineal {
+    background-image: linear-gradient(180deg, var(--crema), var(--ocre), var(--sepia));
+}
+
+.radial {
+    background-image: radial-gradient(circle at center, var(--crema) 35%, var(--ocre) 75%, var(--sepia));
+}
+
+
+/* --------------------------------------------------------------------------
+   BORDES REDONDEADOS Y SOMBRA (IGUALES EN TODOS)
+   border-radius: 24px         redondea las cuatro esquinas
+   box-shadow: dos sombras separadas por coma:
+     8px 10px 0     sombra dura desplazada (como papel pegado)
+     0 16px 24px    sombra suave y difuminada debajo
+   -------------------------------------------------------------------------- */
+.caja {
+    border-radius: 24px;
+    box-shadow:
+        8px 10px 0 rgba(30, 20, 12, 0.3),
+        0 16px 24px rgba(30, 20, 12, 0.35);
+}
+
+/* El último capítulo ocupa todo el ancho */
+.caja-10 {
+    flex-basis: 100%;
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 44px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.pie p {
+    margin-bottom: 8px;
+}
+
+.pie a {
+    color: #a0401f;
+}
+
+
+/* --------------------------------------------------------------------------
+   PANTALLAS PEQUEÑAS (CELULAR)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    :root {
+        --grosor-marco: 12px;
+    }
+
+    body {
+        padding: 0 54px 40px 26px;
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 52px;
+    }
+
+    .hebilla {
+        width: 70px;
+    }
+
+    .esquina-rota {
+        width: 80px;
+        height: 80px;
+    }
+
+    .foto {
+        transform: none;
+    }
+
+    .portada {
+        padding: 18px;
+    }
+
+    .caja {
+        flex-basis: 100%;
+        padding: 20px 18px 16px;
+    }
+
+
+    /* En celular los botones solo muestran el ícono */
+    .controles button span {
+        display: none;
+    }
+
+    .controles button {
+        min-width: 44px;
+    }
+
+    .titulo-parte {
+        font-size: 28px;
+    }
+}
