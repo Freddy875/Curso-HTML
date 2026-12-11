@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 clásicos que marcaron la industria y las pistas</title>
+<meta name="claude:search" content="Cuaderno de campo con una investigación sobre siete autos clásicos de 1925 a 1964, del Rolls-Royce Phantom I al Porsche 911. Una tabla escrita a mano con letra sencilla muestra marca, modelo, año y una foto pegada que se amplía al pasar el cursor; al dar clic se abre la hoja de cada auto con su importancia y datos curiosos. Hoja sepia arrancada sobre tapa de cuero con costura y hebilla doradas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main class="cuaderno">
+  <!-- Textura del cuero -->
+  <svg class="textura" aria-hidden="true" preserveAspectRatio="none" style="mix-blend-mode:multiply;opacity:.55">
+    <filter id="cuero"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"></feTurbulence><feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.07  0 0 0 0.9 0"></feColorMatrix></filter>
+    <rect width="100%" height="100%" filter="url(#cuero)"></rect>
+  </svg>
+  <svg class="textura" aria-hidden="true" preserveAspectRatio="none" style="mix-blend-mode:soft-light;opacity:.6">
+    <filter id="arrugascuero"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="3"></feTurbulence><feDiffuseLighting lighting-color="#ffffff" surfaceScale="3"><feDistantLight azimuth="45" elevation="55"></feDistantLight></feDiffuseLighting></filter>
+    <rect width="100%" height="100%" filter="url(#arrugascuero)"></rect>
+  </svg>
+  <div class="costura" aria-hidden="true"></div>
+
+  <div class="marco">
+    <div class="fibra" aria-hidden="true"></div>
+    <div class="hoja">
+      <!-- Arrugas y grano del papel -->
+      <svg class="textura" aria-hidden="true" preserveAspectRatio="none" style="mix-blend-mode:multiply;opacity:.5">
+        <filter id="arrugas"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="5" seed="11"></feTurbulence><feDiffuseLighting lighting-color="#fff6e0" surfaceScale="2.4"><feDistantLight azimuth="135" elevation="58"></feDistantLight></feDiffuseLighting></filter>
+        <rect width="100%" height="100%" filter="url(#arrugas)"></rect>
+      </svg>
+      <svg class="textura" aria-hidden="true" preserveAspectRatio="none" style="mix-blend-mode:multiply;opacity:.25">
+        <filter id="grano"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5"></feTurbulence><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.8 0"></feColorMatrix></filter>
+        <rect width="100%" height="100%" filter="url(#grano)"></rect>
+      </svg>
+      <div class="cafe" aria-hidden="true"></div>
+
+      <!-- ===== Vista: índice con la tabla ===== -->
+      <section id="vista-inicio">
+        <div class="etiqueta"><span>Hoja n.º 1 · Investigación</span><span>1925 – 1964</span></div>
+        <h1>7 clásicos que marcaron la industria y las pistas</h1>
+        <svg class="subrayado" viewBox="0 0 380 16" aria-hidden="true"><path d="M2 10 C 60 4, 120 15, 190 8 S 320 4, 378 11" fill="none" stroke="#1b1712" stroke-width="2.2" stroke-linecap="round"></path></svg>
+        <p>El hilo conductor es cómo pasamos del lujo artesanal (Phantom I) al auto popular (Escarabajo), luego a los deportivos de carreras con matrícula (300 SL, E-Type, 250 GTO) y, por último, a los iconos de producción masiva y longevidad (Mustang, 911).</p>
+
+        <h2>Los autos</h2>
+        <table class="tabla">
+          <thead><tr><th>Marca</th><th>Modelo</th><th>Año</th><th>Imagen</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+        <p class="nota">Acerca el cursor a una foto para verla grande; dale clic para abrir la hoja del auto.</p>
+
+        <h2>Línea de tiempo y roles</h2>
+        <ol class="linea" id="linea"></ol>
+
+        <h2>Cierre</h2>
+        <p>Entre 1925 y 1964, el automóvil pasó de ser un objeto de ricos a un fenómeno de masas y un arma de competencia. El Escarabajo se fabricó por millones y el 250 GTO, apenas por decenas, pero hoy ambos son leyendas por razones opuestas. Como dato final, el 911 tuvo que cambiar de nombre por un problema de marcas con Peugeot, y aun así hoy nadie se acuerda del 901.</p>
+
+        <h2 id="fuentes">Fuentes</h2>
+        <ol class="fuentes" id="lista-fuentes"></ol>
+      </section>
+
+      <!-- ===== Vista: hoja de cada auto ===== -->
+      <section id="vista-auto" hidden></section>
+    </div>
+  </div>
+
+  <!-- Correa de cuero con hebilla dorada -->
+  <div class="correa" aria-hidden="true"><i class="puntada"></i><i class="remache"></i><i class="hebilla"></i><i class="lengueta"></i><i class="pasador"></i></div>
+</main>
+
+<script>
+{
+  /* ---------- Fuentes ---------- */
+  const fuentes = [
+    ['Rolls-Royce Phantom I - Wikipedia','https://es.wikipedia.org/wiki/Rolls-Royce_Phantom_I'],
+    ['Los coches más míticos de la historia de la automoción','https://periodismodelmotor.com/coches-mas-miticos-historia-automocion/296067/'],
+    ['Historia del Porsche 911 — La línea que nunca cambió su forma','https://theautoatlas.com/es/sports-cars/supercars/porsche-911/'],
+    ['Viejas glorias: esta es la historia del Mercedes 300 SL \'Alas de gaviota\'','https://www.topgear.es/deportivos/viejas-glorias-historia-mercedes-300-sl-alas-gaviota-171764'],
+    ['eRacing Cars & Tracks','https://www3.roarington.com/simulators/cars-and-tracks'],
+    ['Los 10 mejores coches de la historia','https://www.autofacil.es/10-mejores-coches-historia/'],
+    ['El diseño es subjetivo, pero intenta negar que estos son los 14 autos más atractivos que han existido','https://www.motorpasion.com.mx/industria/top-autos-atractivos-historia'],
+    ['Los 10 coches más bellos de la historia','https://periodismodelmotor.com/10-coches-bellos-historia/339571/'],
+    ['Los 25 carros más bellos de todos los tiempos - Univision','https://www.univision.com/noticias/ranking-de-autos/los-25-carros-mas-bellos-de-todos-los-tiempos-fotos'],
+    ['12 Of The Most Beautiful Vintage Cars Every Collector Wants','https://www.yahoo.com/lifestyle/slideshows/12-most-beautiful-vintage-cars-143500950.html'],
+    ['Los 10 diseños automotrices más atractivos de la historia','http://noticias.autocosmos.com.uy/2024/02/18/los-10-disenos-automotrices-mas-atractivos-de-la-historia'],
+    ['Porsche 911 — Sesenta años del deportivo con motor trasero, 1964–2026','https://theautoatlas.com/es/coches-deportivos/porsche-911/'],
+    ['Ford Mustang 1964, el primero de todos — 8000vueltas.com','https://8000vueltas.com/2014/06/09/ford-mustang-1964-el-primero-de-todos'],
+    ['Legendary Cars, Model by Model | Sports Car Digest','https://sportscardigest.com/cars/'],
+    ['Los 20 coches deportivos más bellos de todos los tiempos','https://www.autobild.es/listas/20-coches-deportivos-bellos-todos-tiempos-1047757']
+  ];
+
+  /* ---------- Autos (un capítulo cada uno) ---------- */
+  const autos = [
+    { id:'phantom-i', marca:'Rolls-Royce', modelo:'Phantom I', anio:1925, img:'img/phantom-i.jpg',
+      rol:'Lujo artesanal y producción en dos países',
+      secciones:[['Relevancia industrial','Reemplazó al Silver Ghost con un motor de seis cilindros en línea y válvulas superiores, más grande que el anterior. Se fabricó de 1925 a 1931. [1]']],
+      datos:['Se produjeron 3.512 unidades: 2.269 en Derby, Inglaterra, y 1.240 en Springfield, Massachusetts. [1]',
+             'Entre otros problemas, la culata de aluminio de 1925 causó corrosión. [1]',
+             'Es un ejemplo temprano de un fabricante británico de lujo con fábrica en Estados Unidos.'] },
+    { id:'escarabajo', marca:'Volkswagen', modelo:'Tipo 1 «Escarabajo»', anio:1938, img:'img/escarabajo.jpg',
+      rol:'Motorización masiva',
+      secciones:[['Relevancia industrial','Se concibió para motorizar al pueblo alemán y llegó mucho más lejos de lo previsto. [2] Su fábrica puso la primera piedra el 26 de mayo de 1938. [3]']],
+      datos:['La primera generación se produjo hasta 1978 con 19,5 millones de unidades, y en Sudamérica se siguió fabricando después. [2]',
+             'Otras fuentes cuentan 21,5 millones de Escarabajos entre 1938 y 2003. [3]',
+             'Resurgió en 1997 con el New Beetle. [2]',
+             'México fue uno de los países donde más se fabricó, aunque eso no figura en las fuentes que consulté.'] },
+    { id:'300-sl', marca:'Mercedes-Benz', modelo:'300 SL «Gullwing»', anio:1954, img:'img/300-sl.jpg',
+      rol:'Carreras convertidas en auto de calle y la inyección directa',
+      secciones:[['Carreras','Nació del 300 SL de competición (W194), de 1950, con chasis tubular ligero. Ganó en Le Mans, Berna, Nürburgring y la Carrera Panamericana, y fue segundo en la Mille Miglia de 1952. [4]'],
+                 ['Industria','Era el coche de producción más rápido de su época. [5] Fue el primer auto con motor de gasolina de inyección directa. [6] Su motor de 3,0 litros daba 240 CV y llegaba a unos 260 km/h. [7][8]']],
+      datos:['Existe porque Max Hoffman, importador de la marca en Estados Unidos, convenció a Mercedes de fabricar una versión de calle. [9]',
+             'Se produjeron entre 1.371 y 1.400 unidades. [10][4] Alrededor de 1.100 se vendieron en EE. UU., el 80% del total. [4]',
+             'Las puertas de ala de gaviota se debieron al chasis tubular. La versión descapotable llegó en 1957 y perdió esas puertas. [8]',
+             'En 2020, un Gullwing de acero se vendió en 1,152 millones de dólares. Uno de los 29 con carrocería de aluminio alcanzó 5,01 millones. [10]'] },
+    { id:'e-type', marca:'Jaguar', modelo:'E-Type', anio:1961, img:'img/e-type.jpg',
+      rol:'Belleza y tecnología accesibles',
+      secciones:[['Carreras','Su mecánica viene del D-Type, ganador de Le Mans en 1955, 1956 y 1957. [9] Existió además el E-Type Lightweight de competición, con monocasco de aluminio, 100 libras más ligero que el Ferrari 250 GTO. [5]'],
+                 ['Industria','Se presentó en marzo de 1961 en el Salón de Ginebra. [8] Traía frenos de disco en las cuatro ruedas y suspensión independiente en ambos ejes. [11] Se vendía a un precio muy competitivo para su rendimiento.']],
+      datos:['Enzo Ferrari lo describió como el «coche más bello jamás fabricado». [9][8]',
+             'Estuvo en producción de 1961 a 1975, con casi 80.000 unidades. [8][6]',
+             'Los motores iniciales eran de seis cilindros en línea; la última generación usó un V12. [6]',
+             'Diseñado por Malcolm Sayer, ingeniero aeronáutico. [9]'] },
+    { id:'250-gto', marca:'Ferrari', modelo:'250 GTO', anio:1962, img:'img/250-gto.jpg',
+      rol:'Máximo exponente de la homologación y el coleccionismo',
+      secciones:[['Carreras','Se presentó en febrero de 1962 en Maranello, con el único objetivo de ganar el campeonato GT del Grupo 3 de la FIA. [5] Debutó en las 12 Horas de Sebring de 1962 con un segundo lugar. Fue campeón de su categoría en 1962, 1963 y 1964. [5]'],
+                 ['Industria','«GTO» significa <i>Gran Turismo Omologato</i>. [11] Se hizo para cumplir la regla de que los autos de competición debían venderse también para la calle. [9] Usaba el V12 Colombo de 3,0 litros con seis carburadores Weber y unos 300 CV. [8]']],
+      datos:['Se fabricaron entre 34 y 39 unidades según la fuente, lo más citado es 36. [7][10][11] Esa discrepancia es parte de su leyenda.',
+             'Cada comprador debía ser aprobado por Enzo Ferrari. [9]',
+             'Es el auto más caro de la historia: 55 millones de dólares en una subasta anterior. [9] Otro ejemplar se vendió por 48,405 millones en 2023. [10]',
+             'Sergio Scaglietti hizo la carrocería, con túnel de viento para el pulido final. [9][10]'] },
+    { id:'mustang', marca:'Ford', modelo:'Mustang', anio:1964, img:'img/mustang.jpg',
+      rol:'Nace la categoría pony car',
+      secciones:[['Relevancia industrial','Ford lo lanzó el 17 de abril de 1964 en la Feria Mundial de Nueva York, en el pabellón diseñado por Walt Disney. [12][13] Dio origen a los «pony cars» y a rivales como el Camaro, el Firebird, el Cougar y el AMX. [13]']],
+      datos:['Vendió 418.812 unidades en su primer año. [12] El primer millón se alcanzó en unos 24 meses. [13]',
+             'El Mustang «64½» es un nombre informal para los primeros modelos, antes del cambio de año modelo en octubre de 1964. [13]',
+             'Su precio era bajo frente a un E-Type de 26.500 francos suizos o un primer 911 de 29.750. [13]',
+             'Luego dio versiones deportivas como el GT350, que compitió en el Trans-Am. [14]'] },
+    { id:'porsche-911', marca:'Porsche', modelo:'911', anio:1964, img:'img/911.jpg',
+      rol:'Longevidad y evolución continua',
+      secciones:[['Relevancia industrial','Es el deportivo más longevo en producción continua. Mantiene la receta de motor bóxer de seis cilindros detrás del eje trasero, carrocería fastback y plazas 2+2. [12] Lleva ocho generaciones, de la 901 a la 992, y más de 1,2 millones de unidades hasta 2023. [3][12]']],
+      datos:['Se presentó como 901 en septiembre de 1963 en Fráncfort. [3] Peugeot tenía derechos sobre los nombres de tres cifras con un cero en medio, así que pasó a llamarse 911. [3]',
+             'Sucedió al 356 y fue diseñado por Ferdinand «Butzi» Porsche. [2][3]',
+             'El 911 clásico, de 1964 a 1989, sumó 89.256 unidades. [12]',
+             'El millón de unidades se alcanzó en mayo de 2017. [3]',
+             'Quedó en quinto lugar en la votación del Coche del Siglo de 1999. [3]'] }
+  ];
+
+  /* ---------- Ayudas ---------- */
+  const conRefs = t => t.replace(/\[(\d+)\]/g, (m, n) => `<sup><a href="${fuentes[n-1][1]}" title="${fuentes[n-1][0].replace(/"/g,'&quot;')}">[${n}]</a></sup>`);
+  const refsDe = a => [...new Set((a.secciones.map(s => s[1]).join(' ') + a.datos.join(' ')).match(/\d+(?=\])/g) || [])].map(Number).sort((x, y) => x - y);
+  const icono = d => `<svg viewBox="0 0 18 18" aria-hidden="true"><path d="${d}"></path></svg>`;
+
+  /* ---------- Tabla del índice ---------- */
+  document.getElementById('filas').innerHTML = autos.map(a => `
+    <tr>
+      <td>${a.marca}</td>
+      <td class="modelo"><a href="#${a.id}">${a.modelo}</a></td>
+      <td class="anio">${a.anio}</td>
+      <td class="foto">${a.img
+        ? `<a class="pegada" href="#${a.id}" aria-label="Abrir la hoja del ${a.marca} ${a.modelo}"><img src="${a.img}" alt="${a.marca} ${a.modelo} de ${a.anio}" loading="lazy"></a>`
+        : `<a class="falta" href="#${a.id}" aria-label="Abrir la hoja del ${a.marca} ${a.modelo} (falta la foto)">Falta la foto</a>`}</td>
+    </tr>`).join('');
+
+  document.getElementById('linea').innerHTML = autos.map(a =>
+    `<li><b>${a.modelo.replace(/ «.*»/, '')} (${a.anio})</b> — ${a.rol}</li>`).join('');
+
+  document.getElementById('lista-fuentes').innerHTML = fuentes.map(f =>
+    `<li><a href="${f[1]}">${f[0]}</a></li>`).join('');
+
+  /* ---------- Hoja de un auto ---------- */
+  const vistaInicio = document.getElementById('vista-inicio');
+  const vistaAuto = document.getElementById('vista-auto');
+
+  function hojaAuto(i) {
+    const a = autos[i], ant = autos[i - 1], sig = autos[i + 1];
+    vistaAuto.innerHTML = `
+      <div class="etiqueta"><span>Hoja n.º ${i + 2} · Capítulo ${i + 1}</span><span>${a.anio}</span></div>
+      <h1>${a.marca} ${a.modelo}</h1>
+      <svg class="subrayado" viewBox="0 0 380 16" aria-hidden="true"><path d="M2 9 C 70 14, 130 3, 200 9 S 330 13, 378 7" fill="none" stroke="#1b1712" stroke-width="2.2" stroke-linecap="round"></path></svg>
+      <figure class="foto-grande">
+        ${a.img
+          ? `<div class="marco-foto"><img src="${a.img}" alt="${a.marca} ${a.modelo} de ${a.anio}"></div>`
+          : `<div class="falta">Falta la foto del ${a.marca} ${a.modelo}</div>`}
+        <figcaption>Fig. ${i + 1} — ${a.marca} ${a.modelo} (${a.anio})</figcaption>
+      </figure>
+      ${a.secciones.map(s => `<h2>${s[0]}</h2><p>${conRefs(s[1])}</p>`).join('')}
+      <h2>Datos curiosos</h2>
+      <ul class="datos">${a.datos.map(d => `<li>${conRefs(d)}</li>`).join('')}</ul>
+      <h2>Fuentes de esta hoja</h2>
+      <ol class="fuentes">${refsDe(a).map(n => `<li value="${n}"><a href="${fuentes[n-1][1]}">${fuentes[n-1][0]}</a></li>`).join('')}</ol>
+      <nav class="botones" aria-label="Navegar entre hojas">
+        <a class="boton" href="#inicio">${icono('M14 3 L4 9 L14 15')}Volver a la tabla</a>
+        ${ant ? `<a class="boton" href="#${ant.id}">${icono('M10 4 L5 9 L10 14 M15 4 L10 9 L15 14')}${ant.modelo.replace(/ «.*»/, '')}</a>` : ''}
+        ${sig ? `<a class="boton" href="#${sig.id}">${sig.modelo.replace(/ «.*»/, '')}${icono('M3 4 L8 9 L3 14 M8 4 L13 9 L8 14')}</a>` : ''}
+      </nav>`;
+  }
+
+  /* ---------- Cambio de vista según el #nombre ---------- */
+  function mostrar() {
+    const id = location.hash.slice(1);
+    const i = autos.findIndex(a => a.id === id);
+    if (i >= 0) {
+      hojaAuto(i);
+      vistaInicio.hidden = true;
+      vistaAuto.hidden = false;
+      document.title = `${autos[i].marca} ${autos[i].modelo} — 7 clásicos`;
+      window.scrollTo(0, 0);
+    } else {
+      vistaAuto.hidden = true;
+      vistaInicio.hidden = false;
+      document.title = '7 clásicos que marcaron la industria y las pistas';
+      if (id === 'inicio') window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Ignorar archivos .zip y .pdf en la raíz del repositorio
+/*.zip
+/*.pdf

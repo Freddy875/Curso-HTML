@@ -1,0 +1,119 @@
+/* ==========================================================
+   Cuaderno de campo — 7 clásicos (estilos)
+   Colores y letras del sistema de diseño "Cuaderno de campo"
+   ========================================================== */
+:root{
+  --escritorio:#140d07;--cuero-oscuro:#33200f;--cuero:#5c3a1e;--cuero-claro:#74492a;
+  --hoja:#ead6a6;--hoja-media:#dcbf86;--borde-quemado:#b48a4e;--fibra:#f2e4c0;
+  --tinta:#1b1712;--tinta-suave:#3a2e20;--dorado:#c9a24a;--dorado-claro:#e8c873;--dorado-oscuro:#8a6a22;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--escritorio)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 45% 30%,#2a1c11 0%,var(--escritorio) 70%) fixed;color:var(--tinta);font:19px/1.5 'Patrick Hand','Segoe Print',cursive;overflow-x:clip}
+a{color:var(--tinta)}
+a:hover{color:#5c3a1e}
+:focus-visible{outline:2px dashed var(--tinta);outline-offset:3px}
+
+/* ---------- Tapa de cuero con costura dorada ---------- */
+.cuaderno{position:relative;max-width:1120px;margin:48px auto;padding:46px;border-radius:22px;background:radial-gradient(ellipse at 30% 20%,#6b4224 0%,#4e2f17 45%,var(--cuero-oscuro) 100%);box-shadow:0 24px 50px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.55)}
+.cuaderno>.textura{position:absolute;inset:0;width:100%;height:100%;border-radius:22px;pointer-events:none}
+.costura{position:absolute;inset:16px;border:3px dashed var(--dorado);border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.6),inset 0 1px 0 rgba(0,0,0,.6);pointer-events:none}
+
+/* ---------- Correa con hebilla dorada (mitad del borde derecho) ---------- */
+.correa{position:absolute;right:-70px;top:50%;width:190px;height:76px;margin-top:-38px;border-radius:10px 0 0 10px;background:linear-gradient(180deg,var(--cuero-claro) 0%,#563419 55%,#3b2210 100%);box-shadow:0 8px 14px rgba(0,0,0,.6);z-index:2}
+.correa i{position:absolute;display:block}
+.correa .puntada{left:10px;right:0;top:8px;bottom:8px;border:2px dashed var(--dorado);border-right:0;border-radius:6px 0 0 6px}
+.correa .remache{left:20px;top:33px;width:10px;height:10px;border-radius:50%;background:#1e120a;box-shadow:inset 0 1px 2px rgba(0,0,0,.9)}
+.correa .hebilla{left:52px;top:-15px;width:62px;height:106px;border:8px solid var(--dorado);border-radius:12px;box-shadow:inset 0 0 0 2px var(--dorado-oscuro),0 0 0 1px #7a5a1a,0 4px 8px rgba(0,0,0,.6),inset 0 2px 0 3px rgba(255,236,170,.35)}
+.correa .lengueta{left:36px;top:33px;width:70px;height:10px;border-radius:5px;background:linear-gradient(180deg,#f3d886 0%,var(--dorado) 50%,var(--dorado-oscuro) 100%);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.correa .pasador{left:130px;top:-6px;width:18px;height:88px;border-radius:4px;background:linear-gradient(90deg,#3b2210,#5e3a1d 50%,#3b2210);box-shadow:0 3px 6px rgba(0,0,0,.55)}
+
+/* ---------- Hoja sepia con esquina inferior izquierda arrancada ---------- */
+.marco{position:relative;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.fibra{position:absolute;inset:0;background:var(--fibra);clip-path:polygon(0 0,100% 0,100% 100%,156px 100%,144px calc(100% - 5px),132px 100%,118px calc(100% - 13px),104px calc(100% - 8px),92px calc(100% - 25px),76px calc(100% - 21px),66px calc(100% - 39px),50px calc(100% - 36px),42px calc(100% - 55px),26px calc(100% - 52px),18px calc(100% - 73px),0 calc(100% - 79px))}
+.hoja{position:relative;overflow:hidden;padding:52px 96px 130px 64px;background:radial-gradient(ellipse at 50% 35%,var(--hoja) 0%,var(--hoja-media) 70%,var(--borde-quemado) 100%);box-shadow:inset 0 0 80px rgba(90,50,15,.5);text-shadow:0 0 .6px rgba(27,23,18,.6);clip-path:polygon(0 0,100% 0,100% 100%,150px 100%,138px calc(100% - 8px),126px calc(100% - 3px),112px calc(100% - 16px),98px calc(100% - 11px),86px calc(100% - 28px),70px calc(100% - 24px),60px calc(100% - 42px),44px calc(100% - 39px),36px calc(100% - 58px),20px calc(100% - 55px),12px calc(100% - 76px),0 calc(100% - 82px))}
+.hoja>.textura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hoja>*{position:relative}
+.hoja>.textura{position:absolute}
+.cafe{position:absolute!important;right:-40px;top:-44px;width:150px;height:150px;border-radius:50%;border:6px solid rgba(110,62,20,.2);box-shadow:inset 0 0 14px rgba(110,62,20,.14);pointer-events:none}
+
+/* ---------- Letras a mano ---------- */
+.etiqueta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:17px;color:var(--tinta-suave)}
+h1,h2{font-family:Kalam,'Segoe Print',cursive;font-weight:700;color:var(--tinta)}
+h1{margin:10px 0 0;font-size:clamp(26px,3.6vw,40px);line-height:1.25}
+h2{margin:34px 0 6px;font-size:clamp(20px,2.4vw,25px);line-height:1.3}
+.subrayado{display:block;width:min(380px,80%);height:16px;margin-top:-4px}
+p{margin:8px 0 0;max-width:42em}
+.nota{font-size:17px;color:var(--tinta-suave)}
+sup{font-size:13px;line-height:0}
+sup a{text-decoration:none;color:var(--tinta-suave)}
+
+/* ---------- Tabla en tinta ---------- */
+.tabla{width:100%;margin-top:18px;border-collapse:collapse}
+.tabla th{font-family:Kalam,cursive;font-weight:700;font-size:18px;text-align:left;padding:6px 12px 10px;border-bottom:2px solid var(--tinta)}
+.tabla td{padding:14px 12px;border-bottom:1.5px dashed rgba(27,23,18,.55);vertical-align:middle}
+.tabla td.anio{white-space:nowrap}
+.tabla td.foto{width:190px;text-align:right}
+.tabla .modelo a{text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* Foto pegada con cinta: chiquita; al acercar el cursor se amplía */
+.pegada{position:relative;display:inline-block;width:160px;padding:5px 5px 7px;background:#f3ead2;box-shadow:0 3px 6px rgba(0,0,0,.35);transform:rotate(-2deg);transform-origin:right center;transition:transform .35s ease,box-shadow .35s ease;z-index:1;text-decoration:none}
+tr:nth-child(even) .pegada{transform:rotate(1.8deg)}
+.pegada img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:sepia(.25) contrast(1.02)}
+.pegada::before{content:"";position:absolute;left:50%;top:-9px;width:54px;height:18px;margin-left:-27px;background:rgba(236,224,190,.75);box-shadow:0 1px 2px rgba(0,0,0,.2);transform:rotate(-4deg)}
+.pegada:hover,.pegada:focus-visible{transform:scale(2.6) rotate(0);z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.pegada:hover img,.pegada:focus-visible img{filter:none}
+.falta{display:inline-flex;align-items:center;justify-content:center;text-align:center;width:160px;aspect-ratio:16/9;border:2px dashed var(--tinta);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font-size:16px;color:var(--tinta-suave);text-decoration:none;transform:rotate(-1deg)}
+
+/* ---------- Línea de tiempo ---------- */
+.linea{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:2px solid var(--tinta)}
+.linea li{position:relative;margin:10px 0}
+.linea li::before{content:"";position:absolute;left:-29px;top:12px;width:10px;height:10px;border:2px solid var(--tinta);border-radius:50%;background:var(--hoja)}
+.linea b{font-weight:600}
+
+/* ---------- Hoja de cada auto ---------- */
+.foto-grande{margin:22px 0 4px;max-width:760px}
+.foto-grande .marco-foto{position:relative;padding:8px 8px 12px;background:#f3ead2;box-shadow:0 6px 14px rgba(0,0,0,.4);transform:rotate(-1deg)}
+.foto-grande .marco-foto::before,.foto-grande .marco-foto::after{content:"";position:absolute;top:-10px;width:80px;height:22px;background:rgba(236,224,190,.8);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.foto-grande .marco-foto::before{left:24px;transform:rotate(-6deg)}
+.foto-grande .marco-foto::after{right:24px;transform:rotate(5deg)}
+.foto-grande img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.foto-grande .falta{width:100%;font-size:24px;transform:none}
+figcaption{margin-top:10px;font-size:17px;color:var(--tinta-suave);text-align:center}
+.datos{margin:8px 0 0;padding:0;list-style:none;max-width:44em}
+.datos li{position:relative;margin:8px 0;padding-left:28px}
+.datos li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:2px;background:var(--tinta);transform:rotate(-8deg)}
+.fuentes{margin:6px 0 0;padding-left:28px;font-size:16px;color:var(--tinta-suave);overflow-wrap:anywhere}
+.fuentes a{color:var(--tinta-suave)}
+
+/* ---------- Botones de tinta ---------- */
+.botones{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.boton{min-height:48px;padding:6px 18px;display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid var(--tinta);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font:20px/1.2 'Patrick Hand',cursive;color:var(--tinta);text-decoration:none;cursor:pointer}
+.boton:nth-child(2){border-radius:15px 225px 15px 255px/255px 15px 225px 15px}
+.boton:nth-child(3){border-radius:225px 15px 255px 15px/15px 255px 15px 225px}
+.boton:hover{background:rgba(27,23,18,.07);color:var(--tinta)}
+.boton svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+[hidden]{display:none!important}
+
+/* ---------- Pantallas chicas ---------- */
+@media (max-width:760px){
+  body{font-size:18px}
+  .cuaderno{margin:12px 6px;padding:12px}
+  .costura{inset:8px}
+  .correa{display:none}
+  .hoja{padding:30px 12px 120px}
+  .tabla{font-size:15px;table-layout:fixed}
+  .tabla th:nth-child(3),.tabla td.anio{width:44px}
+  .tabla th:nth-child(4),.tabla td.foto{width:78px}
+  .tabla td{overflow-wrap:anywhere}
+  .tabla th,.tabla td{padding:8px 4px}
+  .tabla th{font-size:14px}
+  .tabla td.foto{width:auto}
+  .pegada,.falta{width:70px}
+  .tabla th:nth-child(4){font-size:12px}
+  .falta{font-size:13px}
+  .pegada:hover,.pegada:focus-visible{transform:scale(1.8) rotate(0)}
+}
