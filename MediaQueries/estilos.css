@@ -1,0 +1,860 @@
+/* ==========================================================================
+   PRÁCTICA: MEDIA QUERIES
+   Objetivo: maquetar el tema de la criptominería como un cuaderno de campo
+   (hoja sepia arrugada, marco de cuero con costura dorada, hebilla y esquina
+   rota) que se adapta a cualquier pantalla con media queries POR RANGOS:
+   1. Primero los estilos comunes, que ya sirven para CELULAR (sin media query).
+   2. @media all and (max-width: 699px)                       → CELULAR
+   3. @media all and (min-width: 700px) and (max-width: 1099px) → TABLET
+   4. @media all and (min-width: 1100px)                      → ESCRITORIO
+   Al final hay otras media queries que no miden el ancho:
+   - (orientation: landscape) and (max-height: 500px) → celular acostado
+   - (hover: hover) → solo si el dispositivo tiene mouse
+   - (prefers-reduced-motion: reduce) → si la persona pidió menos animación
+   - print → cuando se manda a imprimir la página
+   Herramientas que se usan:
+   - <meta name="viewport"> en el HTML
+   - unidades relativas: rem, %, vw y la función clamp()
+   - imágenes flexibles: max-width: 100% y height: auto
+   - flexbox que cambia de columna a fila (flex-direction, flex-wrap)
+   - tarjetas de mito y realidad que se reacomodan en cada rango
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   Las media queries solo cambian estas variables y todo se actualiza solo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --tinta-azul: #2d4a72;     /* tinta azul para la otra postura */
+    --tinta-verde: #2f6b3a;    /* tinta verde para datos positivos */
+    --papel: #d8b675;          /* fondo de la hoja sepia */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla y costura */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Al hacer clic en el índice, la página baja suavemente hasta el capítulo */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 88% 50%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 30% 88%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO CON COSTURA DORADA
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dorada dibujada sobre el cuero con un pseudo-elemento.
+   inset negativo la saca hacia el centro del cuero (mitad del grosor). */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--grosor-marco) / -2);
+    border: 2px dashed rgba(214, 165, 85, 0.8);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa café, costura, agujeros y argolla dorada),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero de abajo.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   max-width limita el ancho en pantallas grandes; width: 100% lo deja
+   encogerse en las pequeñas. margin: 0 auto lo centra.
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   PORTADA (CELULAR: EN COLUMNA)
+   flex-direction: column pone el texto arriba y la foto abajo.
+   -------------------------------------------------------------------------- */
+.portada {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+/* clamp(mínimo, ideal, máximo): el título crece con el ancho de la
+   pantalla (vw = 1% del ancho de la ventana) sin pasarse de los límites */
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.4rem, 11vw, 5.5rem);
+    line-height: 1;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.6rem, 5vw, 2.3rem);
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+/* Sello que dice en qué vista estás. El texto lo pone ::after,
+   y cada rango de media query escribe "celular", "tablet" o "escritorio".
+   Es la forma más fácil de VER qué media query está funcionando. */
+.vista {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 14px;
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+    border: 3px double var(--tinta-roja);
+    border-radius: 10px;
+    transform: rotate(-3deg);
+}
+
+/* Foto como si estuviera pegada en el cuaderno.
+   max-width: 100% impide que se salga de la pantalla
+   y height: auto conserva su proporción. */
+.foto {
+    background-color: #fbf3dc;
+    padding: 10px 10px 6px;
+    box-shadow: 4px 6px 12px rgba(30, 20, 12, 0.4);
+    transform: rotate(1deg);
+}
+
+.foto img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.foto figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 1.15rem;
+    text-align: center;
+    padding-top: 4px;
+}
+
+
+/* --------------------------------------------------------------------------
+   CUERPO E ÍNDICE (CELULAR: ÍNDICE ARRIBA COMO FILA DE BOTONES)
+   flex-wrap: wrap hace que los botones bajen de renglón si no caben.
+   -------------------------------------------------------------------------- */
+.cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.indice-titulo {
+    flex-basis: 100%;
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.indice a {
+    padding: 4px 12px;
+    color: var(--tinta);
+    text-decoration: none;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background-color: rgba(255, 248, 230, 0.5);
+}
+
+
+/* --------------------------------------------------------------------------
+   ENTRADAS DEL CUADERNO (CELULAR: UNA DEBAJO DE OTRA)
+   Cada capítulo es una hoja con degradado de papel envejecido, esquinas
+   redondeadas y sombra. flex: 1 1 100% → ocupa todo el ancho.
+   -------------------------------------------------------------------------- */
+.capitulos {
+    flex: 1;
+    min-width: 0;                  /* deja que el contenido se encoja sin desbordar */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.entrada {
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 20px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 20px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    scroll-margin-top: 20px;       /* al saltar desde el índice no queda pegado arriba */
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    line-height: 1.15;
+    padding-bottom: 6px;
+    border-bottom: 3px double var(--tinta);
+}
+
+/* Subtítulo pequeño dentro de un capítulo ("Cifras recientes") */
+.mini-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.6rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   NÚMEROS DE FUENTE [1], [2]...
+   <sup> sube el texto; aquí lo hacemos chiquito y en tinta roja.
+   -------------------------------------------------------------------------- */
+.cita {
+    font-size: 0.7em;              /* em: relativo al texto que lo rodea */
+    line-height: 0;                /* evita que el renglón se haga más alto */
+    margin-left: 2px;
+}
+
+.cita a {
+    color: var(--tinta-roja);
+    text-decoration: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   RECUADROS DE AVISO (Idea clave, Dato curioso, Riesgo)
+   Todos comparten .aviso; la segunda clase solo cambia el color del borde.
+   El <b> se vuelve bloque para quedar como título del recuadro.
+   -------------------------------------------------------------------------- */
+.aviso {
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-left: 6px solid;
+    border-radius: 0 12px 12px 0;
+}
+
+.aviso b {
+    display: block;
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    line-height: 1.1;
+}
+
+.idea   { border-color: var(--dorado); }
+.dato   { border-color: var(--tinta-azul); }
+.riesgo { border-color: var(--tinta-roja); }
+
+.idea b   { color: #8a5d0c; }
+.dato b   { color: var(--tinta-azul); }
+.riesgo b { color: var(--tinta-roja); }
+
+
+/* --------------------------------------------------------------------------
+   PASOS DEL CAPÍTULO 2 (CELULAR: UNO DEBAJO DE OTRO)
+   list-style: none quita los números del navegador; en su lugar
+   counter() dibuja un número dentro de un círculo con ::before.
+   -------------------------------------------------------------------------- */
+.pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    counter-reset: paso;           /* crea un contador llamado "paso" en 0 */
+}
+
+.pasos li {
+    position: relative;
+    padding: 10px 14px 10px 54px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    counter-increment: paso;       /* cada <li> suma 1 al contador */
+}
+
+.pasos li::before {
+    content: counter(paso);        /* escribe el valor actual: 1, 2, 3, 4 */
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Kalam", cursive;
+    font-weight: bold;
+    color: var(--tinta-roja);
+    border: 2px solid var(--tinta-roja);
+    border-radius: 50%;
+}
+
+
+/* --------------------------------------------------------------------------
+   FECHAS / DATOS DEL HALVING
+   Etiquetas que bajan de renglón si no caben (flex-wrap).
+   -------------------------------------------------------------------------- */
+.fechas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fechas span {
+    padding: 6px 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-left: 4px solid var(--tinta-roja);
+    border-radius: 0 10px 10px 0;
+}
+
+.fechas b {
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    color: var(--tinta-roja);
+    margin-right: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   FICHAS CON NÚMERO GRANDE: .cifras (cap. 4) y .medidores (cap. 6)
+   CELULAR: una debajo de otra. Las .medidores pasan a fila desde tablet.
+   -------------------------------------------------------------------------- */
+.cifras,
+.medidores {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+}
+
+.cifras li,
+.medidores li {
+    flex: 1;
+    padding: 12px 14px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+    border-top: 5px solid var(--dorado);
+}
+
+.cifras b,
+.medidores b {
+    display: block;
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+    line-height: 1.1;
+    color: var(--tinta-roja);
+}
+
+.medidores li {
+    border-top-color: var(--tinta-verde);
+}
+
+.medidores .cuando {
+    font-family: "Caveat", cursive;
+    font-size: 1.2rem;
+    color: var(--tinta-verde);
+}
+
+
+/* --------------------------------------------------------------------------
+   DOS POSTURAS DEL CAPÍTULO 5 (SIEMPRE UNA ARRIBA DE OTRA)
+   -------------------------------------------------------------------------- */
+.comparar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lado {
+    flex: 1;
+    padding: 14px 16px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 14px;
+}
+
+/* Sello inclinado con doble borde, como si fuera de goma */
+.lado .sello {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 0 10px;
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    border: 3px double;            /* sin color: usa el mismo color del texto */
+    border-radius: 8px;
+    transform: rotate(-3deg);
+}
+
+.contra .sello { color: var(--tinta-roja); }
+.favor .sello  { color: var(--tinta-azul); }
+
+
+/* --------------------------------------------------------------------------
+   LISTA DE MÉXICO CON VIÑETA A MANO
+   Se quita la viñeta normal y ::before pone un lápiz ✎.
+   -------------------------------------------------------------------------- */
+.notas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+}
+
+.notas li {
+    position: relative;
+    padding-left: 28px;
+}
+
+.notas li::before {
+    content: "✎";
+    position: absolute;
+    left: 0;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   MITO / REALIDAD DEL CAPÍTULO 9 (CELULAR: TODO EN COLUMNA)
+   Antes era una tabla; ahora son tarjetas hechas con flexbox.
+   .mitos  → la lista de los tres pares
+   .par    → un mito junto con su realidad
+   Cada media query solo cambia flex-direction para reacomodarlos.
+   -------------------------------------------------------------------------- */
+.mitos {
+    display: flex;
+    flex-direction: column;        /* celular: un par debajo de otro */
+    gap: 16px;
+    list-style: none;
+}
+
+.par {
+    flex: 1;
+    display: flex;
+    flex-direction: column;        /* celular: el mito arriba de su realidad */
+    gap: 8px;
+}
+
+.mito,
+.realidad {
+    flex: 1;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+}
+
+/* El mito va tachado y con borde rojo; la realidad, con borde verde */
+.mito {
+    border-left: 5px solid var(--tinta-roja);
+    font-weight: bold;
+    text-decoration: line-through;
+    text-decoration-color: rgba(138, 47, 23, 0.6);
+}
+
+.realidad {
+    border-left: 5px solid var(--tinta-verde);
+}
+
+/* El <b> se vuelve bloque para quedar como título de la tarjeta */
+.mito b,
+.realidad b {
+    display: block;
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    line-height: 1.1;
+}
+
+.mito b {
+    color: var(--tinta-roja);
+    display: inline-block;         /* inline-block para que no lo tache */
+    width: 100%;
+    text-decoration: none;
+}
+
+.realidad b {
+    color: var(--tinta-verde);
+}
+
+
+/* --------------------------------------------------------------------------
+   FRASE FINAL
+   -------------------------------------------------------------------------- */
+blockquote {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    line-height: 1.15;
+    padding: 10px 16px;
+    border-left: 5px solid var(--tinta-roja);
+    background-color: rgba(255, 255, 255, 0.45);
+    border-radius: 0 12px 12px 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA CON FUENTES
+   overflow-wrap: anywhere corta los títulos largos para no desbordar en celular.
+   :target pinta la fuente a la que acabas de saltar desde un [1], [2]...
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 40px;
+    font-size: 1rem;
+}
+
+.fuentes {
+    padding-left: 24px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes li {
+    padding: 2px 6px;
+    border-radius: 6px;
+    scroll-margin-top: 40px;
+}
+
+.fuentes li:target {
+    background-color: rgba(217, 166, 54, 0.45);   /* resaltado como marcatextos */
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+
+
+/* ==========================================================================
+   MEDIA QUERIES POR RANGOS
+   Sintaxis:  @media all and (min-width: X) and (max-width: Y) { ... }
+   - all          → aplica en cualquier tipo de medio (pantalla, impresora...)
+   - and          → TODAS las condiciones deben cumplirse al mismo tiempo
+   - min-width: X → la ventana mide X o más
+   - max-width: Y → la ventana mide Y o menos
+   Así cada bloque es un rango cerrado que NO se encima con los demás:
+       0 ───────── 699 | 700 ──────── 1099 | 1100 ──────── ∞
+          CELULAR      |       TABLET      |   ESCRITORIO
+   Lo que no está dentro de ninguna media query (arriba) aplica a todos.
+   Como los rangos no se suman, escritorio repite lo que comparte con tablet.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   CELULAR (DE 0 A 699 PX)
+   Casi todo lo de celular ya está en los estilos de arriba;
+   aquí solo va lo exclusivo de este rango.
+   -------------------------------------------------------------------------- */
+@media all and (max-width: 699px) {
+    .vista::after {
+        content: "Vista: celular · 1 columna";
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   TABLET (DE 700 A 1099 PX)
+   -------------------------------------------------------------------------- */
+@media all and (min-width: 700px) and (max-width: 1099px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 90px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .vista::after {
+        content: "Vista: tablet · 2 columnas";
+    }
+
+    /* La portada sigue en columna: "Criptominería" es una palabra muy
+       larga y en media pantalla se partiría. Solo limitamos la foto. */
+    .foto {
+        max-width: 620px;
+    }
+
+    /* Dos hojas por fila: calc() resta la mitad del espacio entre ellas */
+    .entrada {
+        flex: 1 1 calc(50% - 14px);
+        padding: 26px 26px;
+    }
+
+    /* Las entradas .ancha siguen ocupando la fila completa */
+    .entrada.ancha {
+        flex-basis: 100%;
+    }
+
+    /* Las fichas del capítulo 6 pasan a una fila */
+    .medidores {
+        flex-direction: row;
+    }
+
+    /* Mitos: cada par en fila → mito a la izquierda, realidad a la derecha */
+    .par {
+        flex-direction: row;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   ESCRITORIO (DE 1100 PX EN ADELANTE)
+   No lleva max-width porque es el último rango: no tiene tope.
+   -------------------------------------------------------------------------- */
+@media all and (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+
+    .vista::after {
+        content: "Vista: escritorio · índice al lado";
+    }
+
+    /* Ahora sí hay espacio: portada en fila, texto a la izquierda y
+       foto a la derecha. El título se achica a un tamaño fijo para que
+       "Criptominería" quepa completa en su mitad. */
+    .portada {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .portada-texto {
+        flex: 1;
+    }
+
+    .foto {
+        flex: 1.2;               /* la foto gana un poco más de espacio */
+    }
+
+    h1 {
+        font-size: 4.2rem;
+    }
+
+    /* El índice pasa a ser una columna a la izquierda que se queda fija
+       (sticky) mientras bajas por los capítulos */
+    .cuerpo {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .indice {
+        flex: 0 0 210px;
+        flex-direction: column;
+        position: sticky;
+        top: 40px;
+    }
+
+    /* Igual que en tablet: dos hojas por fila y las .ancha completas */
+    .entrada {
+        flex: 1 1 calc(50% - 14px);
+        padding: 26px 26px;
+    }
+
+    .entrada.ancha {
+        flex-basis: 100%;
+    }
+
+    /* Igual que en tablet: las fichas del capítulo 6 en fila */
+    .medidores {
+        flex-direction: row;
+    }
+
+    /* Mitos: los tres pares lado a lado (cada par sigue en columna,
+       con el mito arriba de su realidad) */
+    .mitos {
+        flex-direction: row;
+    }
+
+    /* Nota: .comparar (cap. 5) y .cifras (cap. 4) se quedan en columna
+       a propósito: viven en hojas de media pantalla y lado a lado
+       quedarían demasiado angostas. */
+}
+
+/* ==========================================================================
+   OTRAS MEDIA QUERIES (no miden solo el ancho)
+   ========================================================================== */
+
+/* CELULAR ACOSTADO: pantalla ancha pero muy bajita.
+   "and" exige que se cumplan las dos condiciones al mismo tiempo.
+   La hebilla se achica para no tapar tanto texto. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .hebilla {
+        width: 60px;
+    }
+
+    .esquina-rota {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* SOLO CON MOUSE: (hover: hover) es verdadero si el dispositivo puede
+   "pasar por encima". En pantallas táctiles no aplica, así el botón
+   no se queda pintado después de tocarlo. */
+@media (hover: hover) {
+    .indice a:hover {
+        background-color: var(--papel-claro);
+        transform: rotate(-1deg);
+    }
+
+    .entrada:hover {
+        box-shadow:
+            8px 10px 0 rgba(30, 20, 12, 0.3),
+            0 18px 26px rgba(30, 20, 12, 0.35);
+    }
+}
+
+/* MENOS MOVIMIENTO: si la persona activó "reducir animaciones" en su
+   sistema, quitamos el desplazamiento suave. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* IMPRESIÓN: al imprimir no queremos gastar tinta en el cuero ni el fondo.
+   Se ocultan los adornos, el índice y las sombras. */
+@media print {
+    .marco,
+    .hebilla,
+    .esquina-rota,
+    .indice,
+    .vista {
+        display: none;
+    }
+
+    body {
+        padding: 0;
+        background: none;
+    }
+
+    .entrada {
+        background: none;
+        box-shadow: none;
+        border: 1px solid #999;
+        break-inside: avoid;     /* no partir un capítulo entre dos hojas */
+    }
+}

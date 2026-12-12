@@ -1,0 +1,69 @@
+# Criptominería: la industria que convierte electricidad en seguridad
+
+**Título propuesto:** *“Picos, chips y megavatios: la criptominería explicada sin humo”*
+
+La criptominería es el trabajo de agrupar transacciones nuevas en un «bloque», validarlas y añadirlas a un libro contable que nadie pueda alterar después.  A ese esquema se le llama Prueba de Trabajo (*Proof of Work*): demostrar que gastaste poder de cómputo real para ganar el derecho a añadir el bloque. [criptotendencias](https://www.criptotendencias.com/base-de-conocimiento/mineria-de-bitcoin/)
+
+## Capítulo 1 — ¿Qué es minar?
+
+Los mineros compiten resolviendo un problema matemático que exige energía real. El ganador valida el siguiente bloque y recibe una recompensa. [bitso](https://bitso.com/mx/glossary/proof-of-work/)
+
+**Idea clave:** El «oro digital» no se extrae del suelo. Se obtiene gastando energía, y ese gasto es lo que hace costoso atacar la red.
+
+## Capítulo 2 — Cómo funciona
+
+1. Los mineros agrupan transacciones en un bloque.
+2. Compiten con cálculos continuos para ganar el derecho a añadirlo. [criptotendencias](https://www.criptotendencias.com/base-de-conocimiento/mineria-de-bitcoin/)
+3. El ganador cobra la recompensa de bloque.
+4. La dificultad se ajusta cada 2.016 bloques, aproximadamente cada dos semanas, para mantener la producción cerca de un bloque cada 10 minutos. [coinedition](https://coinedition.com/es/el-cambio-en-la-ia-transforma-la-mineria-de-bitcoin-mientras-la-tasa-de-hash-disminuye)
+
+## Capítulo 3 — El halving
+
+Cada 210.000 bloques, unos cuatro años, la recompensa se reduce a la mitad.  El calendario es público y la oferta de nuevos bitcoins se recorta hasta agotar los 21 millones, alrededor de 2140. [bitso](https://bitso.com/mx/glossary/proof-of-work/)
+
+**Dato curioso:** El subsidio no es fijo para siempre. Con cada halving, el minero depende más de las comisiones y de ser eficiente. [criptotendencias](https://www.criptotendencias.com/base-de-conocimiento/mineria-de-bitcoin/)
+
+## Capítulo 4 — Del CPU al ASIC
+
+Hoy se necesita hardware especializado (ASIC) y mucha electricidad, porque la «fuerza bruta» computacional es lo que asegura la red.  Los ASIC nuevos hacen más cálculos con un consumo eléctrico comparable. [concodefi](https://www.concodefi.com/es/articulos/que-es-mineria-criptomonedas-como-funciona-guia)
+
+**Cifras recientes**
+- Una máquina minera moderna puede consumir unos 3,5 kW, equivalentes a 84 kWh por día. [eleconomista.com](https://www.eleconomista.com.mx/tecnologia/proponen-12-anos-prision-robo-electricidad-minar-criptomonedas-mexico-20261108-842641.html)
+- Producir un solo bitcoin cuesta cerca de 45.000 dólares solo en infraestructura y electricidad, según estimaciones citadas en México. [yucatan.com](https://www.yucatan.com.mx/mexico/2026/11/11/un-bitcoin-1-3-millones-de-pesos-asocian-granjas-de-criptomonedas-robo-a-cfe.html)
+
+## Capítulo 5 — Energía: la gran polémica
+
+Los mineros consumen electricidad de manera continua, y como hay muchísimas máquinas encendidas, el gasto agregado es considerable.  Para los críticos, el consumo a escala de país mediano es indefendible. [criptotendencias](https://www.criptotendencias.com/base-de-conocimiento/mineria-de-bitcoin/)
+
+Quienes la defienden responden que esa energía es el costo de proteger la red.
+
+## Capítulo 6 — Hashrate y dificultad: el estado actual
+
+- El hashrate mide los cálculos que las máquinas dedican cada segundo a minar. [cointribune](https://www.cointribune.com/es/bitcoin-recupera-1-zettahash-y-aumenta-la-presion-sobre-los-mineros/)
+- En octubre de 2026, Bitcoin recuperó 1 zettahash, lo que aumenta la presión sobre los mineros. [cointribune](https://www.cointribune.com/es/bitcoin-recupera-1-zettahash-y-aumenta-la-presion-sobre-los-mineros/)
+- La dificultad entró en noviembre de 2026 en 148,36 T, un 11,8% más que un mes antes. [millionminer](https://millionminer.com/es/news/bitcoin-mining-update-november-2026)
+
+## Capítulo 7 — El giro hacia la inteligencia artificial
+
+Los principales mineros públicos están desconectando equipos ASIC y reasignando su infraestructura eléctrica a centros de datos para IA.  Según una nota de agosto de 2026, la IA ya supera a la minería en ingresos de esos operadores.  Esto deja una mayor parte de la recompensa de bloque para cada minero que sigue operando. [millionminer](https://millionminer.com/es/news/bitcoin-mining-update-november-2026)
+
+**Riesgo:** La red absorbe la caída de hashrate con una dificultad cada vez mayor, lo que podría reavivar el debate sobre su seguridad. [diariobitcoin](https://www.diariobitcoin.com/mineria/mineros-publicos-de-bitcoin-abandonan-el-hashrate-la-ia-ya-supera-a-la-mineria-en-ingresos)
+
+## Capítulo 8 — México: minería y «huachicol eléctrico»
+
+- La minería de criptomonedas no está prohibida por sí misma en México. [eleconomista.com](https://www.eleconomista.com.mx/tecnologia/proponen-12-anos-prision-robo-electricidad-minar-criptomonedas-mexico-20261108-842641.html)
+- Se investiga a granjas de criptominería por robo de electricidad a la CFE. [yucatan.com](https://www.yucatan.com.mx/mexico/2026/11/11/un-bitcoin-1-3-millones-de-pesos-asocian-granjas-de-criptomonedas-robo-a-cfe.html)
+- Una propuesta presentada en noviembre de 2026 plantea hasta 12 años de prisión por robar electricidad para minar. [eleconomista.com](https://www.eleconomista.com.mx/tecnologia/proponen-12-anos-prision-robo-electricidad-minar-criptomonedas-mexico-20261108-842641.html)
+- Los grupos delictivos se aprovechan del consumo industrial de estas máquinas. [amp.milenio](https://amp.milenio.com/estados/grupos-delictivos-roban-energia-electrica-minar-criptomonedas)
+
+## Capítulo 9 — Riesgos y mitos
+
+| Mito | Realidad |
+|---|---|
+| «Minar siempre deja ganancias» | Los márgenes se estrechan con cada halving, y los mineros públicos se diversifican a IA.  [coinedition](https://coinedition.com/es/el-cambio-en-la-ia-transforma-la-mineria-de-bitcoin-mientras-la-tasa-de-hash-disminuye) |
+| «Es una actividad ilegal» | En México no está prohibida, pero robar luz sí es delito.  [publimetro.com](https://www.publimetro.com.mx/noticias/2026/11/02/huachicol-electrico-proponen-hasta-12-anos-de-carcel-por-robar-la-luz/) |
+| «Cualquiera puede minar en casa» | Se requiere hardware especializado y electricidad barata.  [concodefi](https://www.concodefi.com/es/articulos/que-es-mineria-criptomonedas-como-funciona-guia) |
+
+## Conclusión divertida y profesional
+
+La criptominería es, en esencia, una industria que convierte electricidad en seguridad digital. Hoy la competencia ya no es solo entre mineros, sino con la inteligencia artificial por los megavatios disponibles. Como regla práctica, antes de comprar un equipo, calcula primero el costo de la luz. El precio del bitcoin no puede compensar un recibo que se coma toda la ganancia.

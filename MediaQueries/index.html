@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <!-- viewport: sin esta línea el celular mostraría la página "de escritorio" en miniatura
+             y las media queries del CSS no funcionarían como esperamos -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Criptominería: picos, chips y megavatios</title>
+        <!-- Fuentes de Google con aspecto de letra escrita a mano -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <!-- Todos los estilos viven aparte, en estilos.css -->
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- ================================================================
+             ADORNOS FIJOS DEL CUADERNO
+             Marco de cuero con costura dorada, hebilla al centro del borde
+             derecho y la esquina inferior rota. No tienen texto: son solo
+             decoración, por eso el SVG lleva aria-hidden="true".
+             ================================================================ -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <!-- Degradado dorado de la argolla -->
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <!-- Degradado café de la correa de cuero -->
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <!-- Correa -->
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <!-- Costura dorada de la correa -->
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <!-- Agujeros -->
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <!-- Argolla dorada y su barra -->
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <!-- Pasador de cuero -->
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- ============================================================
+                 PORTADA
+                 Celular y tablet: texto arriba y foto abajo.
+                 Escritorio: texto a la izquierda, foto a la derecha.
+                 ============================================================ -->
+            <header class="portada">
+                <div class="portada-texto">
+                    <p class="etiqueta">Cuaderno de campo · La industria que convierte electricidad en seguridad</p>
+                    <h1>Criptominería</h1>
+                    <p class="subtitulo">Picos, chips y megavatios: la criptominería explicada sin humo</p>
+                    <p class="introduccion">La criptominería es el trabajo de agrupar transacciones nuevas en un «bloque», validarlas y añadirlas a un libro contable que nadie pueda alterar después. A ese esquema se le llama Prueba de Trabajo (<i>Proof of Work</i>): demostrar que gastaste poder de cómputo real para ganar el derecho a añadir el bloque.<sup class="cita"><a href="#f1">[1]</a></sup></p>
+                    <!-- Este sello cambia de texto según el tamaño de la pantalla (lo hace el CSS con media queries) -->
+                    <p class="vista" aria-hidden="true"></p>
+                </div>
+                <figure class="foto">
+                    <img src="Foto.jpeg" alt="Ilustración estilo videojuego de un minero con casco y pico rompiendo rocas llenas de monedas de bitcoin dentro de una mina iluminada con faroles" width="1600" height="900">
+                    <figcaption>El minero de la leyenda usa pico; el real usa chips y megavatios (ilustración)</figcaption>
+                </figure>
+            </header>
+
+
+            <div class="cuerpo">
+
+                <!-- ========================================================
+                     ÍNDICE
+                     Celular y tablet: fila de botones que bajan de renglón.
+                     Escritorio: columna fija (sticky) al lado de los capítulos.
+                     ======================================================== -->
+                <nav class="indice" aria-label="Capítulos">
+                    <p class="indice-titulo">Índice</p>
+                    <a href="#cap1">1. ¿Qué es minar?</a>
+                    <a href="#cap2">2. Cómo funciona</a>
+                    <a href="#cap3">3. El halving</a>
+                    <a href="#cap4">4. Del CPU al ASIC</a>
+                    <a href="#cap5">5. Energía</a>
+                    <a href="#cap6">6. Hashrate y dificultad</a>
+                    <a href="#cap7">7. El giro a la IA</a>
+                    <a href="#cap8">8. México</a>
+                    <a href="#cap9">9. Riesgos y mitos</a>
+                    <a href="#conclusion">Conclusión</a>
+                </nav>
+
+
+                <!-- .capitulos: contiene todas las hojas (entradas) del cuaderno.
+                     Las que llevan la clase .ancha ocupan la fila completa en tablet y escritorio. -->
+                <main class="capitulos">
+
+                    <!-- Capítulo 1 -->
+                    <article class="entrada" id="cap1">
+                        <p class="numero">Capítulo 1</p>
+                        <h2>¿Qué es minar?</h2>
+                        <p>Los mineros compiten resolviendo un problema matemático que exige energía real. El ganador valida el siguiente bloque y recibe una recompensa.<sup class="cita"><a href="#f2">[2]</a></sup></p>
+                        <!-- .aviso: recuadro para ideas importantes -->
+                        <p class="aviso idea"><b>Idea clave</b>El «oro digital» no se extrae del suelo. Se obtiene gastando energía, y ese gasto es lo que hace costoso atacar la red.</p>
+                    </article>
+
+                    <!-- Capítulo 2 -->
+                    <article class="entrada" id="cap2">
+                        <p class="numero">Capítulo 2</p>
+                        <h2>Cómo funciona</h2>
+                        <!-- .pasos: lista numerada con círculos dibujados por el CSS.
+                             Celular: uno debajo de otro. Escritorio: dos por fila. -->
+                        <ol class="pasos">
+                            <li>Los mineros agrupan transacciones en un bloque.</li>
+                            <li>Compiten con cálculos continuos para ganar el derecho a añadirlo.<sup class="cita"><a href="#f1">[1]</a></sup></li>
+                            <li>El ganador cobra la recompensa de bloque.</li>
+                            <li>La dificultad se ajusta cada 2.016 bloques, aproximadamente cada dos semanas, para mantener la producción cerca de un bloque cada 10 minutos.<sup class="cita"><a href="#f3">[3]</a></sup></li>
+                        </ol>
+                    </article>
+
+                    <!-- Capítulo 3 -->
+                    <article class="entrada ancha" id="cap3">
+                        <p class="numero">Capítulo 3</p>
+                        <h2>El halving</h2>
+                        <p>Cada 210.000 bloques, unos cuatro años, la recompensa se reduce a la mitad. El calendario es público y la oferta de nuevos bitcoins se recorta hasta agotar los 21 millones, alrededor de 2140.<sup class="cita"><a href="#f2">[2]</a></sup></p>
+                        <!-- .fechas: etiquetas que bajan de renglón si no caben -->
+                        <div class="fechas">
+                            <span><b>210.000</b> bloques entre cada halving</span>
+                            <span><b>~4</b> años entre cada halving</span>
+                            <span><b>21 M</b> bitcoins como límite</span>
+                            <span><b>2140</b> año aproximado del último</span>
+                        </div>
+                        <p class="aviso dato"><b>Dato curioso</b>El subsidio no es fijo para siempre. Con cada halving, el minero depende más de las comisiones y de ser eficiente.<sup class="cita"><a href="#f1">[1]</a></sup></p>
+                    </article>
+
+                    <!-- Capítulo 4 -->
+                    <article class="entrada" id="cap4">
+                        <p class="numero">Capítulo 4</p>
+                        <h2>Del CPU al ASIC</h2>
+                        <p>Hoy se necesita hardware especializado (ASIC) y mucha electricidad, porque la «fuerza bruta» computacional es lo que asegura la red. Los ASIC nuevos hacen más cálculos con un consumo eléctrico comparable.<sup class="cita"><a href="#f4">[4]</a></sup></p>
+                        <p class="mini-titulo">Cifras recientes</p>
+                        <!-- .cifras: fichas con un número grande, una debajo de otra (la hoja es angosta). -->
+                        <ul class="cifras">
+                            <li><b>3,5 kW</b>Consumo de una máquina minera moderna, equivalente a 84 kWh por día.<sup class="cita"><a href="#f5">[5]</a></sup></li>
+                            <li><b>45.000 USD</b>Costo aproximado de producir un solo bitcoin, solo en infraestructura y electricidad, según estimaciones citadas en México.<sup class="cita"><a href="#f6">[6]</a></sup></li>
+                        </ul>
+                    </article>
+
+                    <!-- Capítulo 5 -->
+                    <article class="entrada" id="cap5">
+                        <p class="numero">Capítulo 5</p>
+                        <h2>Energía: la gran polémica</h2>
+                        <p>Los mineros consumen electricidad de manera continua, y como hay muchísimas máquinas encendidas, el gasto agregado es considerable.<sup class="cita"><a href="#f1">[1]</a></sup></p>
+                        <!-- .comparar: dos posturas, una arriba de otra, cada una con su sello. -->
+                        <div class="comparar">
+                            <div class="lado contra">
+                                <p class="sello">Los críticos</p>
+                                <p>El consumo a escala de país mediano es indefendible.<sup class="cita"><a href="#f1">[1]</a></sup></p>
+                            </div>
+                            <div class="lado favor">
+                                <p class="sello">Los defensores</p>
+                                <p>Esa energía es el costo de proteger la red.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Capítulo 6 -->
+                    <article class="entrada ancha" id="cap6">
+                        <p class="numero">Capítulo 6</p>
+                        <h2>Hashrate y dificultad: el estado actual</h2>
+                        <p>El hashrate mide los cálculos que las máquinas dedican cada segundo a minar.<sup class="cita"><a href="#f7">[7]</a></sup></p>
+                        <!-- .medidores: tres fichas. Celular: en columna. Escritorio: las tres en fila. -->
+                        <ul class="medidores">
+                            <li><span class="cuando">Octubre 2026</span><b>1 zettahash</b>Bitcoin recuperó esta marca, lo que aumenta la presión sobre los mineros.<sup class="cita"><a href="#f7">[7]</a></sup></li>
+                            <li><span class="cuando">Noviembre 2026</span><b>148,36 T</b>Nivel de dificultad con el que entró el mes.<sup class="cita"><a href="#f8">[8]</a></sup></li>
+                            <li><span class="cuando">En un mes</span><b>+11,8 %</b>Lo que subió la dificultad respecto al mes anterior.<sup class="cita"><a href="#f8">[8]</a></sup></li>
+                        </ul>
+                    </article>
+
+                    <!-- Capítulo 7 -->
+                    <article class="entrada" id="cap7">
+                        <p class="numero">Capítulo 7</p>
+                        <h2>El giro hacia la inteligencia artificial</h2>
+                        <p>Los principales mineros públicos están desconectando equipos ASIC y reasignando su infraestructura eléctrica a centros de datos para IA. Según una nota de agosto de 2026, la IA ya supera a la minería en ingresos de esos operadores. Esto deja una mayor parte de la recompensa de bloque para cada minero que sigue operando.<sup class="cita"><a href="#f8">[8]</a></sup></p>
+                        <p class="aviso riesgo"><b>Riesgo</b>La red absorbe la caída de hashrate con una dificultad cada vez mayor, lo que podría reavivar el debate sobre su seguridad.<sup class="cita"><a href="#f9">[9]</a></sup></p>
+                    </article>
+
+                    <!-- Capítulo 8 -->
+                    <article class="entrada" id="cap8">
+                        <p class="numero">Capítulo 8</p>
+                        <h2>México: minería y «huachicol eléctrico»</h2>
+                        <!-- .notas: lista con viñetas dibujadas a mano (un ✎ en lugar del punto) -->
+                        <ul class="notas">
+                            <li>La minería de criptomonedas no está prohibida por sí misma en México.<sup class="cita"><a href="#f5">[5]</a></sup></li>
+                            <li>Se investiga a granjas de criptominería por robo de electricidad a la CFE.<sup class="cita"><a href="#f6">[6]</a></sup></li>
+                            <li>Una propuesta presentada en noviembre de 2026 plantea hasta 12 años de prisión por robar electricidad para minar.<sup class="cita"><a href="#f5">[5]</a></sup></li>
+                            <li>Los grupos delictivos se aprovechan del consumo industrial de estas máquinas.<sup class="cita"><a href="#f10">[10]</a></sup></li>
+                        </ul>
+                    </article>
+
+                    <!-- Capítulo 9: tarjetas de mito y realidad (sin tabla).
+                         Cada .par junta un mito con su realidad.
+                         Celular: todo en columna.
+                         Tablet: cada par en fila (mito a la izquierda, realidad a la derecha).
+                         Escritorio: los tres pares lado a lado, cada uno con el mito arriba. -->
+                    <section class="entrada ancha" id="cap9">
+                        <p class="numero">Capítulo 9</p>
+                        <h2>Riesgos y mitos</h2>
+                        <ul class="mitos">
+                            <li class="par">
+                                <p class="mito"><b>Mito</b>«Minar siempre deja ganancias»</p>
+                                <p class="realidad"><b>Realidad</b>Los márgenes se estrechan con cada halving, y los mineros públicos se diversifican a IA.<sup class="cita"><a href="#f3">[3]</a></sup></p>
+                            </li>
+                            <li class="par">
+                                <p class="mito"><b>Mito</b>«Es una actividad ilegal»</p>
+                                <p class="realidad"><b>Realidad</b>En México no está prohibida, pero robar luz sí es delito.<sup class="cita"><a href="#f11">[11]</a></sup></p>
+                            </li>
+                            <li class="par">
+                                <p class="mito"><b>Mito</b>«Cualquiera puede minar en casa»</p>
+                                <p class="realidad"><b>Realidad</b>Se requiere hardware especializado y electricidad barata.<sup class="cita"><a href="#f4">[4]</a></sup></p>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Conclusión -->
+                    <section class="entrada ancha" id="conclusion">
+                        <p class="numero">Conclusión</p>
+                        <h2>Electricidad convertida en seguridad</h2>
+                        <p>La criptominería es, en esencia, una industria que convierte electricidad en seguridad digital. Hoy la competencia ya no es solo entre mineros, sino con la inteligencia artificial por los megavatios disponibles.</p>
+                        <blockquote>Antes de comprar un equipo, calcula primero el costo de la luz. El precio del bitcoin no puede compensar un recibo que se coma toda la ganancia.</blockquote>
+                    </section>
+
+                </main>
+            </div>
+
+
+            <!-- ============================================================
+                 PIE DE PÁGINA CON FUENTES
+                 Cada <li> tiene un id (f1, f2...) para que los números [1], [2]
+                 del texto salten directo a su fuente.
+                 ============================================================ -->
+            <footer class="pie">
+                <p class="indice-titulo">Fuentes</p>
+                <ol class="fuentes">
+                    <li id="f1"><a href="https://www.criptotendencias.com/base-de-conocimiento/mineria-de-bitcoin/" target="_blank" rel="noopener">Minería de Bitcoin (CriptoTendencias)</a></li>
+                    <li id="f2"><a href="https://bitso.com/mx/glossary/proof-of-work/" target="_blank" rel="noopener">Proof of Work, glosario (Bitso)</a></li>
+                    <li id="f3"><a href="https://coinedition.com/es/el-cambio-en-la-ia-transforma-la-mineria-de-bitcoin-mientras-la-tasa-de-hash-disminuye" target="_blank" rel="noopener">El cambio en la IA transforma la minería de Bitcoin mientras la tasa de hash disminuye (CoinEdition)</a></li>
+                    <li id="f4"><a href="https://www.concodefi.com/es/articulos/que-es-mineria-criptomonedas-como-funciona-guia" target="_blank" rel="noopener">Qué es la minería de criptomonedas y cómo funciona (Concodefi)</a></li>
+                    <li id="f5"><a href="https://www.eleconomista.com.mx/tecnologia/proponen-12-anos-prision-robo-electricidad-minar-criptomonedas-mexico-20261108-842641.html" target="_blank" rel="noopener">Proponen 12 años de prisión por robo de electricidad para minar criptomonedas (El Economista)</a></li>
+                    <li id="f6"><a href="https://www.yucatan.com.mx/mexico/2026/11/11/un-bitcoin-1-3-millones-de-pesos-asocian-granjas-de-criptomonedas-robo-a-cfe.html" target="_blank" rel="noopener">Un bitcoin, 1,3 millones de pesos: asocian granjas de criptomonedas a robo a CFE (Diario de Yucatán)</a></li>
+                    <li id="f7"><a href="https://www.cointribune.com/es/bitcoin-recupera-1-zettahash-y-aumenta-la-presion-sobre-los-mineros/" target="_blank" rel="noopener">Bitcoin recupera 1 zettahash y aumenta la presión sobre los mineros (Cointribune)</a></li>
+                    <li id="f8"><a href="https://millionminer.com/es/news/bitcoin-mining-update-november-2026" target="_blank" rel="noopener">Bitcoin mining update, noviembre 2026 (MillionMiner)</a></li>
+                    <li id="f9"><a href="https://www.diariobitcoin.com/mineria/mineros-publicos-de-bitcoin-abandonan-el-hashrate-la-ia-ya-supera-a-la-mineria-en-ingresos" target="_blank" rel="noopener">Mineros públicos de Bitcoin abandonan el hashrate: la IA ya supera a la minería en ingresos (DiarioBitcoin)</a></li>
+                    <li id="f10"><a href="https://amp.milenio.com/estados/grupos-delictivos-roban-energia-electrica-minar-criptomonedas" target="_blank" rel="noopener">Grupos delictivos roban energía eléctrica para minar criptomonedas (Milenio)</a></li>
+                    <li id="f11"><a href="https://www.publimetro.com.mx/noticias/2026/11/02/huachicol-electrico-proponen-hasta-12-anos-de-carcel-por-robar-la-luz/" target="_blank" rel="noopener">Huachicol eléctrico: proponen hasta 12 años de cárcel por robar la luz (Publimetro)</a></li>
+                </ol>
+            </footer>
+        </div>
+    </body>
+</html>
