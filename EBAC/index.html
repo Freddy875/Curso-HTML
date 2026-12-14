@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resumen de Los 7 hábitos de la gente altamente efectiva - Jaguar Negro Podcast">
+    <title>Los 7 hábitos de la gente altamente efectiva | Jaguar Negro Podcast</title>
+    <link rel="icon" href="assets/Portada.jpeg" type="image/jpeg">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         Práctica m03 - Programador Front-end (EBAC)
+         Objetivo: organizar el sitio con HTML semántico,
+         usar elementos de bloque y en línea, e insertar
+         multimedia (video, audio, iframe de YouTube y SVG).
+         Retoma la estructura de la práctica de HTML I.
+         ===================================================== -->
+
+    <!-- ===================== HEADER ===================== -->
+    <header>
+
+        <h1>Los 7 hábitos de la gente altamente efectiva</h1>
+
+        <p>Resumen del libro de <cite>Stephen R. Covey</cite> por <strong>Jaguar Negro Podcast</strong></p>
+
+        <figure>
+            <img src="assets/Jaguar Negro Podcast.jpeg" alt="Logotipo de Jaguar Negro Podcast" width="400">
+            <figcaption>Jaguar Negro Podcast &mdash; superación personal</figcaption>
+        </figure>
+
+        <!-- ===================== NAVEGACIÓN ===================== -->
+        <nav>
+            <h2>Contenido</h2>
+            <ol>
+                <li><a href="#portada">Portada del libro</a></li>
+                <li><a href="#capitulo1">Los hábitos correctos son el secreto del éxito</a></li>
+                <li><a href="#capitulo2">Modifica tus paradigmas</a></li>
+                <li><a href="#capitulo3">Sé proactivo</a></li>
+                <li><a href="#capitulo4">Imágenes mentales y objetivos claros</a></li>
+                <li><a href="#capitulo5">Prioridades y ganar-ganar</a></li>
+                <li><a href="#capitulo6">Cuentas bancarias emocionales</a></li>
+                <li><a href="#capitulo7">Sinergia</a></li>
+                <li><a href="#capitulo8">Afila la sierra</a></li>
+                <li><a href="#conclusion">Conclusión</a></li>
+                <li><a href="#multimedia">Multimedia</a></li>
+            </ol>
+        </nav>
+
+    </header>
+
+    <hr>
+
+    <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+    <main>
+
+        <!-- ===== Portada en SVG (punto extra) ===== -->
+        <section id="portada">
+
+            <h2>Portada del libro</h2>
+
+            <figure>
+                <svg width="400px" viewBox="0 0 680 920" xmlns="http://www.w3.org/2000/svg">
+                
+                  <!-- Fondo blanco -->
+                  <rect width="680" height="920" fill="#ffffff"/>
+                
+                  <!-- Franja morada superior -->
+                  <rect x="0" y="0" width="680" height="68" fill="#7B3FA0"/>
+                
+                  <text x="340" y="43"
+                    font-family="Arial, Helvetica, sans-serif"
+                    font-size="22"
+                    font-weight="700"
+                    fill="#ffffff"
+                    text-anchor="middle"
+                    letter-spacing="3">EDICIÓN REVISADA Y ACTUALIZADA</text>
+                
+                  <!-- Autor -->
+                  <text x="340" y="148"
+                    font-family="Arial Black, Arial, sans-serif"
+                    font-size="60"
+                    font-weight="900"
+                    fill="#111111"
+                    text-anchor="middle"
+                    letter-spacing="2">STEPHEN R. COVEY</text>
+                
+                  <!-- Sombra del 7 -->
+                  <text x="82" y="570"
+                    font-family="Arial Black, Arial, sans-serif"
+                    font-size="430"
+                    font-weight="900"
+                    fill="#C97A5A">7</text>
+                
+                  <!-- 7 principal -->
+                  <text x="72" y="560"
+                    font-family="Arial Black, Arial, sans-serif"
+                    font-size="430"
+                    font-weight="900"
+                    fill="#7B3FA0">7</text>
+                
+                  <!-- Texto -->
+                  <text x="68" y="430"
+                    font-family="Arial, Helvetica, sans-serif"
+                    font-size="38"
+                    font-weight="700"
+                    fill="#111111">LOS</text>
+                
+                  <text x="280" y="455"
+                    font-family="Arial, Helvetica, sans-serif"
+                    font-size="52"
+                    font-weight="900"
+                    fill="#111111">HÁBITOS</text>
+                
+                  <text x="310" y="520"
+                    font-family="Arial, Helvetica, sans-serif"
+                    font-size="52"
+                    font-weight="700"
+                    fill="#111111">DE LA</text>
+                
+                  <text x="260" y="600"
+                    font-family="Arial Black, Arial, sans-serif"
+                    font-size="100"
+                    font-weight="900"
+                    fill="#7B3FA0">GENTE</text>
+                
+                  <text x="340" y="695"
+                    font-family="Arial Black, Arial, sans-serif"
+                    font-size="82"
+                    font-weight="900"
+                    fill="#111111"
+                    text-anchor="middle">ALTAMENTE</text>
+                
+                  <text x="340" y="800"
+                    font-family="Arial Black, Arial, sans-serif"
+                    font-size="105"
+                    font-weight="900"
+                    fill="#7B3FA0"
+                    text-anchor="middle">EFECTIVA</text>
+                
+                  <!-- Círculo -->
+                  <circle cx="566" cy="310" r="88" fill="#C97A5A"/>
+                
+                  <text x="566" y="282"
+                    font-family="Arial Black, Arial, sans-serif"
+                    font-size="42"
+                    font-weight="900"
+                    fill="#ffffff"
+                    text-anchor="middle">40</text>
+                
+                  <text x="566" y="308"
+                    font-family="Arial, Helvetica, sans-serif"
+                    font-size="14"
+                    font-weight="700"
+                    fill="#ffffff"
+                    text-anchor="middle">MILLONES DE</text>
+                
+                  <text x="566" y="328"
+                    font-family="Arial, Helvetica, sans-serif"
+                    font-size="14"
+                    font-weight="700"
+                    fill="#ffffff"
+                    text-anchor="middle">EJEMPLARES</text>
+                
+                  <text x="566" y="348"
+                    font-family="Arial, Helvetica, sans-serif"
+                    font-size="14"
+                    font-weight="700"
+                    fill="#ffffff"
+                    text-anchor="middle">VENDIDOS</text>
+                
+                  <!-- Franja morada inferior -->
+                  <rect x="0" y="852" width="680" height="68" fill="#7B3FA0"/>
+                
+                </svg>
+                <figcaption>Portada de <cite>Los 7 hábitos de la gente altamente efectiva</cite>, dibujada con <code>&lt;svg&gt;</code></figcaption>
+            </figure>
+
+        </section>
+
+        <!-- ===== Capítulo 1 ===== -->
+        <section id="capitulo1">
+            <article>
+
+                <h2>Los hábitos correctos son el secreto del éxito en la vida</h2>
+
+                <p>Los humanos necesitamos hábitos. Nuestras rutinas definen nuestro carácter y ejercen una
+                    <em>fuerza invisible</em> sobre nuestro comportamiento.</p>
+
+                <p>La mejor manera de alcanzar <strong>cualquier objetivo</strong> que merezca la pena es
+                    <strong>entrenarnos</strong> para hacer las cosas que nos llevarán a conseguirlo sin esfuerzo.</p>
+
+                <p>Para Covey, un <dfn>hábito</dfn> es la intersección de tres elementos:</p>
+
+                <ul>
+                    <li><strong>Conocimiento:</strong> el <em>qué</em> hacer y el <em>por qué</em>.</li>
+                    <li><strong>Habilidad:</strong> el <em>cómo</em> hacerlo.</li>
+                    <li><strong>Deseo:</strong> el <em>querer</em> hacerlo.</li>
+                </ul>
+
+                <blockquote>
+                    <p>"El cambio de carácter es más duradero que el cambio de comportamiento".</p>
+                </blockquote>
+
+            </article>
+        </section>
+
+        <!-- ===== Capítulo 2 ===== -->
+        <section id="capitulo2">
+            <article>
+
+                <h2>Céntrate en áreas específicas de tu vida y modifica tus paradigmas</h2>
+
+                <p>Un <dfn>paradigma</dfn> es el mapa mental con el que interpretamos el mundo. Si el mapa está
+                    equivocado, por más esfuerzo que hagamos, seguiremos perdidos.</p>
+
+                <p>Covey propone pasar de la <del>ética de la personalidad</del> (técnicas rápidas y apariencias)
+                    a la <ins>ética del carácter</ins> (principios como la honestidad, la integridad y la paciencia).</p>
+
+                <p>El verdadero cambio ocurre <mark>de adentro hacia afuera</mark>.</p>
+
+            </article>
+        </section>
+
+        <!-- ===== Capítulo 3 ===== -->
+        <section id="capitulo3">
+            <article>
+
+                <h2>Debemos desarrollar nuestra capacidad proactiva en vez de reactiva</h2>
+
+                <p><strong>Hábito 1: Sé proactivo.</strong> Entre lo que nos pasa y nuestra respuesta existe un
+                    espacio; en ese espacio está nuestra libertad de elegir.</p>
+
+                <p>Las personas reactivas dicen <q>no puedo</q> o <q>tengo que</q>; las proactivas dicen
+                    <q>elijo</q> y <q>prefiero</q>.</p>
+
+                <p>Concéntrate en tu <strong>círculo de influencia</strong> y no en tu círculo de preocupación.</p>
+
+            </article>
+        </section>
+
+        <!-- ===== Capítulo 4 ===== -->
+        <section id="capitulo4">
+            <article>
+
+                <h2>Aprende a crear imágenes mentales concretas y mensajes claros sobre tu objetivo</h2>
+
+                <p><strong>Hábito 2: Empieza con un fin en mente.</strong> Todo se crea dos veces: primero en la
+                    mente y después en la realidad.</p>
+
+                <p>Escribir una <em>misión personal</em> te ayuda a decidir qué es importante para ti y a actuar en
+                    consecuencia.</p>
+
+            </article>
+        </section>
+
+        <!-- ===== Capítulo 5 ===== -->
+        <section id="capitulo5">
+            <article>
+
+                <h2>Establece tus prioridades y busca resultados que sean beneficiosos para todos</h2>
+
+                <p><strong>Hábito 3: Primero lo primero.</strong> Organiza tu tiempo con la matriz de lo
+                    <em>urgente</em> y lo <em>importante</em>; invierte más en el cuadrante II: importante pero no urgente.</p>
+
+                <p><strong>Hábito 4: Piensa ganar-ganar.</strong> Busca acuerdos en los que ambas partes salgan
+                    beneficiadas; la vida no es un juego de suma cero.</p>
+
+                <!-- Etiqueta no vista en clase: details / summary -->
+                <details>
+                    <summary>Ver los 4 cuadrantes de la matriz</summary>
+                    <ol type="I">
+                        <li>Urgente e importante: crisis y fechas límite.</li>
+                        <li>No urgente e importante: planeación, relaciones y salud.</li>
+                        <li>Urgente y no importante: interrupciones y algunas llamadas.</li>
+                        <li>No urgente y no importante: distracciones.</li>
+                    </ol>
+                </details>
+
+            </article>
+        </section>
+
+        <!-- ===== Capítulo 6 ===== -->
+        <section id="capitulo6">
+            <article>
+
+                <h2>Establece buenas relaciones con los demás realizando depósitos en sus cuentas bancarias emocionales</h2>
+
+                <p>La <dfn>cuenta bancaria emocional</dfn> representa la confianza que existe en una relación.
+                    Cumplir promesas, ser amable y pedir disculpas son <em>depósitos</em>; la falta de respeto es un
+                    <em>retiro</em>.</p>
+
+                <p><strong>Hábito 5: Busca primero entender, luego ser entendido.</strong> Escucha con empatía antes
+                    de dar tu opinión.</p>
+
+            </article>
+        </section>
+
+        <!-- ===== Capítulo 7 ===== -->
+        <section id="capitulo7">
+            <article>
+
+                <h2>Ser respetuoso y abierto son los requisitos esenciales para conseguir sinergia</h2>
+
+                <p><strong>Hábito 6: Sinergiza.</strong> Cuando valoramos las diferencias, el resultado del equipo
+                    es mayor que la suma de sus partes: 1&nbsp;+&nbsp;1&nbsp;&gt;&nbsp;2.</p>
+
+            </article>
+        </section>
+
+        <!-- ===== Capítulo 8 ===== -->
+        <section id="capitulo8">
+            <article>
+
+                <h2>Dedica tiempo para mejorar tu vida física, espiritual, mental y social</h2>
+
+                <p><strong>Hábito 7: Afila la sierra.</strong> Renueva de forma equilibrada tus cuatro dimensiones:</p>
+
+                <ul>
+                    <li>Física: ejercicio, alimentación y descanso.</li>
+                    <li>Espiritual: valores, meditación y naturaleza.</li>
+                    <li>Mental: lectura, escritura y aprendizaje.</li>
+                    <li>Social y emocional: servicio, empatía y relaciones.</li>
+                </ul>
+
+                <p>Un cuerpo sano también necesita oxígeno: el O<sub>2</sub> que respiras al hacer ejercicio
+                    es parte de afilar la sierra.</p>
+
+            </article>
+        </section>
+
+        <!-- ===== Conclusión ===== -->
+        <section id="conclusion">
+            <article>
+
+                <h2>Conclusión</h2>
+
+                <p>Los hábitos 1, 2 y 3 nos llevan a la <strong>victoria privada</strong> (independencia); los
+                    hábitos 4, 5 y 6, a la <strong>victoria pública</strong> (interdependencia); y el hábito 7 los
+                    renueva a todos.</p>
+
+                <p>El libro ha vendido más de 40 millones de ejemplares y fue publicado por primera vez en
+                    <time datetime="1989">1989</time>. Es un clásico del siglo XX<sup>*</sup>.</p>
+
+                <p><small><sup>*</sup> Dato aproximado tomado de la portada de la edición revisada.</small></p>
+
+            </article>
+        </section>
+
+        <!-- ===== Multimedia ===== -->
+        <section id="multimedia">
+
+            <h2>Multimedia</h2>
+
+            <!-- Audio local (resumen del podcast) -->
+            <article>
+                <h3>Escucha el podcast</h3>
+                <audio controls>
+                    <source src="assets/Los_7_Hábitos__Cómo_Cambiar_tus_Paradigmas_y_Desatar_tu_Proacti.m4a" type="audio/mp4">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </article>
+
+            <!-- Video local -->
+            <article>
+                <h3>Mira el video</h3>
+                <video controls width="600">
+                    <source src="assets/Los 7 hábitos de la gente altamente efectiva.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </article>
+
+            <!-- Video de YouTube con iframe -->
+            <article>
+                <h3>Video en YouTube</h3>
+                <iframe width="560" height="315"
+                    src="https://www.youtube.com/embed/Ll2cBdpl5fM"
+                    title="Los 7 hábitos de la gente altamente efectiva"
+                    allowfullscreen>
+                </iframe>
+                <p>Consejo: presiona <kbd>F</kbd> para ver el video en pantalla completa.</p>
+            </article>
+
+        </section>
+
+    </main>
+
+    <hr>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <p>&copy; <time datetime="2026">2026</time> Fernando Sánchez Mejía &mdash; <abbr title="Escuela Británica de Artes Creativas y Tecnología">EBAC</abbr>, curso Programador Front-end.</p>
+        <address>
+            Jaguar Negro Podcast<br>
+            Ciudad de México
+        </address>
+    </footer>
+
+</body>
+
+</html>

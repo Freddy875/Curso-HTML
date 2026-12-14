@@ -2,7 +2,8 @@
 /*.zip
 /*.pdf
 /*.txt
-
+*.mp4
+*.m4a
 
 # Ignorar la carpeta de EBAC
-/22 - EBAC/
+/EBAC/

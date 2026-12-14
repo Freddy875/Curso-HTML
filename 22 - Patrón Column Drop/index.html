@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <!-- viewport: hace que el celular use su ancho real y así funcionen las media queries -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tripofobia: por qué un panal puede dar escalofríos</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- Portada: en celular, texto arriba y foto abajo; desde tablet, lado a lado -->
+            <header class="portada">
+                <div class="portada-texto">
+                    <p class="etiqueta">Cuaderno de campo · Psicología</p>
+                    <h1>Tripofobia</h1>
+                    <p class="subtitulo">Por qué un panal puede dar escalofríos</p>
+                    <p class="introduccion">La tripofobia es una aversión o repulsión intensa hacia objetos con muchos agujeros pequeños agrupados, como panales de abejas o esponjas marinas. No figura como un trastorno oficial, y sus causas exactas aún se estudian porque la investigación es limitada.</p>
+                    <!-- Este sello cambia de texto según el tamaño de la pantalla (lo hace el CSS) -->
+                    <p class="vista" aria-hidden="true"></p>
+                </div>
+                <!-- La foto empieza borrosa por respeto a quien tenga tripofobia.
+                     tabindex="0" permite enfocarla con un toque o con el teclado. -->
+                <figure class="foto" tabindex="0">
+                    <img src="panal.jpg" alt="Panal de abejas con celdas hexagonales y varias abejas encima" width="1400" height="933">
+                    <figcaption>Imagen borrosa a propósito: pasa el mouse o tócala para verla</figcaption>
+                </figure>
+            </header>
+
+            <!-- Column Drop: cada capítulo es una columna. Van en orden de importancia:
+                 cuando la pantalla se achica, las menos importantes bajan primero. -->
+            <main class="columnas">
+
+                <!-- Capítulo 1 · importancia 1 -->
+                <article class="columna nivel-1" id="que-es">
+                    <p class="numero">Capítulo 1<span class="nivel">Importancia 1 de 7</span></p>
+                    <h2>¿Qué es la tripofobia?</h2>
+                    <p>El nombre significa «miedo a los agujeros». En realidad, lo que dispara la reacción son patrones geométricos repetitivos de agujeros o protuberancias.</p>
+                    <p class="mini-titulo">Ejemplos típicos</p>
+                    <ul>
+                        <li>Cabeza de semillas de loto.</li>
+                        <li>Panales de abejas.</li>
+                        <li>Esponjas marinas.</li>
+                        <li>Burbujas de espuma o de pan.</li>
+                        <li>Piel con poros o pústulas agrupadas.</li>
+                    </ul>
+                </article>
+                <!-- Capítulo 2 · importancia 2 -->
+                <article class="columna nivel-2" id="fobia">
+                    <p class="numero">Capítulo 2<span class="nivel">Importancia 2 de 7</span></p>
+                    <h2>¿Fobia o repulsión?</h2>
+                    <p>Una fobia clásica provoca miedo. Aquí muchas personas hablan sobre todo de repulsión: una intensa sensación de disgusto o terror. La diferencia importa, pues la mayoría no necesita tratamiento y solo evita esas imágenes.</p>
+                    <p class="mini-titulo">Mito vs. realidad</p>
+                    <!-- En celular cada fila se vuelve tarjeta; data-etiqueta da el nombre de la columna -->
+                    <table>
+                        <thead><tr><th>Mito</th><th>Realidad</th></tr></thead>
+                        <tbody>
+                            <tr><td data-etiqueta="Mito">«Es una fobia como cualquier otra»</td><td data-etiqueta="Realidad">Se desconocen las causas exactas y los estudios son limitados.</td></tr>
+                            <tr><td data-etiqueta="Mito">«Les pasa a unos pocos»</td><td data-etiqueta="Realidad">Se considera más común de lo que se cree.</td></tr>
+                        </tbody>
+                    </table>
+                </article>
+                <!-- Capítulo 3 · importancia 3 -->
+                <article class="columna nivel-3" id="sintomas">
+                    <p class="numero">Capítulo 3<span class="nivel">Importancia 3 de 7</span></p>
+                    <h2>Síntomas: cuando el cuerpo reacciona</h2>
+                    <p class="mini-titulo">Síntomas físicos</p>
+                    <ul>
+                        <li>Hormigueo o picazón en la piel.</li>
+                        <li>Náuseas o malestar estomacal.</li>
+                        <li>Sudoración excesiva y aceleración del ritmo cardíaco.</li>
+                        <li>Mareos o sensación de desmayo.</li>
+                        <li>Escalofríos, palidez y boca seca.</li>
+                    </ul>
+                    <p class="mini-titulo">Síntomas emocionales</p>
+                    <ul>
+                        <li>Ansiedad intensa o sensación de peligro inminente.</li>
+                        <li>En casos extremos, una crisis de ansiedad con taquicardia, temblores y náuseas.</li>
+                    </ul>
+                    <p>Los síntomas se parecen a los de un ataque de pánico.</p>
+                </article>
+                <!-- Capítulo 4 · importancia 4 -->
+                <article class="columna nivel-4" id="evolucion">
+                    <p class="numero">Capítulo 4<span class="nivel">Importancia 4 de 7</span></p>
+                    <h2>La hipótesis evolutiva</h2>
+                    <p>El estudio más citado es el de Geoff Cole y Arnold Wilkins, de la Universidad de Essex, publicado en 2013. Presentaron una imagen de una cabeza de semillas de loto a 286 adultos de entre 18 y 55 años.</p>
+                    <p>Concluyeron que la tripofobia podría tener una base evolutiva: los grupos de agujeros comparten una característica visual con animales potencialmente mortales, como ciertas arañas, serpientes y escorpiones.</p>
+                    <aside class="ficha"><p class="ficha-titulo">La idea central</p><p>El cerebro reacciona rápido y sin que la persona sea consciente de la asociación: si ves un animal venenoso, asústate y aléjate.</p></aside>
+                </article>
+                <!-- Capítulo 5 · importancia 5 -->
+                <article class="columna nivel-5" id="otras">
+                    <p class="numero">Capítulo 5<span class="nivel">Importancia 5 de 7</span></p>
+                    <h2>Otras explicaciones</h2>
+                    <p>Los autores no cierran el tema, y existen otras hipótesis:</p>
+                    <ul>
+                        <li><b>Experiencias personales:</b> factores psicológicos y vivencias negativas relacionadas con patrones de agujeros.</li>
+                        <li><b>Herencia:</b> algunas fuentes indican que puede ser un rasgo hereditario.</li>
+                        <li><b>Aversión a la enfermedad:</b> los racimos de agujeros también se parecen a lesiones de la piel o a infecciones. Otros investigadores la han propuesto, aunque no figura en las fuentes consultadas.</li>
+                    </ul>
+                </article>
+                <!-- Capítulo 6 · importancia 6 -->
+                <article class="columna nivel-6" id="tratamiento">
+                    <p class="numero">Capítulo 6<span class="nivel">Importancia 6 de 7</span></p>
+                    <h2>Tratamiento</h2>
+                    <p>No hay un tratamiento único. Los enfoques que más se mencionan son la terapia de exposición gradual y las técnicas de manejo de la ansiedad. Una fuente señala que los síntomas disminuyeron tras una sesión y que la mejora se mantenía un mes después.</p>
+                    <aside class="ficha"><p class="ficha-titulo">Cuándo pedir ayuda</p><p>Si la reacción interfiere con la vida diaria, conviene consultar a un profesional de salud mental.</p></aside>
+                </article>
+                <!-- Capítulo 7 · importancia 7 -->
+                <article class="columna nivel-7" id="curiosidades">
+                    <p class="numero">Capítulo 7<span class="nivel">Importancia 7 de 7</span></p>
+                    <h2>Curiosidades</h2>
+                    <ul>
+                        <li>La imagen de la semilla de loto es la más famosa y lleva años circulando en internet.</li>
+                        <li>No hace falta ver el objeto real: una fotografía basta para provocar la reacción.</li>
+                        <li>Los síntomas pueden aparecer con patrones que ni siquiera son objetos reales, como dibujos con círculos agrupados.</li>
+                    </ul>
+                </article>
+
+                <!-- Conclusión -->
+                <section class="columna conclusion" id="conclusion">
+                    <p class="numero">Conclusión</p>
+                    <h2>Un cerebro que intenta salvarte</h2>
+                    <p>La tripofobia es una reacción real, aunque aún se discute si merece llamarse fobia. La explicación más citada sugiere que nuestro cerebro prehistórico confunde un panal con una serpiente.</p>
+                    <blockquote>La próxima vez que una flor de loto te dé escalofríos, recuerda que quizá tu cerebro solo está tratando de salvarte la vida.</blockquote>
+                </section>
+
+            </main>
+
+            <footer class="pie">
+                <p class="pie-titulo">Fuentes</p>
+                <ol class="fuentes">
+                    <li><a href="https://www.milenio.com/salud/tripofobia-que-es-causas-y-sintomas" target="_blank" rel="noopener">Tripofobia: qué es, causas y síntomas (Milenio)</a></li>
+                    <li><a href="https://efesalud.com/tripofobia-miedo-que-es-psicologia-sintomas/" target="_blank" rel="noopener">¿Miedo a los agujeros? Se llama tripofobia (EFE Salud)</a></li>
+                    <li><a href="https://www.mgc.es/blog/que-es-tripofobia/" target="_blank" rel="noopener">¿Qué es la tripofobia? Causas y síntomas (MGC)</a></li>
+                    <li><a href="https://www.ui1.es/blog-ui1/tripofobia-extrema-cuando-los-patrones-geometricos-generan-panico" target="_blank" rel="noopener">Tripofobia extrema (UI1)</a></li>
+                    <li><a href="https://www.apollohospitals.com/es/diseases-and-conditions/trypophobia-causes-symptoms-treatment-diagnosis-and-prevention" target="_blank" rel="noopener">Tripofobia: causas, síntomas y tratamiento (Apollo Hospitals)</a></li>
+                    <li><a href="https://journals.sagepub.com/doi/10.1177/0956797613484937" target="_blank" rel="noopener">Fear of Holes - Cole y Wilkins, 2013 (Psychological Science)</a></li>
+                    <li><a href="https://hal.science/hal-04810373v1/document" target="_blank" rel="noopener">Why are we Afraid of Holes? A Brief Review of Trypophobia (HAL)</a></li>
+                    <li><a href="https://www1.essex.ac.uk/news/event.aspx?e_id=5424" target="_blank" rel="noopener">The most common phobia you have never heard of (Universidad de Essex)</a></li>
+                    <li><a href="http://bbc.co.uk/mundo/noticias-40683333.lite" target="_blank" rel="noopener">¿Por qué hay gente que no puede ni mirar esta flor de loto? (BBC Mundo)</a></li>
+                    <li><a href="https://www.npr.org/sections/health-shots/2013/09/04/218958362/the-inside-story-on-the-fear-of-holes" target="_blank" rel="noopener">Fear Of Holes May Be Reaction To Venomous Critters (NPR)</a></li>
+                    <li><a href="https://www.c2.care/es/tripofobia/" target="_blank" rel="noopener">Tripofobia: definición, causas, síntomas y tratamientos (C2 Care)</a></li>
+                    <li><a href="https://www.lifeder.com/tripofobia/" target="_blank" rel="noopener">Tripofobia: qué es, síntomas, causas y tratamientos (Lifeder)</a></li>
+                    <li><a href="https://lamenteesmaravillosa.com/tripofobia-sintomas-causas-y-tratamiento/" target="_blank" rel="noopener">Tripofobia: síntomas, causas y tratamiento (La Mente es Maravillosa)</a></li>
+                    <li><a href="https://www.excelsior.com.mx/salud/cual-es-la-causa-de-que-tengas-miedo-a-los-agujeros/1737707" target="_blank" rel="noopener">¿Has oído del miedo a los agujeros? (Excélsior)</a></li>
+                    <li><a href="https://www.telediario.mx/salud/que-es-la-tripofobia-sintomas-y-causas" target="_blank" rel="noopener">Qué es la Tripofobia: síntomas y causas (Telediario)</a></li>
+                </ol>
+            </footer>
+        </div>
+    </body>
+</html>
