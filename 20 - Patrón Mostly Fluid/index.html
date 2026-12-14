@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <!-- viewport: hace que el celular use su ancho real y así funcionen las media queries -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Criptominería: cómo se convierte la luz en bitcoins</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: crece con la pantalla hasta un ancho máximo y luego se centra (Mostly Fluid) -->
+        <div class="container">
+
+            <!-- Portada: en celular, texto arriba y dibujo abajo; desde tablet, lado a lado -->
+            <header class="portada">
+                <div class="portada-texto">
+                    <p class="etiqueta">Cuaderno de campo · Bitcoin y energía</p>
+                    <h1>Criptominería</h1>
+                    <p class="subtitulo">Cómo se convierte la luz en bitcoins</p>
+                    <p class="introduccion">Bloques, máquinas, pools y recibos de luz: una investigación por capítulos sobre cómo funciona la minería de criptomonedas y cuándo deja (o no) ganancia.</p>
+                    <!-- Este sello cambia de texto según el tamaño de la pantalla (lo hace el CSS) -->
+                    <p class="vista" aria-hidden="true"></p>
+                </div>
+                <figure class="foto">
+                    <svg class="dibujo" viewBox="0 0 420 280" role="img" aria-label="Dibujo a tinta: una moneda de bitcoin sobre una cadena de bloques y una gráfica que sube y baja"><defs><filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs><rect width="420" height="280" fill="#efdcaa"/><path d="M30 250 H400 M30 250 V40" fill="none" stroke="#1e140c" stroke-width="3"/><path d="M30 220 L80 190 L110 205 L160 110 L190 150 L230 70 L270 170 L300 140 L340 210 L390 175" fill="none" stroke="#8a2f17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"/><rect fill="#efe0b6" stroke="#1e140c" stroke-width="3" x="60" y="200" width="56" height="44" rx="5" filter="url(#chalk)"/><path d="M70 214 h36 M70 224 h30 M70 234 h24" fill="none" stroke="#1e140c" stroke-width="2"/><rect fill="#efe0b6" stroke="#1e140c" stroke-width="3" x="150" y="200" width="56" height="44" rx="5" filter="url(#chalk)"/><path d="M160 214 h36 M160 224 h30 M160 234 h24" fill="none" stroke="#1e140c" stroke-width="2"/><rect fill="#efe0b6" stroke="#1e140c" stroke-width="3" x="240" y="200" width="56" height="44" rx="5" filter="url(#chalk)"/><path d="M250 214 h36 M250 224 h30 M250 234 h24" fill="none" stroke="#1e140c" stroke-width="2"/><rect fill="#efe0b6" stroke="#1e140c" stroke-width="3" x="330" y="200" width="56" height="44" rx="5" filter="url(#chalk)"/><path d="M340 214 h36 M340 224 h30 M340 234 h24" fill="none" stroke="#1e140c" stroke-width="2"/><path d="M116 222 H150 M206 222 H240 M296 222 H330" fill="none" stroke="#8a2f17" stroke-width="4"/><circle cx="210" cy="110" r="58" fill="#e0b13a" stroke="#1e140c" stroke-width="4" filter="url(#chalk)"/><circle cx="210" cy="110" r="44" fill="none" stroke="#1e140c" stroke-width="2"/><text x="210" y="136" text-anchor="middle" fill="#1e140c" font-family="Georgia" font-weight="700" font-size="70">₿</text></svg>
+                    <figcaption>Una moneda sobre la cadena de bloques</figcaption>
+                </figure>
+            </header>
+
+            <!-- Índice: botones que bajan de renglón cuando no caben -->
+            <nav class="indice" aria-label="Capítulos">
+                <p class="indice-titulo">Índice</p>
+                <a href="#minar">1. ¿Qué es minar?</a>
+                <a href="#ciclo">2. El ciclo</a>
+                <a href="#halving">3. Halving</a>
+                <a href="#asic">4. ASIC</a>
+                <a href="#pools">5. Pools</a>
+                <a href="#rentabilidad">6. Rentabilidad</a>
+                <a href="#hashrate">7. Hashrate</a>
+                <a href="#energia">8. Energía</a>
+                <a href="#ia">9. IA</a>
+                <a href="#pow-pos">10. PoW o PoS</a>
+                <a href="#conclusion">Conclusión</a>
+            </nav>
+
+            <main>
+                <!-- Parte: Parte 1 · Cómo funciona -->
+                <section class="parte">
+                    <h2 class="titulo-parte">Parte 1 · Cómo funciona</h2>
+                    <p class="parte-intro">Qué hace un minero y cómo se reparte el premio.</p>
+                    <!-- .fila: las hojas se acomodan en 1, 2 o 3 columnas según la pantalla -->
+                    <div class="fila">
+                    <!-- Capítulo 1 -->
+                    <article class="entrada" id="minar">
+                        <p class="numero">Capítulo 1</p>
+                        <h3>¿Qué es minar?</h3>
+                        <p>La minería agrupa transacciones nuevas en un «bloque», las valida y las añade a un libro contable que nadie puede alterar después. El esquema se llama Prueba de Trabajo (<i>Proof of Work</i>): hay que demostrar que gastaste poder de cómputo real para ganar el derecho a añadir el bloque.</p>
+                        <p>Los mineros compiten resolviendo un problema matemático que exige energía real. El ganador valida el siguiente bloque y recibe una recompensa.</p>
+                    </article>
+                    <!-- Capítulo 2 -->
+                    <article class="entrada" id="ciclo">
+                        <p class="numero">Capítulo 2</p>
+                        <h3>El ciclo de un bloque</h3>
+                        <ol>
+                            <li>Los mineros agrupan transacciones en un bloque.</li>
+                            <li>Compiten con cálculos continuos para ganar el derecho a añadirlo.</li>
+                            <li>El ganador cobra la recompensa.</li>
+                            <li>La dificultad se ajusta cada 2.016 bloques, unas dos semanas, para mantener la producción media cerca de un bloque cada 10 minutos.</li>
+                        </ol>
+                    </article>
+                    <!-- Capítulo 3 -->
+                    <article class="entrada" id="halving">
+                        <p class="numero">Capítulo 3</p>
+                        <h3>El halving</h3>
+                        <p>Cada 210.000 bloques, unos cuatro años, la recompensa se reduce a la mitad.</p>
+                        <p>El calendario es público y la oferta nueva se recorta hasta agotar los 21 millones de bitcoins, alrededor de 2140.</p>
+                        <aside class="ficha"><p class="ficha-titulo">Número clave</p><p>21 millones: el total de bitcoins que existirán.</p></aside>
+                    </article>
+                    </div>
+                </section>
+
+                <!-- Parte: Parte 2 · Máquinas y dinero -->
+                <section class="parte">
+                    <h2 class="titulo-parte">Parte 2 · Máquinas y dinero</h2>
+                    <p class="parte-intro">El equipo, el trabajo en grupo y la cuenta final.</p>
+                    <!-- .fila: las hojas se acomodan en 1, 2 o 3 columnas según la pantalla -->
+                    <div class="fila">
+                    <!-- Capítulo 4 -->
+                    <article class="entrada" id="asic">
+                        <p class="numero">Capítulo 4</p>
+                        <h3>Del procesador al ASIC</h3>
+                        <p>La minería exige hardware especializado y mucha electricidad. La «fuerza bruta» computacional es lo que asegura la red.</p>
+                        <p>Las máquinas nuevas producen más cálculos con un consumo eléctrico comparable.</p>
+                        <aside class="ficha"><p class="ficha-titulo">Dato de referencia</p><p>Una máquina minera moderna puede consumir unos 3,5 kW, o sea 84 kWh por día.</p></aside>
+                    </article>
+                    <!-- Capítulo 5 -->
+                    <article class="entrada" id="pools">
+                        <p class="numero">Capítulo 5</p>
+                        <h3>Pools: minar en equipo</h3>
+                        <p>Un pool agrupa la potencia de muchos mineros y reparte cada bloque encontrado según la aportación de cada uno.</p>
+                        <ul>
+                            <li>Tu equipo envía «shares»: aciertos con una dificultad mucho menor que la de un bloque real. Con ellos el pool mide tu parte.</li>
+                            <li>El pago depende del modelo del pool, como PPS, FPPS o PPLNS.</li>
+                            <li>El punto débil es que el operador suele construir el bloque, no el minero.</li>
+                            <li>El servidor del pool recibe las transacciones, supervisa el trabajo, envía a la red los bloques resueltos y reparte las ganancias.</li>
+                        </ul>
+                        <aside class="ficha"><p class="ficha-titulo">Idea clave</p><p>Un pool no hace más rentable cada hash. Reduce la varianza de los ingresos.</p></aside>
+                    </article>
+                    <!-- Capítulo 6 -->
+                    <article class="entrada" id="rentabilidad">
+                        <p class="numero">Capítulo 6</p>
+                        <h3>Rentabilidad: la cuenta que importa</h3>
+                        <ul>
+                            <li><b>Fórmula básica:</b> ingresos = hashprice × hashrate. Beneficio = ingresos − costo eléctrico.</li>
+                            <li><b>Ganancia neta:</b> ingreso bruto menos electricidad, comisión del pool y una reserva para refrigeración y mantenimiento.</li>
+                            <li><b>Ejemplo:</b> una máquina de 3,645 kW a 7 centavos por kWh gasta unos 6,1 dólares diarios en luz.</li>
+                            <li><b>Peso de la tarifa:</b> de 307 mineros SHA-256 listados en AsicProfit, 169 dan beneficio a 0,04 $/kWh, 49 a 0,06 $/kWh y ninguno a 0,10 $/kWh.</li>
+                            <li><b>Mejor caso:</b> un ASIC de última generación a 0,06 $/kWh puede generar entre 8 y 12 dólares al día.</li>
+                        </ul>
+                        <p>Con mineros eficientes y electricidad barata sí es rentable. Los ASIC viejos requieren electricidad aún más barata.</p>
+                    </article>
+                    </div>
+                </section>
+
+                <!-- Parte: Parte 3 · Hoy y mañana -->
+                <section class="parte">
+                    <h2 class="titulo-parte">Parte 3 · Hoy y mañana</h2>
+                    <p class="parte-intro">La competencia actual, la polémica y lo que viene.</p>
+                    <!-- .fila: las hojas se acomodan en 1, 2 o 3 columnas según la pantalla -->
+                    <div class="fila">
+                    <!-- Capítulo 7 -->
+                    <article class="entrada" id="hashrate">
+                        <p class="numero">Capítulo 7</p>
+                        <h3>Hashrate y dificultad hoy</h3>
+                        <ul>
+                            <li>El hashrate mide los cálculos que las máquinas dedican cada segundo a minar.</li>
+                            <li>En octubre de 2026 Bitcoin recuperó 1 zettahash, lo que aumentó la presión sobre los mineros.</li>
+                            <li>La dificultad entró en noviembre de 2026 en 148,36 T, un 11,8% más que un mes antes.</li>
+                        </ul>
+                    </article>
+                    <!-- Capítulo 8 -->
+                    <article class="entrada" id="energia">
+                        <p class="numero">Capítulo 8</p>
+                        <h3>Energía: la gran polémica</h3>
+                        <p>Los mineros consumen electricidad de manera continua, y el gasto agregado es considerable.</p>
+                        <div class="debate">
+                            <p><b>Críticos:</b> un consumo a escala de país mediano es indefendible.</p>
+                            <p><b>Defensores:</b> ese gasto es el precio de proteger la red.</p>
+                        </div>
+                    </article>
+                    <!-- Capítulo 9 -->
+                    <article class="entrada" id="ia">
+                        <p class="numero">Capítulo 9</p>
+                        <h3>El giro hacia la IA</h3>
+                        <p>Los principales mineros públicos están desconectando equipos ASIC y reasignando su infraestructura eléctrica a centros de datos para inteligencia artificial. Según una nota de agosto de 2026, la IA ya supera a la minería en ingresos de esos operadores.</p>
+                        <p>Con menos competidores, queda una mayor parte de la recompensa para cada minero que sigue operando.</p>
+                        <aside class="ficha"><p class="ficha-titulo">Riesgo</p><p>La red absorbe la caída de hashrate con una dificultad cada vez mayor, lo que podría reavivar el debate sobre su seguridad.</p></aside>
+                    </article>
+                    </div>
+                </section>
+
+                <!-- Parte: Para cerrar -->
+                <section class="parte">
+                    <h2 class="titulo-parte">Para cerrar</h2>
+                    <p class="parte-intro">Otra forma de asegurar una red y la conclusión.</p>
+                    <!-- .fila: las hojas se acomodan en 1, 2 o 3 columnas según la pantalla -->
+                    <div class="fila">
+                    <!-- Capítulo 10 -->
+                    <article class="entrada" id="pow-pos">
+                        <p class="numero">Capítulo 10</p>
+                        <h3>¿PoW o PoS?</h3>
+                        <p>Ethereum pasó de Prueba de Trabajo a Prueba de Participación el 15 de septiembre de 2022, en un evento llamado The Merge. Buscaba reducir de forma drástica el consumo energético y cambiar el modelo de seguridad.</p>
+                        <p>Desde entonces, la minería clásica se asocia sobre todo a Bitcoin.</p>
+                    </article>
+                    <!-- Conclusión -->
+                    <article class="entrada conclusion" id="conclusion">
+                        <p class="numero">Conclusión</p>
+                        <h3>Una resta: ingresos menos luz</h3>
+                        <p>La criptominería convierte electricidad en seguridad digital, y su negocio se resume en una resta: ingresos menos luz. Hoy compite además con la inteligencia artificial por los mismos megavatios.</p>
+                        <blockquote>Antes de comprar un equipo, calcula primero tu tarifa por kWh: el precio del bitcoin no puede compensar un recibo que se coma toda la ganancia.</blockquote>
+                    </article>
+                    </div>
+                </section>
+
+            </main>
+
+            <footer class="pie">
+                <p class="indice-titulo">Fuentes</p>
+                <ol class="fuentes">
+                    <li><a href="https://www.criptotendencias.com/base-de-conocimiento/mineria-de-bitcoin/" target="_blank" rel="noopener">Qué es la minería de Bitcoin y cómo funciona (Criptotendencias)</a></li>
+                    <li><a href="https://bitso.com/mx/glossary/proof-of-work/" target="_blank" rel="noopener">Proof of Work (PoW): qué es y cómo funciona (Bitso)</a></li>
+                    <li><a href="https://coinedition.com/es/el-cambio-en-la-ia-transforma-la-mineria-de-bitcoin-mientras-la-tasa-de-hash-disminuye" target="_blank" rel="noopener">El cambio en la IA transforma la minería de Bitcoin (Coin Edition)</a></li>
+                    <li><a href="https://www.minandovoy.com/es_es/glosario-de-criptomineria/" target="_blank" rel="noopener">20 términos básicos que todo minero debe conocer (Minando Voy)</a></li>
+                    <li><a href="https://www.concodefi.com/es/articulos/que-es-mineria-criptomonedas-como-funciona-guia" target="_blank" rel="noopener">Qué es la minería de criptomonedas y cómo funciona (Concodefi)</a></li>
+                    <li><a href="https://www.cointribune.com/es/bitcoin-recupera-1-zettahash-y-aumenta-la-presion-sobre-los-mineros/" target="_blank" rel="noopener">Bitcoin recupera 1 zettahash (Cointribune)</a></li>
+                    <li><a href="https://bitcoin-powerlaw.com/es/revista/pool-mineria-bitcoin" target="_blank" rel="noopener">Pool de minería bitcoin: cómo funciona (Bitcoin Power Law)</a></li>
+                    <li><a href="https://academy.bit2me.com/que-es-pool-mineria-criptomonedas/" target="_blank" rel="noopener">¿Qué es una pool de minería de criptomonedas? (Bit2Me Academy)</a></li>
+                    <li><a href="https://pro.startmining.io/es" target="_blank" rel="noopener">Herramientas de minería Bitcoin (Startmining)</a></li>
+                    <li><a href="https://emcd.io/es/articles/minera/rentabilidad-y-roi-de-los-mineros-asic/" target="_blank" rel="noopener">Rentabilidad y ROI de los mineros ASIC (EMCD)</a></li>
+                    <li><a href="https://www.asicprofit.com/es/blog/bitcoin-mining-guide" target="_blank" rel="noopener">Guía de minería de Bitcoin (AsicProfit)</a></li>
+                    <li><a href="https://projecthash.net/es/blog/es-rentable-minar-bitcoin/" target="_blank" rel="noopener">¿Es rentable minar bitcoin en 2026? (Project Hash)</a></li>
+                    <li><a href="https://millionminer.com/es/news/bitcoin-mining-update-november-2026" target="_blank" rel="noopener">Minería de Bitcoin, noviembre 2026 (Million Miner)</a></li>
+                    <li><a href="https://www.diariobitcoin.com/mineria/mineros-publicos-de-bitcoin-abandonan-el-hashrate-la-ia-ya-supera-a-la-mineria-en-ingresos" target="_blank" rel="noopener">Mineros públicos de bitcoin abandonan el hashrate (DiarioBitcoin)</a></li>
+                    <li><a href="https://emcd.io/es/articles/minera/ethereum-pos-vs-pow-cmo-funciona-rentabilidad-y-comparacin-/" target="_blank" rel="noopener">Ethereum PoS vs PoW (EMCD)</a></li>
+                    <li><a href="https://www.bitstack-app.com/es-ES/aprender/funcionamiento-del-pool-de-mineria" target="_blank" rel="noopener">Pool de minería de Bitcoin: ¿cómo funciona? (Bitstack)</a></li>
+                    <li><a href="https://www.criptonoticias.com/criptopedia/que-es-pool-mineria-como-funciona-2/" target="_blank" rel="noopener">¿Qué es un pool de minería y cómo funciona? (CriptoNoticias)</a></li>
+                    <li><a href="https://emcd.io/es/articles/minera/pool-de-minera-cmo-funciona-definiciones-y-beneficios/" target="_blank" rel="noopener">Pool de minería: cómo funciona (EMCD)</a></li>
+                    <li><a href="https://knowingbitcoin.com/es/lesson/mining-pools-explained/" target="_blank" rel="noopener">Cómo funcionan los pools de minería (Knowing Bitcoin)</a></li>
+                    <li><a href="https://finst.com/es/learn/articles/what-is-a-mining-pool" target="_blank" rel="noopener">Qué es un mining pool y cómo funciona (Finst)</a></li>
+                    <li><a href="https://es.cointelegraph.com/news/what-is-a-cryptocurrency-mining-pool" target="_blank" rel="noopener">¿Qué es un pool de minería de criptomonedas? (Cointelegraph)</a></li>
+                    <li><a href="https://economipedia.com/definiciones/inversion/criptomonedas/pool-de-mineria.html" target="_blank" rel="noopener">Pool de minería (Economipedia)</a></li>
+                    <li><a href="https://crypto-economy.com/es/glosario/rentabilidad-de-la-mineria/" target="_blank" rel="noopener">Rentabilidad de la minería (Crypto Economy)</a></li>
+                </ol>
+            </footer>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <!-- viewport: hace que el celular use su ancho real y así funcionen las media queries -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Jack el Destripador: el caso que Londres nunca cerró</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: una sola columna centrada; todo va una cosa debajo de otra -->
+        <div class="container">
+
+            <!-- Portada -->
+            <header class="portada">
+                <p class="etiqueta">Cuaderno de campo · Whitechapel, 1888</p>
+                <h1>Jack el Destripador</h1>
+                <p class="subtitulo">El caso que Londres nunca cerró</p>
+                <p class="introduccion">Una investigación por capítulos sobre el asesino anónimo de Whitechapel, en 1888. El caso sigue sin solución definitiva, así que aquí separamos con cuidado los hechos documentados de las teorías y la especulación.</p>
+                <!-- Este sello cambia de texto según el tamaño de la pantalla (lo hace el CSS) -->
+                <p class="vista" aria-hidden="true"></p>
+                <figure class="foto">
+                    <img src="portada.jpg" alt="Hombre con sombrero de copa y capa negra en una calle empedrada de Londres de noche, con faroles de gas y una torre de reloj al fondo" width="1400" height="788">
+                    <figcaption>Así lo imagina la leyenda (ilustración, no es un retrato real)</figcaption>
+                </figure>
+            </header>
+
+            <!-- Índice de capítulos -->
+            <nav class="indice" aria-label="Capítulos">
+                <p class="indice-titulo">Índice</p>
+                <a href="#londres">1. El escenario del crimen</a>
+                <a href="#nombre">2. El nombre que nació de una carta</a>
+                <a href="#victimas">3. Personas, no notas al pie</a>
+                <a href="#cronologia">4. La cronología de los crímenes</a>
+                <a href="#policia">5. La policía contra el reloj</a>
+                <a href="#sospechosos">6. Los sospechosos: caza de fantasmas</a>
+                <a href="#ciencia">7. La ciencia entra al caso</a>
+                <a href="#mito">8. El mito: por qué seguimos fascinados</a>
+                <a href="#veredicto">9. Lo que sabemos y lo que no</a>
+                <a href="#glosario">10. Glosario</a>
+            </nav>
+
+            <!-- Capítulos: una sola columna -->
+            <main class="capitulos">
+
+                    <!-- Capítulo 1 -->
+                    <article class="entrada" id="londres">
+                        <p class="numero">Capítulo uno · Londres, 1888</p>
+                        <h2>El escenario del crimen</h2>
+                        <p>En 1888, Whitechapel, en el East End de Londres, era uno de los barrios más pobres de la capital más rica del mundo. Miles de personas vivían hacinadas en casas de huéspedes donde una cama costaba unos peniques por noche; quien no los juntaba, dormía en la calle.</p>
+                        <p>Al barrio llegaban migrantes de Irlanda y de Europa del Este, muchos de ellos judíos que huían de la persecución. Las calles eran estrechas, el alumbrado de gas era escaso y la policía tenía pocos recursos para tanta gente.</p>
+                        <p>Para muchas mujeres, la vida era especialmente frágil: sin trabajo estable, sin red de apoyo y, a veces, con problemas de alcoholismo, sobrevivían como podían. Ese fue el entorno vulnerable donde ocurrieron los crímenes.</p>
+                        <p>Al mismo tiempo, la prensa barata y los periódicos de un penique vivían su gran momento. Un caso así era perfecto para vender ejemplares, y por eso se convirtió en uno de los primeros fenómenos mediáticos de la historia.</p>
+                        <aside class="ficha"><p class="ficha-titulo">Mito vs. archivo</p><p>Mito: niebla eterna y caballeros de capa. Archivo: los crímenes ocurrieron sobre todo en noches de finales de verano y otoño, y el barrio estaba lleno de trabajadores, comerciantes y familias pobres.</p></aside>
+                    </article>
+
+                    <!-- Capítulo 2 -->
+                    <article class="entrada" id="nombre">
+                        <p class="numero">Capítulo dos · Septiembre – octubre de 1888</p>
+                        <h2>El nombre que nació de una carta</h2>
+                        <p>El 27 de septiembre de 1888, la Agencia Central de Noticias recibió una carta escrita con tinta roja que empezaba con “Dear Boss” (“Querido jefe”). Estaba firmada como “Jack the Ripper”. Fue la primera vez que apareció ese nombre.</p>
+                        <p>Días después llegó una postal conocida como “Saucy Jacky”, y a mediados de octubre George Lusk, líder de un comité vecinal de vigilancia, recibió la carta “From Hell” (“Desde el infierno”), que venía acompañada de un paquete inquietante.</p>
+                        <p>La policía llegó a recibir cientos de cartas. Varios investigadores de la época pensaban que la de “Dear Boss” la había escrito un periodista para avivar la historia. Hoy, la mayoría de los expertos cree que casi todas eran falsas; la de “From Hell” es la que algunos consideran más creíble, aunque nada está probado.</p>
+                        <p>Así, un asesino sin rostro recibió un nombre pegajoso, y ese nombre lo convirtió en una especie de marca que sigue viva más de un siglo después.</p>
+                    </article>
+
+                    <!-- Capítulo 3 -->
+                    <article class="entrada" id="victimas">
+                        <p class="numero">Capítulo tres · Las víctimas</p>
+                        <h2>Personas, no notas al pie</h2>
+                        <p>Antes que hablar del asesino, vale la pena conocer a las cinco mujeres que se conocen como víctimas canónicas, las que la mayoría de los expertos atribuye al mismo autor:</p>
+                        <ul>
+                            <li><b>Mary Ann “Polly” Nichols</b>, de 43 años, madre de cinco hijos, que había trabajado como sirvienta.</li>
+                            <li><b>Annie Chapman</b>, de 47 años, que había vivido una vida acomodada en Windsor junto a su esposo cochero antes de que el alcoholismo y la separación la llevaran a la pobreza.</li>
+                            <li><b>Elizabeth Stride</b>, de 44 años, nacida en Suecia, que llegó a Londres buscando una vida mejor.</li>
+                            <li><b>Catherine Eddowes</b>, de 46 años, que días antes había regresado de la cosecha de lúpulo en Kent con su pareja.</li>
+                            <li><b>Mary Jane Kelly</b>, de unos 25 años, la más joven y de quien menos datos seguros existen.</li>
+                        </ul>
+                        <p>Durante más de un siglo se repitió que todas eran prostitutas. La historiadora Hallie Rubenhold, en su libro “The Five” (2019), revisó los archivos y mostró que en varios casos no hay pruebas de ello: eran mujeres pobres, muchas sin hogar, que dormían donde podían.</p>
+                        <p>Además de estas cinco, el expediente policial de los “asesinatos de Whitechapel” incluye otros casos entre 1888 y 1891, pero no hay acuerdo sobre si fueron obra de la misma persona.</p>
+                    </article>
+
+                    <!-- Capítulo 4 -->
+                    <article class="entrada" id="cronologia">
+                        <p class="numero">Capítulo cuatro · 31 de agosto – 9 de noviembre de 1888</p>
+                        <h2>La cronología de los crímenes</h2>
+                        <p>Los cinco casos canónicos ocurrieron en poco más de dos meses, en un radio de apenas un par de kilómetros:</p>
+                        <!-- En celular cada fila se vuelve tarjeta; data-etiqueta da el nombre de la columna -->
+                        <table>
+                            <thead><tr><th>Fecha</th><th>Víctima y lugar</th></tr></thead>
+                            <tbody>
+                                <tr><td data-etiqueta="Fecha">31 de agosto de 1888</td><td data-etiqueta="Víctima y lugar">Mary Ann Nichols · Buck’s Row</td></tr>
+                                <tr><td data-etiqueta="Fecha">8 de septiembre de 1888</td><td data-etiqueta="Víctima y lugar">Annie Chapman · 29 Hanbury Street</td></tr>
+                                <tr><td data-etiqueta="Fecha">30 de septiembre de 1888</td><td data-etiqueta="Víctima y lugar">Elizabeth Stride · Dutfield’s Yard, Berner Street</td></tr>
+                                <tr><td data-etiqueta="Fecha">30 de septiembre de 1888</td><td data-etiqueta="Víctima y lugar">Catherine Eddowes · Mitre Square</td></tr>
+                                <tr><td data-etiqueta="Fecha">9 de noviembre de 1888</td><td data-etiqueta="Víctima y lugar">Mary Jane Kelly · Miller’s Court, Dorset Street</td></tr>
+                            </tbody>
+                        </table>
+                        <p>La madrugada del 30 de septiembre hubo dos crímenes en menos de una hora, conocidos como “el doble evento”. El segundo ocurrió en Mitre Square, que pertenecía a la City de Londres, otra jurisdicción policial; eso complicó la investigación.</p>
+                        <p>En casi todos los casos hubo testigos que vieron a alguna de las mujeres acompañada de un hombre, pero sus descripciones no coincidían entre sí: unos hablaban de un hombre bajo, otros de uno alto, con gorra, con sombrero o con abrigo oscuro.</p>
+                        <aside class="ficha"><p class="ficha-titulo">Ficha de evidencia</p><p>Para cada caso, los investigadores buscan: fecha y hora aproximada, lugar, testigos, evidencia forense de la época, errores policiales y qué evidencia se conserva hoy.</p></aside>
+                    </article>
+
+                    <!-- Capítulo 5 -->
+                    <article class="entrada" id="policia">
+                        <p class="numero">Capítulo cinco · La investigación</p>
+                        <h2>La policía contra el reloj</h2>
+                        <p>La investigación quedó en manos de la Policía Metropolitana, con el inspector Frederick Abberline enviado desde Scotland Yard, y de la Policía de la City de Londres en el caso de Mitre Square.</p>
+                        <p>En 1888 no había ADN, las huellas dactilares todavía no se usaban en Scotland Yard (empezarían en 1901) y la fotografía forense apenas comenzaba. Los policías dependían de interrogatorios, patrullajes a pie y testigos.</p>
+                        <p>Se interrogó a cientos de personas, se revisaron casas de huéspedes y hasta se probó usar sabuesos. El médico Thomas Bond escribió un informe sobre el posible perfil del asesino, considerado uno de los primeros perfiles criminales de la historia.</p>
+                        <p>También hubo errores: una pintada encontrada cerca de una de las escenas fue borrada por orden del comisionado Charles Warren antes de fotografiarla, para evitar disturbios contra la comunidad judía. Warren renunció en noviembre de 1888, en medio de fuertes críticas.</p>
+                    </article>
+
+                    <!-- Capítulo 6 -->
+                    <article class="entrada" id="sospechosos">
+                        <p class="numero">Capítulo seis · Las teorías</p>
+                        <h2>Los sospechosos: caza de fantasmas</h2>
+                        <p>Desde 1888 se han propuesto más de cien sospechosos. Estos son los más mencionados por la policía de la época y por los historiadores:</p>
+                        <ul>
+                            <li><b>Montague John Druitt:</b> abogado y profesor, apareció ahogado en el Támesis en diciembre de 1888. Fue mencionado en un memorándum policial de 1894, pero no hay pruebas directas.</li>
+                            <li><b>Aaron Kosminski:</b> barbero judío de origen polaco que vivía en Whitechapel. Algunos policías de la época lo señalaron; fue internado en un asilo en 1891 y murió en 1919.</li>
+                            <li><b>George Chapman (Severin Kłosowski):</b> barbero polaco que envenenó a tres de sus parejas y fue ejecutado en 1903. Se dice que Abberline lo consideraba sospechoso, pero su forma de matar era muy distinta.</li>
+                            <li><b>Michael Ostrog:</b> estafador ruso; investigaciones posteriores sugieren que estaba preso en Francia durante los crímenes.</li>
+                            <li><b>Francis Tumblety:</b> falso médico estadounidense, arrestado en Londres en noviembre de 1888 por otros delitos, que huyó a Estados Unidos.</li>
+                            <li><b>Teorías modernas:</b> el pintor Walter Sickert, una supuesta conspiración real o el comerciante James Maybrick, cuyo “diario” la mayoría considera falso.</li>
+                        </ul>
+                        <p>Para evaluar cada teoría, conviene usar siempre los mismos criterios:</p>
+                        <!-- En celular cada fila se vuelve tarjeta; data-etiqueta da el nombre de la columna -->
+                        <table>
+                            <thead><tr><th>Criterio</th><th>Pregunta clave</th></tr></thead>
+                            <tbody>
+                                <tr><td data-etiqueta="Criterio">Evidencia directa</td><td data-etiqueta="Pregunta clave">¿Hay prueba física o documental sólida?</td></tr>
+                                <tr><td data-etiqueta="Criterio">Coartada</td><td data-etiqueta="Pregunta clave">¿Dónde estaba durante los crímenes?</td></tr>
+                                <tr><td data-etiqueta="Criterio">Perfil conductual</td><td data-etiqueta="Pregunta clave">¿Encaja con los patrones conocidos?</td></tr>
+                                <tr><td data-etiqueta="Criterio">Procedencia</td><td data-etiqueta="Pregunta clave">¿La teoría proviene de fuentes fiables o de rumores?</td></tr>
+                                <tr><td data-etiqueta="Criterio">Contradicciones</td><td data-etiqueta="Pregunta clave">¿Qué datos la debilitan?</td></tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <!-- Capítulo 7 -->
+                    <article class="entrada" id="ciencia">
+                        <p class="numero">Capítulo siete · 2007 – hoy</p>
+                        <h2>La ciencia entra al caso</h2>
+                        <p>En 2007, el empresario Russell Edwards compró en una subasta un chal que, según la tradición familiar del vendedor, se había encontrado junto a Catherine Eddowes. En 2014 publicó el libro “Naming Jack the Ripper”, donde aseguró que el ADN del chal señalaba a Aaron Kosminski.</p>
+                        <p>Los análisis los hizo el genetista Jari Louhelainen, de la Universidad John Moores de Liverpool. Usaron ADN mitocondrial, que se hereda por línea materna, y lo compararon con descendientes de Eddowes y de la familia de Kosminski. Los resultados se publicaron en 2019 en el Journal of Forensic Sciences.</p>
+                        <p>Muchos expertos no están convencidos. No hay pruebas firmes de que el chal estuviera en la escena del crimen (falta la cadena de custodia), estuvo expuesto a muchas personas durante más de un siglo y el ADN mitocondrial puede compartirse entre miles de personas, así que no identifica a un individuo único.</p>
+                        <p>En 2025, Edwards y una descendiente de Eddowes pidieron una nueva investigación judicial para nombrar oficialmente a Kosminski. Por ahora, la ciencia ofrece una pista interesante, pero no una prueba definitiva.</p>
+                        <aside class="ficha"><p class="ficha-titulo">Mito vs. archivo</p><p>Titular: “¡El ADN resuelve el caso!”. Archivo: un hallazgo publicado no es lo mismo que una prueba concluyente. La procedencia de la evidencia importa tanto como el laboratorio.</p></aside>
+                    </article>
+
+                    <!-- Capítulo 8 -->
+                    <article class="entrada" id="mito">
+                        <p class="numero">Capítulo ocho · 1888 – hoy</p>
+                        <h2>El mito: por qué seguimos fascinados</h2>
+                        <p>Jack el Destripador aparece en cientos de novelas, películas, series, cómics y videojuegos. En Londres hay recorridos turísticos nocturnos por Whitechapel, y existe toda una afición dedicada a estudiar el caso: la “ripperología”.</p>
+                        <p>El misterio sin resolver es parte del atractivo: cada generación propone su propio sospechoso. Pero también hay una crítica importante: durante más de un siglo se habló mucho más del asesino que de las mujeres que murieron.</p>
+                        <p>Contar bien este caso significa no convertir el sufrimiento real en espectáculo: poner el foco en el contexto, en la investigación y en las víctimas como personas.</p>
+                    </article>
+
+                    <!-- Capítulo 9 -->
+                    <article class="entrada" id="veredicto">
+                        <p class="numero">Capítulo nueve · El veredicto</p>
+                        <h2>Lo que sabemos y lo que no</h2>
+                        <p>Para cerrar la investigación, conviene separar tres niveles:</p>
+                        <ul>
+                            <li><b>Hechos documentados:</b> los crímenes, las fechas, los lugares, las investigaciones policiales y los testimonios de la época.</li>
+                            <li><b>Inferencias razonables:</b> los patrones y el contexto que permiten formular hipótesis.</li>
+                            <li><b>Especulación:</b> las identidades concretas, las motivaciones psicológicas y las teorías sin respaldo suficiente.</li>
+                        </ul>
+                        <p>La conclusión honesta es que la identidad de Jack el Destripador sigue sin confirmarse. Por eso, una buena investigación debe apoyarse en fuentes primarias, explicar cómo llega a sus conclusiones y respetar a las víctimas.</p>
+                    </article>
+
+                    <!-- Capítulo 10 -->
+                    <article class="entrada" id="glosario">
+                        <p class="numero">Capítulo diez · Para tu bitácora</p>
+                        <h2>Glosario</h2>
+                        <ul>
+                            <li><b>Víctimas canónicas:</b> las cinco mujeres que la mayoría de los expertos atribuye al mismo asesino.</li>
+                            <li><b>Cartas del Destripador:</b> cientos de cartas enviadas a la policía y la prensa; casi todas se consideran falsas.</li>
+                            <li><b>Scotland Yard:</b> sede y nombre popular de la Policía Metropolitana de Londres.</li>
+                            <li><b>Cadena de custodia:</b> el registro de quién tuvo una evidencia, cuándo y dónde, desde que se encuentra hasta que se analiza.</li>
+                            <li><b>Ripperología:</b> el estudio, profesional o aficionado, del caso de Jack el Destripador.</li>
+                        </ul>
+                    </article>
+
+            </main>
+
+            <footer class="pie">
+                <p class="indice-titulo">Para seguir investigando</p>
+                <ul class="fuentes">
+                    <li><a href="https://etrillas.mx/libro/descubriendo-al-verdadero-jack-el-destripador_29681" target="_blank" rel="noopener">Descubriendo al verdadero Jack el destripador (Trillas)</a></li>
+                    <li><a href="https://www.oberonlibros.com/primer_capitulo/jack-el-destripador-el-mito-equivocado.pdf" target="_blank" rel="noopener">Jack el Destripador. El mito equivocado (Oberon)</a></li>
+                    <li><a href="https://jackeldestripador.es/" target="_blank" rel="noopener">jackeldestripador.es</a></li>
+                </ul>
+            </footer>
+        </div>
+    </body>
+</html>

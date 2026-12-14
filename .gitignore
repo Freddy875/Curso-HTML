@@ -2,3 +2,7 @@
 /*.zip
 /*.pdf
 /*.txt
+
+
+# Ignorar la carpeta de EBAC
+/22 - EBAC/

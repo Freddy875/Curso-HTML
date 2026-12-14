@@ -1,0 +1,481 @@
+/* ==========================================================================
+   PRÁCTICA: UNA SOLA COLUMNA CON MEDIA QUERIES
+   Objetivo: maquetar la investigación de Jack el Destripador como cuaderno
+   de campo en una sola columna (todo va una cosa debajo de otra) que se
+   adapta a cada pantalla con media queries, empezando por el celular:
+   1. Estilos base para CELULAR (sin media query).
+   2. @media (min-width: 700px)  → TABLET: más margen, letra y tablas normales.
+   3. @media (min-width: 1100px) → ESCRITORIO: la columna se queda angosta y
+      centrada para que las líneas de texto no sean demasiado largas.
+   La columna nunca se divide: lo que cambia es el espacio, el tamaño y la
+   forma de algunos elementos (las tablas se vuelven tarjetas en celular).
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER (LA COLUMNA)
+   width: 100% la deja encogerse en celular; max-width la limita en
+   pantallas grandes; margin: 0 auto la centra.
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;     /* una sola columna, siempre */
+    gap: 32px;
+}
+
+
+/* --------------------------------------------------------------------------
+   PORTADA
+   clamp(mínimo, ideal, máximo): el título crece con el ancho de la
+   pantalla (vw = 1% del ancho de la ventana) sin pasarse de los límites.
+   -------------------------------------------------------------------------- */
+.portada {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.6rem, 11vw, 5rem);
+    line-height: 1.05;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.6rem, 5vw, 2.3rem);
+    line-height: 1.1;
+}
+
+/* Sello que dice en qué vista estás. El texto lo pone ::after
+   y cada media query lo cambia */
+.vista {
+    align-self: flex-start;
+    margin: 8px 0 14px;
+    padding: 4px 14px;
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+    border: 3px double var(--tinta-roja);
+    border-radius: 10px;
+    transform: rotate(-3deg);
+}
+
+.vista::after {
+    content: "Vista: celular · márgenes chicos";
+}
+
+/* Foto flexible: max-width: 100% impide que se salga de la pantalla
+   y height: auto conserva su proporción */
+.foto {
+    background-color: #fbf3dc;
+    padding: 10px 10px 6px;
+    box-shadow: 4px 6px 12px rgba(30, 20, 12, 0.4);
+    transform: rotate(-1deg);
+}
+
+.foto img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.foto figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 1.15rem;
+    text-align: center;
+    padding-top: 4px;
+}
+
+
+/* --------------------------------------------------------------------------
+   ÍNDICE
+   flex-wrap: wrap hace que los botones bajen de renglón si no caben.
+   -------------------------------------------------------------------------- */
+.indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.indice-titulo {
+    flex-basis: 100%;
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.indice a {
+    padding: 4px 12px;
+    font-size: 1rem;
+    color: var(--tinta);
+    text-decoration: none;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background-color: rgba(255, 248, 230, 0.5);
+}
+
+.indice a:hover {
+    background-color: var(--papel-claro);
+}
+
+
+/* --------------------------------------------------------------------------
+   CAPÍTULOS: HOJAS DEL CUADERNO, UNA DEBAJO DE OTRA
+   Degradado de papel envejecido, esquinas redondeadas y sombra.
+   -------------------------------------------------------------------------- */
+.capitulos {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.entrada {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 18px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 20px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    scroll-margin-top: 20px;       /* al saltar desde el índice no queda pegado arriba */
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--tinta-roja);
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.6rem, 5.5vw, 2.2rem);
+    line-height: 1.15;
+    padding-bottom: 6px;
+    border-bottom: 3px double var(--tinta);
+}
+
+.entrada ul {
+    padding-left: 22px;
+}
+
+.entrada li {
+    margin-bottom: 8px;
+}
+
+.entrada li::marker {
+    color: var(--tinta-roja);
+}
+
+/* Ficha "Mito vs. archivo": nota pegada dentro del capítulo */
+.ficha {
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-left: 5px solid var(--tinta-roja);
+    border-radius: 0 12px 12px 0;
+}
+
+.ficha-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   TABLAS (CELULAR: CADA FILA ES UNA TARJETA)
+   display: block hace que la tabla deje de comportarse como tabla.
+   El encabezado se oculta y cada celda muestra su etiqueta con
+   content: attr(data-etiqueta), que lee el atributo escrito en el HTML.
+   -------------------------------------------------------------------------- */
+table,
+tbody,
+tr,
+td {
+    display: block;
+}
+
+thead {
+    display: none;
+}
+
+tr {
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+}
+
+td {
+    padding: 3px 0;
+}
+
+td::before {
+    content: attr(data-etiqueta) ": ";
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+td:first-child {
+    font-weight: bold;
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   overflow-wrap: anywhere corta los enlaces largos para no desbordar.
+   -------------------------------------------------------------------------- */
+.pie {
+    font-size: 1rem;
+}
+
+.fuentes {
+    padding-left: 22px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX DE ANCHO)
+   Solo se escribe lo que cambia: más margen, hojas más amplias y
+   las tablas vuelven a ser tablas.
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 100px 50px 50px;
+        font-size: 1.15rem;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .vista::after {
+        content: "Vista: tablet · tablas normales";
+    }
+
+    .entrada {
+        padding: 30px 34px;
+    }
+
+    table {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tbody {
+        display: table-row-group;
+    }
+
+    tr {
+        display: table-row;
+        background-color: transparent;
+    }
+
+    th,
+    td {
+        display: table-cell;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1.5px dashed rgba(30, 20, 12, 0.45);
+    }
+
+    th {
+        font-family: "Caveat", cursive;
+        font-size: 1.5rem;
+        color: var(--tinta-roja);
+        border-bottom: 2px solid var(--tinta);
+    }
+
+    td::before {
+        content: none;           /* en tabla ya no hace falta la etiqueta */
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX DE ANCHO)
+   La columna NO se ensancha (max-width: 820px del container): queda centrada
+   con mucho papel a los lados, como una sola hoja larga del cuaderno.
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+
+    .vista::after {
+        content: "Vista: escritorio · columna centrada";
+    }
+
+    .entrada {
+        padding: 36px 44px;
+    }
+
+    /* La foto sobresale un poco de la columna para darle presencia */
+    .foto {
+        margin: 0 -40px;
+    }
+}
