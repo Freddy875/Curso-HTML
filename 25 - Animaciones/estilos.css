@@ -1,0 +1,501 @@
+/* ==========================================================================
+   PRÁCTICA: ANIMACIONES (@KEYFRAMES Y ANIMATION)
+   Objetivo: presentar animales extintos en hojas de papel blanco donde la
+   foto entra y sale deslizándose mientras el papel envejece.
+   Una animación tiene dos partes:
+   1. @keyframes nombre { 0% {...} 50% {...} 100% {...} }
+      describe cómo se ve el elemento en cada momento (en porcentajes).
+   2. animation: nombre duración curva retraso repeticiones;
+      la aplica a un elemento. Ejemplo: animation: deslizar 12s ease infinite;
+   Propiedades útiles: animation-delay (retraso), animation-iteration-count
+   (infinite = sin fin) y animation-play-state (paused = detenida).
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO
+   -------------------------------------------------------------------------- */
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.6rem, 10vw, 4.8rem);
+    line-height: 1.05;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    margin-bottom: 10px;
+}
+
+.nota {
+    margin: 10px 0 34px;
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJAS DE PAPEL (CELULAR: UNA DEBAJO DE OTRA)
+   Cada hoja empieza blanca y la animación "envejecer" la vuelve amarilla.
+   --retraso desfasa cada hoja para que no envejezcan todas a la vez.
+   -------------------------------------------------------------------------- */
+.hojas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.hoja {
+    --retraso: 0s;
+    position: relative;
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 18px 22px;
+    background-color: #fffdf6;
+    box-shadow: 4px 6px 0 rgba(30, 20, 12, 0.25), 0 12px 20px rgba(30, 20, 12, 0.3);
+    animation: envejecer 12s ease-in-out var(--retraso) infinite;
+}
+
+/* Manchas de humedad: un ::before con degradados radiales que empieza
+   invisible (opacity 0) y aparece con la animación "manchar" */
+.hoja::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;                 /* no estorba al pasar el mouse */
+    background-image:
+        radial-gradient(circle at 85% 15%, rgba(140, 90, 30, 0.35), transparent 25%),
+        radial-gradient(circle at 10% 80%, rgba(140, 90, 30, 0.3), transparent 22%),
+        radial-gradient(ellipse at 50% 100%, rgba(110, 70, 20, 0.35), transparent 40%);
+    opacity: 0;
+    animation: manchar 12s ease-in-out var(--retraso) infinite;
+}
+
+/* Cada hoja con un retraso distinto (negativo = empieza ya avanzada) */
+.hoja:nth-child(2) { --retraso: -2s; }
+.hoja:nth-child(3) { --retraso: -4s; }
+.hoja:nth-child(4) { --retraso: -6s; }
+.hoja:nth-child(5) { --retraso: -8s; }
+
+.sello {
+    align-self: flex-start;
+    padding: 0 12px;
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+    border: 3px double var(--tinta-roja);
+    border-radius: 8px;
+    transform: rotate(-3deg);
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.5rem, 5vw, 1.9rem);
+    line-height: 1.15;
+}
+
+.lugar {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    border-bottom: 2px dashed rgba(30, 20, 12, 0.4);
+}
+
+.hoja ul {
+    padding-left: 20px;
+    font-size: 1rem;
+}
+
+.hoja li {
+    margin-bottom: 6px;
+}
+
+.hoja li::marker {
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   VENTANA Y FOTO QUE SE DESLIZA
+   .ventana recorta (overflow: hidden) lo que sale del marco.
+   La foto usa la animación "deslizar": entra por la izquierda, se queda
+   y sale por la derecha, mientras se vuelve sepia.
+   -------------------------------------------------------------------------- */
+.ventana {
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    background-color: rgba(30, 20, 12, 0.08);
+    border: 2px solid rgba(30, 20, 12, 0.35);
+}
+
+.ventana img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: deslizar 12s ease-in-out var(--retraso) infinite;
+}
+
+/* Al pasar el mouse sobre la hoja, todo se detiene: "se detiene el tiempo" */
+.hoja:hover,
+.hoja:hover::before,
+.hoja:hover .ventana img {
+    animation-play-state: paused;
+}
+
+
+/* --------------------------------------------------------------------------
+   LAS TRES ANIMACIONES (MISMA DURACIÓN: 12s, PARA QUE VAYAN JUNTAS)
+   Línea de tiempo de cada ciclo:
+   0% → 15%    la foto entra deslizándose; la hoja está blanca
+   15% → 80%   la foto se queda; la hoja amarillea y se mancha
+   80% → 92%   la foto sale por la derecha
+   92% → 100%  la hoja vuelve a ser blanca: empieza otra historia
+   -------------------------------------------------------------------------- */
+@keyframes deslizar {
+    0% {
+        transform: translateX(-105%);
+        filter: sepia(0%);
+    }
+
+    15% {
+        transform: translateX(0);
+        filter: sepia(0%);
+    }
+
+    80% {
+        transform: translateX(0);
+        filter: sepia(85%) contrast(0.9);
+    }
+
+    92%,
+    100% {
+        transform: translateX(105%);
+        filter: sepia(85%) contrast(0.9);
+    }
+}
+
+@keyframes envejecer {
+    0%,
+    15% {
+        background-color: #fffdf6;        /* papel nuevo */
+    }
+
+    80% {
+        background-color: #dcbd84;        /* papel viejo */
+    }
+
+    92% {
+        background-color: #dcbd84;
+    }
+
+    100% {
+        background-color: #fffdf6;
+    }
+}
+
+@keyframes manchar {
+    0%,
+    15% {
+        opacity: 0;
+    }
+
+    80%,
+    92% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   EL RINOCERONTE: TODAVÍA HAY TIEMPO
+   Su hoja no envejece (animation: none) y su foto no se va.
+   En cambio, su sello "late" con la animación "latido" (scale).
+   -------------------------------------------------------------------------- */
+.vivo,
+.vivo::before,
+.vivo .ventana img {
+    animation: none;
+}
+
+.vivo {
+    border: 3px solid #2f6b3a;
+}
+
+.vivo .sello {
+    color: #fff8e6;
+    background-color: #2f6b3a;
+    border-color: #2f6b3a;
+    animation: latido 1.6s ease-in-out infinite;
+}
+
+@keyframes latido {
+    0%,
+    100% {
+        transform: rotate(-3deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(-3deg) scale(1.15);
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   CONCLUSIÓN Y PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.conclusion {
+    margin-top: 40px;
+    padding: 22px 24px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283);
+    border-left: 6px solid #2f6b3a;
+    border-radius: 0 16px 16px 0;
+}
+
+.conclusion h2 {
+    margin-bottom: 8px;
+}
+
+.pie {
+    margin-top: 44px;
+    font-size: 1rem;
+}
+
+.pie-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.fuentes {
+    padding-left: 26px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+.aviso {
+    margin-top: 14px;
+    font-style: italic;
+}
+
+
+/* --------------------------------------------------------------------------
+   MENOS MOVIMIENTO
+   Si la persona pidió reducir el movimiento, no hay animaciones:
+   las fotos se quedan quietas y las hojas blancas.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .hoja,
+    .hoja::before,
+    .ventana img,
+    .vivo .sello {
+        animation: none;
+    }
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX): 2 HOJAS POR FILA
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 95px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .hoja {
+        flex: 1 1 calc(50% - 15px);
+    }
+
+    /* Hojas giradas un poco, como sueltas sobre la mesa */
+    .hoja:nth-child(odd) {
+        rotate: -1deg;
+    }
+
+    .hoja:nth-child(even) {
+        rotate: 1deg;
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX): 3 HOJAS POR FILA
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+
+    .hoja {
+        flex: 1 1 calc(33.333% - 20px);
+    }
+}

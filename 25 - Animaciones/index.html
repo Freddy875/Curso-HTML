@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: ANIMACIONES (@KEYFRAMES Y ANIMATION)
+     Objetivo: presentar seis animales extintos o casi extintos en hojas de
+     papel blanco. En cada hoja la foto entra y sale deslizándose mientras el
+     papel envejece y se mancha, como si pasaran los años (ver estilos.css).
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Los que ya no están</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- Encabezado -->
+            <header class="encabezado">
+                <p class="etiqueta">Cuaderno de campo · Extinciones</p>
+                <h1>Los que ya no están</h1>
+                <p class="subtitulo">Seis historias de animales que perdimos (o casi)</p>
+                <p class="introduccion">Estos casos comparten un patrón: la caza, las especies introducidas o el cambio climático los llevaron al borde del final. El rinoceronte blanco del norte sigue técnicamente vivo, aunque ya no puede reproducirse por sí solo.</p>
+                <p class="nota">Mira cómo envejece cada hoja. Pasa el mouse encima para detener el tiempo.</p>
+            </header>
+
+            <!-- Hojas: 1 columna en celular, 2 en tablet y 3 en escritorio.
+                 Van en orden de extinción, del más antiguo al más reciente. -->
+            <main class="hojas">
+
+                <!-- Hoja 1: Dodo -->
+                <article class="hoja" id="dodo">
+                    <!-- .ventana recorta la foto: la imagen entra, se queda y sale deslizándose -->
+                    <div class="ventana">
+                        <img src="img/dodo.jpg" alt="Ave grande gris de pico curvo, el dodo, en una costa tropical" width="1000" height="667" loading="lazy">
+                    </div>
+                    <p class="sello">Extinto en 1681</p>
+                    <h2>Dodo</h2>
+                    <p class="lugar">Isla Mauricio</p>
+                    <ul>
+                    <li><b>Final:</b> está extinto desde 1681.</li>
+                    <li><b>Causa:</b> la depredación humana y los cerdos y macacos que llegaron con los barcos y se comían sus huevos.</li>
+                    <li><b>Curiosidad:</b> es uno de los animales que la ciencia intenta «desextinguir».</li>
+                    </ul>
+                </article>
+                <!-- Hoja 2: Cuaga -->
+                <article class="hoja" id="cuaga">
+                    <!-- .ventana recorta la foto: la imagen entra, se queda y sale deslizándose -->
+                    <div class="ventana">
+                        <img src="img/cuaga.jpg" alt="Cuaga, parecida a una cebra, en un pastizal" width="1000" height="667" loading="lazy">
+                    </div>
+                    <p class="sello">Extinta en 1883</p>
+                    <h2>Cuaga</h2>
+                    <p class="lugar">Sudáfrica</p>
+                    <ul>
+                    <li><b>Qué era:</b> una subespecie de cebra, <i>Equus quagga quagga</i>, extinta desde 1883.</li>
+                    <li><b>Final:</b> la última cuaga cautiva murió el 12 de agosto de 1883 en el zoológico de Ámsterdam.</li>
+                    <li><b>Causa:</b> los colonos holandeses la cazaron por su carne y su piel.</li>
+                    <li><b>Curiosidad:</b> el Proyecto Quagga cría cebras con un rayado parecido. No devuelve a la especie original, solo reproduce su aspecto.</li>
+                    </ul>
+                </article>
+                <!-- Hoja 3: Lobo de Tasmania -->
+                <article class="hoja" id="tilacino">
+                    <!-- .ventana recorta la foto: la imagen entra, se queda y sale deslizándose -->
+                    <div class="ventana">
+                        <img src="img/tilacino.jpg" alt="Tilacino, parecido a un perro con rayas oscuras en el lomo, en un bosque" width="1000" height="667" loading="lazy">
+                    </div>
+                    <p class="sello">Extinto en 1936</p>
+                    <h2>Lobo de Tasmania</h2>
+                    <p class="lugar">Tasmania, Australia</p>
+                    <ul>
+                    <li><b>Final:</b> en 1936 murió en un zoológico de la isla el último tilacino vivo, un ejemplar llamado Benjamin.</li>
+                    <li><b>Causa:</b> lo cazaron casi hasta su extinción. El Gobierno australiano le dio protección en los años treinta, pero llegó demasiado tarde.</li>
+                    <li><b>Curiosidad:</b> su aspecto de perro con rayas en la grupa lo hizo famoso como «tigre de Tasmania».</li>
+                    </ul>
+                </article>
+                <!-- Hoja 4: Sapo dorado -->
+                <article class="hoja" id="sapo">
+                    <!-- .ventana recorta la foto: la imagen entra, se queda y sale deslizándose -->
+                    <div class="ventana">
+                        <img src="img/sapo.jpg" alt="Sapo dorado de color naranja brillante sobre una roca mojada" width="1000" height="667" loading="lazy">
+                    </div>
+                    <p class="sello">Extinto en 1989</p>
+                    <h2>Sapo dorado</h2>
+                    <p class="lugar">Monteverde, Costa Rica</p>
+                    <ul>
+                    <li><b>Dónde vivía:</b> en una pequeña región del bosque nuboso de Monteverde.</li>
+                    <li><b>Final:</b> el último ejemplar, un macho, se vio el 15 de mayo de 1989. Se declaró extinto en 2004.</li>
+                    <li><b>Causa:</b> se secaron las charcas donde se reunían, y su extinción se vinculó con el calentamiento global.</li>
+                    <li><b>Curiosidad:</b> la ciencia lo descubrió en 1966. Estuvo a la vista apenas poco más de dos décadas.</li>
+                    </ul>
+                </article>
+                <!-- Hoja 5: Tortuga gigante de Pinta -->
+                <article class="hoja" id="tortuga">
+                    <!-- .ventana recorta la foto: la imagen entra, se queda y sale deslizándose -->
+                    <div class="ventana">
+                        <img src="img/tortuga.jpg" alt="Tortuga gigante de Galápagos sobre rocas volcánicas junto al mar" width="1000" height="667" loading="lazy">
+                    </div>
+                    <p class="sello">Extinta en 2012</p>
+                    <h2>Tortuga gigante de Pinta</h2>
+                    <p class="lugar">Isla Pinta, Galápagos</p>
+                    <ul>
+                    <li><b>Final:</b> el Solitario Jorge, último ejemplar de <i>Chelonoidis abingdonii</i>, murió el 24 de junio de 2012.</li>
+                    <li><b>Causa:</b> la caza de balleneros y las cabras introducidas que arrasaron la vegetación de Pinta.</li>
+                    <li><b>Curiosidad:</b> fue encontrado en 1971 en una isla donde se creía extinta a su especie.</li>
+                    </ul>
+                </article>
+                <!-- Hoja 6: Rinoceronte blanco del norte -->
+                <article class="hoja vivo" id="rinoceronte">
+                    <!-- .ventana recorta la foto: la imagen entra, se queda y sale deslizándose -->
+                    <div class="ventana">
+                        <img src="img/rinoceronte.jpg" alt="Rinoceronte blanco de pie en la sabana" width="1000" height="667" loading="lazy">
+                    </div>
+                    <p class="sello">Quedan 2</p>
+                    <h2>Rinoceronte blanco del norte</h2>
+                    <p class="lugar">Ol Pejeta, Kenia</p>
+                    <ul>
+                    <li><b>Situación:</b> el último macho, Sudán, murió el 19 de marzo de 2018 a los 45 años.</li>
+                    <li><b>Quedan:</b> solo dos hembras, Najin (hija de Sudán) y Fatu (su nieta). En 2025 tenían 36 y 25 años.</li>
+                    <li><b>Esperanza:</b> se guardó material genético de Sudán para intentar reproducirlos con tecnología avanzada y un vientre de alquiler. Los científicos esperaban lograr en 2025 el primer embarazo con un embrión de la especie.</li>
+                    </ul>
+                </article>
+
+            </main>
+
+            <!-- Conclusión -->
+            <section class="conclusion">
+                <h2>Todavía hay tiempo</h2>
+                <p>Detrás de cada una de estas historias hay una causa muy humana: caza, especies invasoras o clima alterado. La diferencia entre estos casos y el rinoceronte es que todavía hay tiempo para actuar.</p>
+            </section>
+
+            <footer class="pie">
+                <p class="pie-titulo">Fuentes</p>
+                <ol class="fuentes">
+                    <li><a href="https://www.dw.com/es/cient%C3%ADficos-intentan-salvar-al-rinoceronte-blanco-del-norte-de-la-extinci%C3%B3n/a-50386725" target="_blank" rel="noopener">Intentan salvar al rinoceronte blanco del norte (DW)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Equus_quagga_quagga" target="_blank" rel="noopener">Equus quagga quagga - Wikipedia</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Tax%C3%B3n_reconstituido" target="_blank" rel="noopener">Taxón reconstituido - Wikipedia</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Incilius_periglenes" target="_blank" rel="noopener">Incilius periglenes - Wikipedia</a></li>
+                    <li><a href="https://www.bbva.com/es/sostenibilidad/las-tres-primeras-especies-extinguidas-por-el-cambio-climatico/" target="_blank" rel="noopener">Las tres primeras especies extinguidas por el cambio climático (BBVA)</a></li>
+                    <li><a href="https://savethefrogs.com/es/dorado/" target="_blank" rel="noopener">El sapo dorado: perdido pero no olvidado (Save The Frogs)</a></li>
+                    <li><a href="https://en.wikipedia.org/wiki/Golden_toad" target="_blank" rel="noopener">Golden toad - Wikipedia</a></li>
+                    <li><a href="https://la-lista.com/the-guardian/como-la-crisis-climatica-acabo-con-el-sapo-dorado" target="_blank" rel="noopener">Cómo la crisis climática acabó con el sapo dorado (La-Lista)</a></li>
+                    <li><a href="https://www.bbc.com/mundo/articles/cqde1n5843yxo" target="_blank" rel="noopener">Por qué la niebla está abandonando un bosque en Costa Rica (BBC Mundo)</a></li>
+                    <li><a href="https://www.artimalia.org/sapo-dorado/" target="_blank" rel="noopener">1989 Sapo dorado (Artimalia)</a></li>
+                    <li><a href="https://www.cnnchile.com/mundo/tigre-tasmania-mamut-lobo-terrible-dodo-ciencia-intenta-desextinguir-especies/" target="_blank" rel="noopener">Por qué la ciencia intenta «desextinguir» especies (CNN Chile)</a></li>
+                    <li><a href="https://elpais.com/elpais/2018/03/20/mundo_animal/1521530509_048941.html" target="_blank" rel="noopener">Muere Sudán, el último macho de rinoceronte blanco del norte (El País)</a></li>
+                    <li><a href="https://www.biobiochile.cl/especial/aqui-tierra/noticias/2025/08/29/najin-y-fatu-solo-quedan-2-rinocerontes-blancos-del-norte-en-el-mundo-y-luchan-por-salvar-su-especie.shtml" target="_blank" rel="noopener">Najin y Fatu: solo quedan 2 rinocerontes blancos del norte (BioBioChile)</a></li>
+                    <li><a href="https://www.bbc.com/mundo/noticias-43480398" target="_blank" rel="noopener">Qué pueden hacer los científicos para salvar a la especie de Sudán (BBC Mundo)</a></li>
+                    <li><a href="https://www.bbc.com/mundo/noticias-43469306" target="_blank" rel="noopener">Muere Sudán, el último rinoceronte blanco del norte macho (BBC Mundo)</a></li>
+                    <li><a href="https://www.huffingtonpost.es/entry/salvar-rinoceronte-blanco-vientre-alquiler_es_5d2312bde4b04c481416f1af.html" target="_blank" rel="noopener">La única opción para salvar al rinoceronte blanco del norte (HuffPost)</a></li>
+                    <li><a href="https://fastcompany.mx/2025/02/20/cientificos-se-empenan-en-salvar-extincion-rinoceronte-blanco-del-norte/" target="_blank" rel="noopener">Científicos se empeñan en salvar una especie de rinoceronte (Fast Company)</a></li>
+                    <li><a href="https://www.crhoy.com/ambiente/hace-30-anos-el-cambio-climatico-extinguio-al-sapo-dorado-en-costa-rica/" target="_blank" rel="noopener">Hace 30 años el cambio climático extinguió al sapo dorado (CRHoy)</a></li>
+                    <li><a href="https://www.bbc.com/mundo/noticias-47993978" target="_blank" rel="noopener">4 animales que desaparecieron de América Latina (BBC Mundo)</a></li>
+                    <li><a href="https://nc.iucnredlist.org/redlist/amazing-species/incilius-periglenes/pdfs/original/incilius-periglenes.pdf" target="_blank" rel="noopener">Amazing Species: Golden Toad (UICN)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Sud%C3%A1n_(rinoceronte)" target="_blank" rel="noopener">Sudán (rinoceronte) - Wikipedia</a></li>
+                </ol>
+                <p class="aviso">Las imágenes son ilustraciones artísticas, no fotografías de los animales.</p>
+            </footer>
+        </div>
+    </body>
+</html>

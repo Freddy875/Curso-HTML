@@ -1,0 +1,414 @@
+/* ==========================================================================
+   PRÁCTICA: TRANSICIONES (TRANSITION)
+   Objetivo: presentar las armas de la Primera Guerra Mundial en el cuaderno
+   de campo y hacer que cada imagen crezca de forma suave al darle clic.
+   transition: propiedad duración curva;
+   - transition: all 0.8s ease;   todas las propiedades que cambien lo harán
+                                  poco a poco durante 0.8 segundos
+   - ease          empieza lento, acelera y termina lento
+   Sin transition, el cambio de tamaño sería instantáneo (de golpe).
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER: UNA COLUMNA CENTRADA
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO
+   -------------------------------------------------------------------------- */
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.4rem, 9vw, 4.4rem);
+    line-height: 1.05;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    margin-bottom: 10px;
+}
+
+.nota {
+    margin-top: 10px;
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   ÍNDICE
+   Los botones también usan transition para cambiar de color suavemente.
+   -------------------------------------------------------------------------- */
+.indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 30px;
+}
+
+.indice a {
+    padding: 4px 12px;
+    font-size: 1rem;
+    color: var(--tinta);
+    text-decoration: none;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background-color: rgba(255, 248, 230, 0.5);
+    transition: all 0.3s ease;
+}
+
+.indice a:hover {
+    color: #fff8e6;
+    background-color: var(--tinta-roja);
+    border-color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   CAPÍTULOS
+   -------------------------------------------------------------------------- */
+.capitulos {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.capitulo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 20px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 20px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    scroll-margin-top: 20px;
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+    color: var(--tinta-roja);
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    line-height: 1.15;
+    padding-bottom: 6px;
+    border-bottom: 3px double var(--tinta);
+}
+
+.lema {
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    line-height: 1.1;
+}
+
+.ficha-datos {
+    padding-left: 22px;
+}
+
+.ficha-datos li {
+    margin-bottom: 8px;
+}
+
+.ficha-datos li::marker {
+    color: var(--tinta-roja);
+}
+
+/* Nota de lo que falta investigar */
+.pendiente {
+    padding: 12px 16px;
+    border: 2px dashed var(--tinta-roja);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.pendiente-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   FOTO QUE CRECE AL DAR CLIC
+   La foto empieza al 60% del ancho, un poco girada, como pegada al cuaderno.
+   Al darle clic se enfoca (:focus, gracias a tabindex="0" en el HTML) y
+   pasa al 100% del ancho, derecha y con más sombra.
+   transition: all 0.8s ease hace que TODOS esos cambios (ancho, giro y
+   sombra) ocurran poco a poco en 0.8 segundos en lugar de golpe.
+   Al dar clic fuera, pierde el foco y regresa igual de suave.
+   -------------------------------------------------------------------------- */
+.foto {
+    align-self: center;
+    width: 60%;
+    padding: 8px 8px 4px;
+    background-color: #fbf3dc;
+    box-shadow: 4px 6px 10px rgba(30, 20, 12, 0.4);
+    transform: rotate(-2deg);
+    cursor: zoom-in;
+    outline: none;
+    transition: all 0.8s ease;
+}
+
+.capitulo:nth-child(even) .foto {
+    transform: rotate(2deg);
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: sepia(35%);                 /* tono de foto vieja */
+    transition: all 0.8s ease;
+}
+
+.foto figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* Estado ampliado (al dar clic) */
+.foto:focus,
+.capitulo:nth-child(even) .foto:focus {
+    width: 100%;
+    transform: rotate(0deg);
+    box-shadow: 8px 12px 24px rgba(30, 20, 12, 0.55);
+    cursor: zoom-out;
+}
+
+.foto:focus img {
+    filter: sepia(0%);                  /* recupera sus colores */
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 44px;
+    font-size: 1rem;
+}
+
+.pie-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.fuentes {
+    padding-left: 26px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+.aviso {
+    margin-top: 14px;
+    font-style: italic;
+}
+
+
+/* --------------------------------------------------------------------------
+   MENOS MOVIMIENTO
+   Si la persona pidió a su sistema reducir el movimiento, el cambio de
+   tamaño ocurre sin animación.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .foto,
+    .foto img {
+        transition: none;
+    }
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX)
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 95px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .capitulo {
+        padding: 30px 34px;
+    }
+
+    .foto {
+        width: 50%;
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX)
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+}

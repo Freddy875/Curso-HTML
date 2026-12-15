@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: TRANSICIONES (TRANSITION)
+     Objetivo: presentar las armas de la Primera Guerra Mundial en el cuaderno
+     de campo. Al dar clic en una imagen, crece poco a poco gracias a
+     transition: all (ver estilos.css).
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Las armas de la Gran Guerra</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: una columna centrada -->
+        <div class="container">
+
+            <!-- Encabezado -->
+            <header class="encabezado">
+                <p class="etiqueta">Cuaderno de campo · Primera Guerra Mundial, 1914-1918</p>
+                <h1>Las armas de la Gran Guerra</h1>
+                <p class="subtitulo">Cinco inventos que cambiaron la forma de pelear</p>
+                <p class="introduccion">La Paz Armada impulsó una gran inversión en armamento, y de ahí salieron ametralladoras, el zepelín y los aviones. Hubo además submarinos y los primeros tanques. Esta hoja de campo revisa cada uno: cuándo apareció, qué hizo y qué costo tuvo.</p>
+                <p class="nota">Da clic en una imagen para ampliarla; clic fuera de ella para regresarla a su tamaño.</p>
+            </header>
+
+            <!-- Índice -->
+            <nav class="indice" aria-label="Capítulos">
+                <a href="#quimicas">1. Armas químicas</a>
+                <a href="#submarinos">2. Submarinos</a>
+                <a href="#aire">3. Dirigibles y aviones</a>
+                <a href="#tanques">4. Tanques</a>
+                <a href="#ametralladoras">5. Ametralladoras</a>
+                <a href="#idea-final">Idea final</a>
+            </nav>
+
+            <main class="capitulos">
+
+                <!-- Capítulo 1: Armas químicas -->
+                <article class="capitulo" id="quimicas">
+                    <p class="numero">Capítulo 1</p>
+                    <h2>Armas químicas</h2>
+                    <p class="lema">El aire mismo se volvió un arma.</p>
+                    <!-- tabindex="0" permite "darle clic" a la foto: al enfocarla (:focus) crece -->
+                    <figure class="foto" tabindex="0">
+                        <img src="img/gas.jpg" alt="Soldados con máscaras antigás avanzando entre una nube de gas amarillo" width="1300" height="732" loading="lazy">
+                        <figcaption>Ilustración · clic para ampliar</figcaption>
+                    </figure>
+                    <ul class="ficha-datos">
+                        <li><b>Inicio:</b> el 22 de abril de 1915 en Ypres, Bélgica, los alemanes liberaron 168 toneladas de cloro con unas 500 bombonas.</li>
+                        <li><b>Impacto:</b> el ataque causó más de 1.000 muertos y 10.000 heridos.</li>
+                        <li><b>Escalada:</b> siguieron el fosgeno y el gas mostaza, que se usó por primera vez en julio de 1917 cerca de Ypres.</li>
+                        <li><b>Balance:</b> se liberaron 124.200 toneladas de agentes químicos, y más de 90.000 soldados murieron por esta causa.</li>
+                        <li><b>Dato clave:</b> los franceses fueron los primeros en emplear gases lacrimógenos.</li>
+                    </ul>
+                </article>
+                <!-- Capítulo 2: Submarinos -->
+                <article class="capitulo" id="submarinos">
+                    <p class="numero">Capítulo 2</p>
+                    <h2>Submarinos</h2>
+                    <p class="lema">La amenaza que no se veía venir.</p>
+                    <!-- tabindex="0" permite "darle clic" a la foto: al enfocarla (:focus) crece -->
+                    <figure class="foto" tabindex="0">
+                        <img src="img/submarino.jpg" alt="Submarino navegando en la superficie de un mar agitado al atardecer, con un buque de guerra al fondo" width="1300" height="732" loading="lazy">
+                        <figcaption>Ilustración · clic para ampliar</figcaption>
+                    </figure>
+                    <ul class="ficha-datos">
+                        <li><b>Arma:</b> los U-Boote alemanes torpedearon 146 buques de guerra aliados y hundieron 104.</li>
+                        <li><b>Hito:</b> el 7 de mayo de 1915, el U-20 hundió el transatlántico <i>Lusitania</i> frente a la costa de Irlanda.</li>
+                        <li><b>Efecto:</b> fue el símbolo de la guerra submarina total.</li>
+                    </ul>
+                </article>
+                <!-- Capítulo 3: Dirigibles y aviones -->
+                <article class="capitulo" id="aire">
+                    <p class="numero">Capítulo 3</p>
+                    <h2>Dirigibles y aviones</h2>
+                    <p class="lema">La guerra subió al cielo.</p>
+                    <!-- tabindex="0" permite "darle clic" a la foto: al enfocarla (:focus) crece -->
+                    <figure class="foto" tabindex="0">
+                        <img src="img/aviones.jpg" alt="Biplanos y un dirigible sobrevolando una ciudad portuaria en llamas" width="1300" height="732" loading="lazy">
+                        <figcaption>Ilustración · clic para ampliar</figcaption>
+                    </figure>
+                    <ul class="ficha-datos">
+                        <li><b>Contexto:</b> el zepelín, o globo dirigible, y el avión se produjeron durante la Paz Armada y se usaron en la guerra.</li>
+                    </ul>
+                    <aside class="pendiente"><p class="pendiente-titulo">Pendiente de investigar</p><p>Las fuentes consultadas no entran en fechas, ataques ni modelos concretos de zepelines y aviones, así que esta hoja queda abierta.</p></aside>
+                </article>
+                <!-- Capítulo 4: Tanques -->
+                <article class="capitulo" id="tanques">
+                    <p class="numero">Capítulo 4</p>
+                    <h2>Tanques</h2>
+                    <p class="lema">Un monstruo de acero para cruzar la tierra de nadie.</p>
+                    <!-- tabindex="0" permite "darle clic" a la foto: al enfocarla (:focus) crece -->
+                    <figure class="foto" tabindex="0">
+                        <img src="img/tanque.jpg" alt="Tanque de la Primera Guerra Mundial avanzando por un campo de lodo con alambre de púas" width="1300" height="732" loading="lazy">
+                        <figcaption>Ilustración · clic para ampliar</figcaption>
+                    </figure>
+                    <ul class="ficha-datos">
+                        <li><b>Debut:</b> el Mark I británico entró en combate el 15 de septiembre de 1916 en Flers-Courcelette, parte de la batalla del Somme.</li>
+                        <li><b>Función:</b> rompía alambradas y despejaba el camino a la infantería, incluso atravesando casas para destruir nidos de ametralladora.</li>
+                        <li><b>Resultado:</b> casi un tercio de los que atacaron cruzó la tierra de nadie, y Haig pidió mil tanques más.</li>
+                        <li><b>Límites:</b> de 50 previstos, solo 20 pudieron atacar. Fueron un avance tecnológico, pero no armas decisivas.</li>
+                    </ul>
+                </article>
+                <!-- Capítulo 5: Ametralladoras -->
+                <article class="capitulo" id="ametralladoras">
+                    <p class="numero">Capítulo 5</p>
+                    <h2>Ametralladoras</h2>
+                    <p class="lema">La que obligó a cavar trincheras.</p>
+                    <!-- tabindex="0" permite "darle clic" a la foto: al enfocarla (:focus) crece -->
+                    <figure class="foto" tabindex="0">
+                        <img src="img/ametralladora.jpg" alt="Soldados en una trinchera disparando una ametralladora sobre un trípode" width="1300" height="732" loading="lazy">
+                        <figcaption>Ilustración · clic para ampliar</figcaption>
+                    </figure>
+                    <ul class="ficha-datos">
+                        <li><b>Potencia:</b> la Maxim alemana disparaba 500 balas por minuto, y una sola podía detener a cientos de soldados.</li>
+                        <li><b>Efecto:</b> forzó la guerra de trincheras.</li>
+                        <li><b>Ejemplo:</b> el 1 de julio de 1916, primer día del Somme, muchos batallones británicos fueron segados por ametralladoras que sobrevivieron a una semana de bombardeo.</li>
+                    </ul>
+                </article>
+
+                <!-- Idea final -->
+                <section class="capitulo final" id="idea-final">
+                    <p class="numero">Idea final</p>
+                    <h2>Cuando defender era más fácil que atacar</h2>
+                    <p>Las ametralladoras, el alambre de espino y la artillería hicieron la defensa más fuerte que el ataque. Tanques, gases y aviones nacieron para romper ese estancamiento.</p>
+                </section>
+
+            </main>
+
+            <footer class="pie">
+                <p class="pie-titulo">Fuentes</p>
+                <ol class="fuentes">
+                    <li><a href="https://aprendeencasa.sep.gob.mx/secundaria/donde-y-cuando-la-primera-guerra-mundial/" target="_blank" rel="noopener">¿Dónde y cuándo? La Primera Guerra Mundial (SEP)</a></li>
+                    <li><a href="https://aprendeencasa.sep.gob.mx/secundaria/la-primera-guerra-mundial-2/" target="_blank" rel="noopener">La Primera Guerra Mundial (SEP)</a></li>
+                    <li><a href="https://www.worldhistory.org/trans/es/2-2839/estragos-del-gas-venenoso-durante-la-gran-guerra/" target="_blank" rel="noopener">Estragos del gas venenoso durante la Gran Guerra (World History)</a></li>
+                    <li><a href="https://www.opcw.org/sites/default/files/documents/Education_Outreach/Chemistry_for_Peace_or_war_revision_FINAL_s_.pdf" target="_blank" rel="noopener">Cien años de armas químicas (OPAQ)</a></li>
+                    <li><a href="https://www.lajornadamaya.mx/internacional/88827/la-irrupcion-de-las-armas-quimicas-en-la-primera-guerra-mundial" target="_blank" rel="noopener">La irrupción de las armas químicas en la Primera Guerra Mundial (La Jornada Maya)</a></li>
+                    <li><a href="https://www.opcw.org/es/la-organizacion/historia" target="_blank" rel="noopener">Historia (OPAQ)</a></li>
+                    <li><a href="https://armada.defensa.gob.es/archivo/rgm/2014/08/cap06.pdf" target="_blank" rel="noopener">La guerra submarina 1914-1918 (Revista General de Marina)</a></li>
+                    <li><a href="https://www.worldhistory.org/trans/es/1-24502/u-boot/" target="_blank" rel="noopener">U-Boot: los submarinos alemanes (World History)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Mark_I_(carro_de_combate)" target="_blank" rel="noopener">Mark I (carro de combate) - Wikipedia</a></li>
+                    <li><a href="https://elpais.com/cultura/2016/09/14/actualidad/1473867697_704389.html" target="_blank" rel="noopener">La gran bestia de la guerra cumple cien años (El País)</a></li>
+                    <li><a href="https://www.lavanguardia.com/hemeroteca/20160706/402961953248/primera-guerra-mundial-batalla-del-somme-frente-occidental-guerra-de-trincheras.html" target="_blank" rel="noopener">La batalla del Somme, una masacre inútil (La Vanguardia)</a></li>
+                    <li><a href="https://trasteandoenlaescuela.com/frente-occidental-trincheras/" target="_blank" rel="noopener">El frente occidental: trincheras y guerra de desgaste</a></li>
+                    <li><a href="https://parallelfronts.com/es/historia/ametralladora-en-la-primera-guerra-mundial" target="_blank" rel="noopener">La ametralladora en la Primera Guerra Mundial (Parallel Fronts)</a></li>
+                    <li><a href="https://gmhistoria.com/el-uso-de-nuevas-tecnologias-y-tacticas-militares-de-la-primera-guerra-mundial/" target="_blank" rel="noopener">El uso de nuevas tecnologías y tácticas militares (GM Historia)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Gas_venenoso_en_la_Primera_Guerra_Mundial" target="_blank" rel="noopener">Gas venenoso en la Primera Guerra Mundial - Wikipedia</a></li>
+                    <li><a href="https://www.univision.com/explora/las-armas-quimicas" target="_blank" rel="noopener">Las armas químicas (Univision)</a></li>
+                    <li><a href="https://www.cancilleria.gob.ar/userfiles/2017/aula_virtual_spu_-_ancaq_-_modulo_iii.pdf" target="_blank" rel="noopener">Reseña histórica del uso de sustancias (Cancillería Argentina)</a></li>
+                    <li><a href="https://www.bbc.co.uk/mundo/noticias-internacional-43798506" target="_blank" rel="noopener">¿Cómo surgieron las armas químicas? (BBC Mundo)</a></li>
+                    <li><a href="https://www.defensa.gob.es/Galerias/documentacion/revistas/2013/red-299-informe-armas-quimicas.pdf" target="_blank" rel="noopener">Informe armas químicas (Revista Española de Defensa)</a></li>
+                    <li><a href="https://theconversation.com/la-tragedia-de-los-gases-de-la-muerte-durante-la-gran-guerra-146431" target="_blank" rel="noopener">La tragedia de los gases de la muerte (The Conversation)</a></li>
+                    <li><a href="https://www.lavanguardia.com/historiayvida/historia-contemporanea/20191130/471929327250/armas-quimicas-igm.html" target="_blank" rel="noopener">Química en las trincheras (La Vanguardia)</a></li>
+                    <li><a href="https://muyinteresante.okdiario.com/historia/61383.html" target="_blank" rel="noopener">¿Cuál fue el primer tanque de la historia? (Muy Interesante)</a></li>
+                    <li><a href="https://www.vozpopuli.com/historia/el-carro-de-combate-mark-1-el-primero-de-su-especie-y-el-primero-en-el-campo-de-batalla.html" target="_blank" rel="noopener">El carro de combate Mark 1 (Vozpópuli)</a></li>
+                    <li><a href="https://www.clarin.com/internacional/cruenta-batalla-tanques-aparecieron-primera-vez-guerra_0_yr0H5OmRx.html" target="_blank" rel="noopener">Cuando los tanques aparecieron por primera vez (Clarín)</a></li>
+                    <li><a href="https://worldoftanks.eu/es/news/history/100-yot-devil-brothers/" target="_blank" rel="noopener">Centenario de los carros de combate (World of Tanks)</a></li>
+                    <li><a href="https://www.defensematrixlab.com/es/barcos-aviones-y-tanques-legendarios/tanque-mark-i" target="_blank" rel="noopener">Tanque Mark I: historia e importancia (Defense Matrix Lab)</a></li>
+                    <li><a href="https://encyclopedia.1914-1918-online.net/article/tanks-and-tank-warfare/" target="_blank" rel="noopener">Tanks and Tank Warfare (1914-1918-Online)</a></li>
+                    <li><a href="https://www.bbc.com/mundo/noticias-43256909" target="_blank" rel="noopener">5 tanques que cambiaron el curso de la Primera Guerra Mundial (BBC Mundo)</a></li>
+                    <li><a href="https://www.mundodeportivo.com/urbantecno/motor/este-fue-el-primer-tanque-de-la-historia-militar-tenia-forma-de-trapecio-y-era-muy-lento" target="_blank" rel="noopener">Este fue el primer tanque de la historia militar (Mundo Deportivo)</a></li>
+                    <li><a href="https://www.xataka.com/magnet/la-sanguinaria-batalla-del-somme-una-de-las-mas-terribles-de-la-historia-en-26-imagenes" target="_blank" rel="noopener">La sanguinaria batalla del Somme en 26 imágenes (Xataka)</a></li>
+                </ol>
+                <p class="aviso">Las imágenes son ilustraciones artísticas, no fotografías de la época, y algunos detalles (banderas, uniformes, modelos) no corresponden a la Primera Guerra Mundial.</p>
+            </footer>
+        </div>
+    </body>
+</html>
