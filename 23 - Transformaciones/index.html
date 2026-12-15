@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: TRANSFORMACIONES (ROTATE)
+     Objetivo: presentar 7 dinosaurios en fichas de cuaderno de campo.
+     Cada foto se pega girada con transform: rotate() (ver estilos.css)
+     y se endereza al pasar el mouse o tocar la ficha.
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>7 dinosaurios para conocer</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- Encabezado -->
+            <header class="encabezado">
+                <p class="etiqueta">Hoja de campo · Paleontología</p>
+                <h1>7 dinosaurios para conocer</h1>
+                <p class="introduccion">Una ficha breve de cada uno: cómo era, cuándo y dónde vivió, y lo que lo hace único. Van en orden de antigüedad, del más antiguo al más reciente.</p>
+                <p class="nota">Cada foto quedó pegada con un giro distinto. Pasa el mouse sobre una ficha (o tócala en el celular) para enderezarla.</p>
+            </header>
+
+            <!-- Fichas: 1 columna en celular, 2 en tablet y 3 en escritorio.
+                 Cada ficha tiene un id (ej. "diplodocus") que el CSS usa para darle
+                 su propio giro. tabindex="0" permite "tocarla" en el celular. -->
+            <main class="fichas">
+
+                <!-- Ficha 1: Diplodocus -->
+                <article class="ficha" tabindex="0" id="diplodocus">
+                    <p class="era">Jurásico</p>
+                    <figure class="foto">
+                        <img src="assets/Diplodocus.jpeg" alt="Ilustración de un Diplodocus" width="1536" height="1024" loading="lazy">
+                    </figure>
+                    <h2>Diplodocus</h2>
+                    <p class="presentacion">Uno de los dinosaurios más largos que se conocen: casi todo su cuerpo era cuello y cola.</p>
+                    <p class="caracteristica"><b>Característica:</b> Su cola larguísima terminaba muy delgada, y se cree que podía moverla como un látigo.</p>
+                    <ul class="datos">
+                        <li><b>Cuándo:</b> Hace unos 154 millones de años</li>
+                        <li><b>Dónde:</b> Norteamérica</li>
+                        <li><b>Tamaño:</b> Cerca de 26 m</li>
+                        <li><b>Dieta:</b> Herbívoro</li>
+                    </ul>
+                </article>
+                <!-- Ficha 2: Iguanodon -->
+                <article class="ficha" tabindex="0" id="iguanodon">
+                    <p class="era">Cretácico temprano</p>
+                    <figure class="foto">
+                        <img src="assets/Iguanodon.jpeg" alt="Ilustración de un Iguanodon" width="1536" height="1024" loading="lazy">
+                    </figure>
+                    <h2>Iguanodon</h2>
+                    <p class="presentacion">Fue uno de los primeros dinosaurios en recibir nombre, en 1825, por sus dientes parecidos a los de una iguana.</p>
+                    <p class="caracteristica"><b>Característica:</b> Tenía el pulgar convertido en una púa ósea, que pudo usar para defenderse o para arrancar plantas.</p>
+                    <ul class="datos">
+                        <li><b>Cuándo:</b> Hace unos 125 millones de años</li>
+                        <li><b>Dónde:</b> Europa</li>
+                        <li><b>Tamaño:</b> Cerca de 10 m</li>
+                        <li><b>Dieta:</b> Herbívoro</li>
+                    </ul>
+                </article>
+                <!-- Ficha 3: Spinosaurio -->
+                <article class="ficha" tabindex="0" id="spinosaurio">
+                    <p class="era">Cretácico</p>
+                    <figure class="foto">
+                        <img src="assets/Spinosaurio.jpeg" alt="Ilustración de un Spinosaurio" width="1536" height="1024" loading="lazy">
+                    </figure>
+                    <h2>Spinosaurio</h2>
+                    <p class="presentacion">Quizá el dinosaurio carnívoro más largo que se conoce, y uno de los pocos que pasaba mucho tiempo en el agua.</p>
+                    <p class="caracteristica"><b>Característica:</b> Una gran vela en el lomo, sostenida por espinas de hasta 1.6 m, y un hocico largo como de cocodrilo para pescar.</p>
+                    <ul class="datos">
+                        <li><b>Cuándo:</b> Hace unos 95 millones de años</li>
+                        <li><b>Dónde:</b> Norte de África</li>
+                        <li><b>Tamaño:</b> Cerca de 14 m</li>
+                        <li><b>Dieta:</b> Carnívoro (sobre todo peces)</li>
+                    </ul>
+                </article>
+                <!-- Ficha 4: Velociraptor -->
+                <article class="ficha" tabindex="0" id="velociraptor">
+                    <p class="era">Cretácico tardío</p>
+                    <figure class="foto">
+                        <img src="assets/Velociraptor.jpeg" alt="Ilustración de un Velociraptor" width="1536" height="1024" loading="lazy">
+                    </figure>
+                    <h2>Velociraptor</h2>
+                    <p class="presentacion">Mucho más pequeño que en el cine: era del tamaño de un pavo grande y tenía plumas.</p>
+                    <p class="caracteristica"><b>Característica:</b> Una garra curva y retráctil en el segundo dedo de cada pata trasera.</p>
+                    <ul class="datos">
+                        <li><b>Cuándo:</b> Hace unos 73 millones de años</li>
+                        <li><b>Dónde:</b> Mongolia</li>
+                        <li><b>Tamaño:</b> Cerca de 2 m con todo y cola</li>
+                        <li><b>Dieta:</b> Carnívoro</li>
+                    </ul>
+                </article>
+                <!-- Ficha 5: Carnotauro -->
+                <article class="ficha" tabindex="0" id="carnotauro">
+                    <p class="era">Cretácico tardío</p>
+                    <figure class="foto">
+                        <img src="assets/Carnotauro.jpeg" alt="Ilustración de un Carnotauro" width="1536" height="1024" loading="lazy">
+                    </figure>
+                    <h2>Carnotauro</h2>
+                    <p class="presentacion">Su nombre significa «toro carnívoro» por los dos cuernos que tenía sobre los ojos.</p>
+                    <p class="caracteristica"><b>Característica:</b> Brazos diminutos, todavía más cortos en proporción que los del T-Rex, y patas largas para correr.</p>
+                    <ul class="datos">
+                        <li><b>Cuándo:</b> Hace unos 70 millones de años</li>
+                        <li><b>Dónde:</b> Patagonia, Argentina</li>
+                        <li><b>Tamaño:</b> Cerca de 8 m</li>
+                        <li><b>Dieta:</b> Carnívoro</li>
+                    </ul>
+                </article>
+                <!-- Ficha 6: T-Rex -->
+                <article class="ficha" tabindex="0" id="t-rex">
+                    <p class="era">Cretácico tardío</p>
+                    <figure class="foto">
+                        <img src="assets/T-Rex.jpeg" alt="Ilustración de un T-Rex" width="1536" height="1024" loading="lazy">
+                    </figure>
+                    <h2>T-Rex</h2>
+                    <p class="presentacion">El «rey de los lagartos tiranos», uno de los depredadores terrestres más grandes de la historia.</p>
+                    <p class="caracteristica"><b>Característica:</b> Una de las mordidas más fuertes de cualquier animal terrestre conocido, capaz de triturar huesos.</p>
+                    <ul class="datos">
+                        <li><b>Cuándo:</b> Hace unos 67 millones de años</li>
+                        <li><b>Dónde:</b> Norteamérica</li>
+                        <li><b>Tamaño:</b> Cerca de 12 m</li>
+                        <li><b>Dieta:</b> Carnívoro</li>
+                    </ul>
+                </article>
+                <!-- Ficha 7: Triceratops -->
+                <article class="ficha" tabindex="0" id="triceratops">
+                    <p class="era">Cretácico tardío</p>
+                    <figure class="foto">
+                        <img src="assets/Triceratops.jpeg" alt="Ilustración de un Triceratops" width="1536" height="1024" loading="lazy">
+                    </figure>
+                    <h2>Triceratops</h2>
+                    <p class="presentacion">Vivió en la misma época y región que el T-Rex, y muy probablemente fue una de sus presas.</p>
+                    <p class="caracteristica"><b>Característica:</b> Tres cuernos en la cara y una gran gola ósea detrás de la cabeza.</p>
+                    <ul class="datos">
+                        <li><b>Cuándo:</b> Hace unos 67 millones de años</li>
+                        <li><b>Dónde:</b> Norteamérica</li>
+                        <li><b>Tamaño:</b> Cerca de 9 m</li>
+                        <li><b>Dieta:</b> Herbívoro</li>
+                    </ul>
+                </article>
+
+            </main>
+
+            <footer class="pie">
+                <p>Las ilustraciones son interpretaciones artísticas; los colores reales de los dinosaurios no se conocen. Las cifras de tamaño y edad son aproximadas.</p>
+            </footer>
+        </div>
+    </body>
+</html>

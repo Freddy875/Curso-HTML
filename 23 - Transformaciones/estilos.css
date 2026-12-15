@@ -1,0 +1,337 @@
+/* ==========================================================================
+   PRÁCTICA: TRANSFORMACIONES (ROTATE)
+   Objetivo: presentar 7 dinosaurios en fichas de cuaderno de campo donde
+   cada foto está pegada con un giro distinto usando transform: rotate(),
+   como fotos que alguien volteó al pegarlas.
+   - rotate(45deg)    gira en el sentido de las manecillas del reloj
+   - rotate(-45deg)   un valor negativo gira al revés
+   - rotate(90deg)    un cuarto de vuelta; rotate(180deg) media vuelta
+   Al pasar el mouse (:hover) o tocar la ficha (:focus) la foto vuelve
+   a rotate(0deg); transition hace que el giro se vea suave.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO
+   -------------------------------------------------------------------------- */
+.encabezado {
+    margin-bottom: 30px;
+}
+
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.4rem, 9vw, 4.5rem);
+    line-height: 1.05;
+    margin-bottom: 10px;
+}
+
+.nota {
+    margin-top: 10px;
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   FICHAS (CELULAR: UNA DEBAJO DE OTRA)
+   -------------------------------------------------------------------------- */
+.fichas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;       /* la última ficha, si queda sola, va al centro */
+    gap: 28px;
+}
+
+.ficha {
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 20px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 20px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    outline: none;
+}
+
+/* Etiqueta de la era */
+.era {
+    align-self: flex-start;
+    padding: 2px 12px;
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: #fff8e6;
+    background-color: var(--tinta-roja);
+    border-radius: 8px;
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.6rem, 5vw, 2rem);
+    line-height: 1.15;
+    border-bottom: 3px double var(--tinta);
+}
+
+.caracteristica {
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-left: 5px solid var(--tinta-roja);
+    border-radius: 0 12px 12px 0;
+}
+
+.datos {
+    list-style: none;
+    font-size: 1rem;
+}
+
+.datos b {
+    font-family: "Caveat", cursive;
+    font-size: 1.25rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   FOTO PEGADA
+   .foto es un espacio casi cuadrado (aspect-ratio) para que la foto quepa
+   aunque esté girada. La imagen va centrada y más chica que el espacio
+   (width: 62%) para que no se salga al girar 45 o 90 grados.
+   -------------------------------------------------------------------------- */
+.foto {
+    position: relative;
+    aspect-ratio: 1 / 0.85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto img {
+    display: block;
+    width: 62%;
+    height: auto;
+    border: 8px solid #fbf3dc;            /* borde blanco de foto impresa */
+    box-shadow: 4px 6px 10px rgba(30, 20, 12, 0.45);
+    transform: rotate(var(--giro));       /* cada ficha define su --giro */
+    transition: transform 0.6s;
+}
+
+/* Al pasar el mouse o tocar la ficha, la foto se endereza y crece un poco */
+.ficha:hover .foto img,
+.ficha:focus .foto img {
+    transform: rotate(0deg) scale(1.4);
+}
+
+
+/* --------------------------------------------------------------------------
+   GIRO DE CADA FOTO
+   Ángulos distintos, positivos y negativos, para que se vean repartidas
+   -------------------------------------------------------------------------- */
+#diplodocus   { --giro: -30deg; }
+#iguanodon    { --giro: 45deg; }
+#spinosaurio  { --giro: 90deg; }
+#velociraptor { --giro: -45deg; }
+#carnotauro   { --giro: 180deg; }
+#t-rex        { --giro: 30deg; }
+#triceratops  { --giro: -90deg; }
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 40px;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX): 2 FICHAS POR FILA
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 95px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .ficha {
+        flex: 0 1 calc(50% - 14px);   /* flex-grow 0: no se estira si queda sola */
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX): 3 FICHAS POR FILA
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+
+    .ficha {
+        flex: 0 1 calc(33.333% - 19px);
+    }
+}
