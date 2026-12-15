@@ -1,0 +1,476 @@
+/* ==========================================================================
+   PRÁCTICA: FILTROS (FILTER)
+   Objetivo: revisar seis misterios en el cuaderno de campo y usar la
+   propiedad filter en sus imágenes. Cada filtro tiene que ver con su mito:
+   - blur(6px)          desenfoca            → Pie Grande (fotos borrosas)
+   - opacity(0.35)      vuelve transparente  → la Atlántida (se desvanece)
+   - sepia(100%)        tono café antiguo    → Excalibur (leyenda medieval)
+   - brightness(0.35)   oscurece             → Bermudas (la tormenta)
+   - grayscale(100%)    quita el color       → El Dorado (el oro no estuvo)
+   - invert(100%)       invierte colores     → Nessie (la foto trucada)
+   Al pasar el mouse o tocar la ficha, filter: none quita el filtro y
+   transition hace que el cambio sea suave.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO
+   -------------------------------------------------------------------------- */
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.8rem, 11vw, 5rem);
+    line-height: 1;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    margin-bottom: 10px;
+}
+
+.nota {
+    margin: 10px 0 34px;
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   FICHAS DE CADA MISTERIO (CELULAR: UNA DEBAJO DE OTRA)
+   -------------------------------------------------------------------------- */
+.casos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.caso {
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 18px 22px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 18px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    outline: none;
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.5rem, 5vw, 1.9rem);
+    line-height: 1.15;
+    padding-bottom: 4px;
+    border-bottom: 3px double var(--tinta);
+}
+
+/* Lista de definiciones: dt es la etiqueta (Mito, Realidad...) y dd su texto */
+.caso dl {
+    font-size: 1rem;
+}
+
+.caso dt {
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+    color: var(--tinta-roja);
+}
+
+.caso dd {
+    margin-bottom: 8px;
+}
+
+.veredicto {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 2px 12px;
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+    color: var(--tinta-roja);
+    border: 3px double var(--tinta-roja);
+    border-radius: 8px;
+    transform: rotate(-2deg);
+}
+
+
+/* --------------------------------------------------------------------------
+   FOTO CON FILTRO
+   aspect-ratio y object-fit: cover hacen que todas las fotos midan igual
+   aunque unas sean verticales y otras horizontales.
+   -------------------------------------------------------------------------- */
+.foto {
+    padding: 8px 8px 4px;
+    background-color: #fbf3dc;
+    box-shadow: 3px 5px 10px rgba(30, 20, 12, 0.4);
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: filter 0.8s ease;        /* el filtro se quita poco a poco */
+}
+
+.foto figcaption {
+    padding-top: 4px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.foto code {
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    color: var(--tinta-roja);
+}
+
+/* Excalibur y Pie Grande son verticales: se enfoca la parte de arriba */
+#excalibur .foto img,
+#piegrande .foto img {
+    object-position: center 20%;
+}
+
+
+/* --------------------------------------------------------------------------
+   UN FILTRO POR MISTERIO
+   -------------------------------------------------------------------------- */
+#piegrande .foto img {
+    filter: blur(6px);
+}
+
+#atlantida .foto img {
+    filter: opacity(0.35);
+}
+
+#excalibur .foto img {
+    filter: sepia(100%);
+}
+
+#bermudas .foto img {
+    filter: brightness(0.35);
+}
+
+#dorado .foto img {
+    filter: grayscale(100%);
+}
+
+#nessie .foto img {
+    filter: invert(100%);
+}
+
+/* Al pasar el mouse o tocar la ficha (:focus), el filtro desaparece */
+.caso:hover .foto img,
+.caso:focus .foto img {
+    filter: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   VEREDICTO RÁPIDO (TABLA; EN CELULAR CADA FILA ES UNA TARJETA)
+   -------------------------------------------------------------------------- */
+.resumen {
+    margin-top: 44px;
+    padding: 24px 22px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283);
+    border-radius: 18px;
+    box-shadow: 6px 8px 0 rgba(30, 20, 12, 0.25);
+}
+
+.resumen h2 {
+    margin-bottom: 14px;
+}
+
+table,
+tbody,
+tr,
+td {
+    display: block;
+}
+
+thead {
+    display: none;
+}
+
+tr {
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+}
+
+td::before {
+    content: attr(data-etiqueta) ": ";
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+blockquote {
+    margin-top: 16px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+    line-height: 1.15;
+    padding: 10px 16px;
+    border-left: 5px solid var(--tinta-roja);
+    background-color: rgba(255, 255, 255, 0.45);
+    border-radius: 0 12px 12px 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 44px;
+    font-size: 1rem;
+}
+
+.pie-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.fuentes {
+    padding-left: 26px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+.aviso {
+    margin-top: 14px;
+    font-style: italic;
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX): 2 FICHAS POR FILA Y TABLA NORMAL
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 95px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .caso {
+        flex: 1 1 calc(50% - 15px);
+    }
+
+    table {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tbody {
+        display: table-row-group;
+    }
+
+    tr {
+        display: table-row;
+        background-color: transparent;
+    }
+
+    th,
+    td {
+        display: table-cell;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1.5px dashed rgba(30, 20, 12, 0.45);
+    }
+
+    th {
+        font-family: "Caveat", cursive;
+        font-size: 1.5rem;
+        color: var(--tinta-roja);
+        border-bottom: 2px solid var(--tinta);
+    }
+
+    td::before {
+        content: none;
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX): 3 FICHAS POR FILA
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+
+    .caso {
+        flex: 1 1 calc(33.333% - 20px);
+    }
+}

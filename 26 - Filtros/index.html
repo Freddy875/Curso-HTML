@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: FILTROS (FILTER)
+     Objetivo: revisar seis misterios famosos en el cuaderno de campo. Cada
+     imagen lleva un filtro distinto (opacity, blur, grayscale, sepia,
+     brightness, invert) que tiene que ver con su mito; al pasar el mouse
+     o tocar la ficha, el filtro se quita y aparece la imagen real.
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mito o realidad: seis misterios bajo la lupa</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- Encabezado -->
+            <header class="encabezado">
+                <p class="etiqueta">Cuaderno de campo · Misterios</p>
+                <h1>Mito o realidad</h1>
+                <p class="subtitulo">Seis misterios bajo la lupa</p>
+                <p class="introduccion">Una criatura del bosque, una isla hundida, una espada mágica, un triángulo en el mar, una ciudad de oro y un monstruo en un lago. Revisamos cada uno para separar la leyenda de lo que sí se sabe.</p>
+                <p class="nota">Cada imagen tiene un filtro que va con su mito. Pasa el mouse o toca la ficha para quitarlo.</p>
+            </header>
+
+            <!-- Fichas: 1 columna en celular, 2 en tablet y 3 en escritorio -->
+            <main class="casos">
+
+                <!-- Caso 1: Pie Grande · filtro blur(6px) -->
+                <article class="caso" id="piegrande" tabindex="0">
+                    <figure class="foto">
+                        <img src="img/piegrande.jpg" alt="Criatura enorme y peluda caminando en un bosque" loading="lazy">
+                        <figcaption><code>filter: blur(6px)</code> · Las fotos de Pie Grande siempre salen borrosas, así que esta también.</figcaption>
+                    </figure>
+                    <h2>Pie Grande</h2>
+                    <dl>
+                        <dt>Mito</dt>
+                        <dd>Una criatura bípeda, enorme y peluda, que habita en los bosques de Norteamérica.</dd>
+                        <dt>La «prueba» estrella</dt>
+                        <dd>La filmación de 1967 de Patterson y Gimlin en las montañas del norte de California.</dd>
+                        <dt>Realidad</dt>
+                        <dd>Las «evidencias» se presentan entre comillas, y no hay un hallazgo científico que confirme la existencia del animal.</dd>
+                    </dl>
+                    <p class="veredicto">Veredicto: Sin confirmación científica</p>
+                </article>
+                <!-- Caso 2: La Atlántida · filtro opacity(0.35) -->
+                <article class="caso" id="atlantida" tabindex="0">
+                    <figure class="foto">
+                        <img src="img/atlantida.jpg" alt="Ciudad de templos griegos bajo el mar" loading="lazy">
+                        <figcaption><code>filter: opacity(0.35)</code> · Una isla que se desvanece: nunca se ha encontrado.</figcaption>
+                    </figure>
+                    <h2>La Atlántida</h2>
+                    <dl>
+                        <dt>Origen</dt>
+                        <dd>Isla mítica al oeste del estrecho de Gibraltar, descrita en los diálogos <i>Timeo</i> y <i>Critias</i> de Platón, hacia el 360 a. C.</dd>
+                        <dt>Mito</dt>
+                        <dd>Una civilización avanzada que los dioses hundieron en el océano.</dd>
+                        <dt>Realidad</dt>
+                        <dd>No hay pruebas arqueológicas ni otras fuentes aparte de Platón. La postura más aceptada es que la inventó para ilustrar sus ideas filosóficas.</dd>
+                        <dt>Posible inspiración</dt>
+                        <dd>La erupción de Santorini, hacia el 1640 a. C., y el tsunami que devastó el Egeo. Spyridon Marinatos la ligó en 1938 con el fin de la civilización minoica.</dd>
+                    </dl>
+                    <p class="veredicto">Veredicto: Mito filosófico</p>
+                </article>
+                <!-- Caso 3: Excalibur · filtro sepia(100%) -->
+                <article class="caso" id="excalibur" tabindex="0">
+                    <figure class="foto">
+                        <img src="img/excalibur.jpg" alt="Espada clavada en una roca cubierta de musgo, iluminada por rayos de sol" loading="lazy">
+                        <figcaption><code>filter: sepia(100%)</code> · En tono sepia, como el pergamino donde nació.</figcaption>
+                    </figure>
+                    <h2>Excalibur</h2>
+                    <dl>
+                        <dt>Origen literario</dt>
+                        <dd>Geoffrey de Monmouth la presentó en su <i>Historia de los reyes de Britania</i>, hacia 1130-1136, como <i>Caliburnus</i>: la mejor de las espadas, forjada en Avalón.</dd>
+                        <dt>Mito añadido</dt>
+                        <dd>En esa obra la espada no se saca de ninguna piedra. Thomas Malory la inmortalizó en 1485.</dd>
+                        <dt>Realidad</dt>
+                        <dd>Arturo es un personaje de leyenda, y la espada es un invento literario sin hallazgo arqueológico que la respalde.</dd>
+                        <dt>Curiosidad</dt>
+                        <dd>En la tradición, la Dama del Lago se la entrega por medios mágicos.</dd>
+                    </dl>
+                    <p class="veredicto">Veredicto: Invención literaria</p>
+                </article>
+                <!-- Caso 4: El Triángulo de las Bermudas · filtro brightness(0.35) -->
+                <article class="caso" id="bermudas" tabindex="0">
+                    <figure class="foto">
+                        <img src="img/bermudas.jpg" alt="Barco hundiéndose en un remolino bajo una tormenta eléctrica" loading="lazy">
+                        <figcaption><code>filter: brightness(0.35)</code> · Oscura como la tormenta que imaginamos.</figcaption>
+                    </figure>
+                    <h2>El Triángulo de las Bermudas</h2>
+                    <dl>
+                        <dt>Origen del nombre</dt>
+                        <dd>Lo acuñó Vincent Gaddis en la revista <i>Argosy</i> (las fuentes dan 1964 o 1967), y Charles Berlitz lo popularizó en 1974.</dd>
+                        <dt>Mito</dt>
+                        <dd>Una zona donde desaparecen barcos y aviones por causas sobrenaturales; se habla de unas 50 naves y 20 aviones.</dd>
+                        <dt>Realidad</dt>
+                        <dd>Lloyd’s de Londres concluyó que no es más peligroso que otras áreas del océano y no cobra tarifas adicionales. La Guardia Costera de EE. UU. lo confirma.</dd>
+                    </dl>
+                    <p class="veredicto">Veredicto: Mito mediático</p>
+                </article>
+                <!-- Caso 5: El Dorado · filtro grayscale(100%) -->
+                <article class="caso" id="dorado" tabindex="0">
+                    <figure class="foto">
+                        <img src="img/dorado.jpg" alt="Templo dorado en medio de la selva" loading="lazy">
+                        <figcaption><code>filter: grayscale(100%)</code> · Sin color: el oro que nunca estuvo.</figcaption>
+                    </figure>
+                    <h2>El Dorado</h2>
+                    <dl>
+                        <dt>Mito</dt>
+                        <dd>Una ciudad entera pavimentada de oro, perdida en algún lugar de Sudamérica.</dd>
+                        <dt>Origen</dt>
+                        <dd>Los reyes muiscas de los Andes, en la actual Colombia, se coronaban en la laguna de Guatavita: cubiertos de polvo de oro, arrojaban oro y esmeraldas al agua desde una balsa.</dd>
+                        <dt>Cómo se volvió ciudad</dt>
+                        <dd>Los europeos encontraron tanto oro en la costa que supusieron un lugar de enorme riqueza en el interior. El nombre «cambió de ubicación» hasta significar una riqueza incalculable.</dd>
+                        <dt>Realidad</dt>
+                        <dd>Fue real como persona y como ritual. Como ciudad de oro, nunca se ha encontrado.</dd>
+                    </dl>
+                    <p class="veredicto">Veredicto: Ritual real, ciudad mito</p>
+                </article>
+                <!-- Caso 6: Nessie · filtro invert(100%) -->
+                <article class="caso" id="nessie" tabindex="0">
+                    <figure class="foto">
+                        <img src="img/nessie.jpg" alt="Criaturas parecidas a plesiosaurios nadando en un lago con un castillo al fondo" loading="lazy">
+                        <figcaption><code>filter: invert(100%)</code> · En negativo, como la foto trucada que la hizo famosa.</figcaption>
+                    </figure>
+                    <h2>Nessie</h2>
+                    <dl>
+                        <dt>Mito</dt>
+                        <dd>Un animal legendario en el lago Ness, Escocia. La primera descripción moderna es de 1868, y la fama mundial llegó en 1930.</dd>
+                        <dt>La «prueba» estrella</dt>
+                        <dd>La «foto del cirujano» de 1934, publicada en el <i>Daily Mail</i>.</dd>
+                        <dt>Realidad</dt>
+                        <dd>Era un submarino de juguete con una cabeza falsa; la confesión se publicó en 1994. En 2019, un estudio de ADN del lago no halló reptiles, pero sí muchísimo ADN de anguila.</dd>
+                    </dl>
+                    <p class="veredicto">Veredicto: No hay monstruo</p>
+                </article>
+
+            </main>
+
+            <!-- Veredicto rápido: tabla en pantallas grandes, tarjetas en celular -->
+            <section class="resumen">
+                <h2>Veredicto rápido</h2>
+                <table>
+                    <thead><tr><th>Tema</th><th>Veredicto</th></tr></thead>
+                    <tbody>
+                        <tr><td data-etiqueta="Tema">Pie Grande</td><td data-etiqueta="Veredicto">Sin confirmación científica</td></tr>
+                        <tr><td data-etiqueta="Tema">La Atlántida</td><td data-etiqueta="Veredicto">Mito filosófico, con posible eco de Santorini</td></tr>
+                        <tr><td data-etiqueta="Tema">Excalibur</td><td data-etiqueta="Veredicto">Invención literaria medieval</td></tr>
+                        <tr><td data-etiqueta="Tema">El Triángulo de las Bermudas</td><td data-etiqueta="Veredicto">Mito mediático sin base estadística</td></tr>
+                        <tr><td data-etiqueta="Tema">El Dorado</td><td data-etiqueta="Veredicto">Ritual muisca real; la ciudad de oro es un mito</td></tr>
+                        <tr><td data-etiqueta="Tema">Nessie</td><td data-etiqueta="Veredicto">No existe como monstruo; quizá anguilas grandes, sin confirmar</td></tr>
+                    </tbody>
+                </table>
+                <blockquote>Casi todos estos misterios nacieron de un texto, un libro o un artículo, no de un hallazgo. Su fuerza viene de que son buenas historias, no de las pruebas.</blockquote>
+            </section>
+
+            <footer class="pie">
+                <p class="pie-titulo">Fuentes</p>
+                <ol class="fuentes">
+                    <li><a href="https://www.cronica.com.mx/academia/2025/06/02/la-ciencia-detras-del-misterioso-pie-grande/" target="_blank" rel="noopener">La ciencia detrás del misterioso Pie Grande (La Crónica de Hoy)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Atl%C3%A1ntida" target="_blank" rel="noopener">Atlántida - Wikipedia</a></li>
+                    <li><a href="https://www.spotmydive.com/es/cultura/atlantida-mito-investigaciones-y-buceos-en-las-ciudades-perdidas/" target="_blank" rel="noopener">Atlántida: mito de Platón, Santorini y carretera de Bimini (Spotmydive)</a></li>
+                    <li><a href="https://historia.nationalgeographic.com.es/edicion-impresa/articulos/atlantida-arqueologia-mito_17054" target="_blank" rel="noopener">La Atlántida, arqueología de un mito (National Geographic)</a></li>
+                    <li><a href="https://www.worldhistory.org/trans/es/1-754/la-atlantida/" target="_blank" rel="noopener">La Atlántida (World History)</a></li>
+                    <li><a href="https://quo.eldiario.es/ser-humano/a20814/donde-esta-la-atlantida" target="_blank" rel="noopener">¿Dónde está la Atlántida? (Quo)</a></li>
+                    <li><a href="https://muyinteresante.okdiario.com/historia/31106.html" target="_blank" rel="noopener">Datos y curiosidades sobre la Atlántida (Muy Interesante)</a></li>
+                    <li><a href="https://www.worldhistory.org/trans/es/1-16022/excalibur/" target="_blank" rel="noopener">Excalibur (World History)</a></li>
+                    <li><a href="https://historia.nationalgeographic.com.es/a/excalibur-la-mitica-espada-que-empuno-el-rey-arturo_19226" target="_blank" rel="noopener">Excalibur, la mítica espada que empuñó el rey Arturo (National Geographic)</a></li>
+                    <li><a href="https://historia.nationalgeographic.com.es/edicion-impresa/articulos/excalibur-legendaria-espada-rey-arturo_21579" target="_blank" rel="noopener">Excalibur, los secretos de la espada más famosa (National Geographic)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_las_Bermudas" target="_blank" rel="noopener">Triángulo de las Bermudas - Wikipedia</a></li>
+                    <li><a href="https://www.muyinteresante.com/ciencia/59989.html" target="_blank" rel="noopener">El Triángulo de las Bermudas o la gran fake news (Muy Interesante)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Exc%C3%A1libur" target="_blank" rel="noopener">Excálibur - Wikipedia</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Monstruo_del_lago_Ness" target="_blank" rel="noopener">Monstruo del lago Ness - Wikipedia</a></li>
+                    <li><a href="https://www.otago.ac.nz/news/newsroom/first-edna-study-of-loch-ness-points-to-something-fishy" target="_blank" rel="noopener">First eDNA Study Of Loch Ness (Universidad de Otago)</a></li>
+                    <li><a href="https://hoaxes.org/archive/permalink/the_surgeons_photo" target="_blank" rel="noopener">The Surgeon’s Photo (Museum of Hoaxes)</a></li>
+                </ol>
+                <p class="aviso">Las imágenes son ilustraciones artísticas, no fotografías.</p>
+            </footer>
+        </div>
+    </body>
+</html>
