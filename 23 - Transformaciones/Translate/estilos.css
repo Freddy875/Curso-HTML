@@ -1,0 +1,502 @@
+/* ==========================================================================
+   PRÁCTICA: TRANSFORMACIONES (TRANSLATE)
+   Objetivo: contar la historia de Laika en el cuaderno de campo y usar
+   transform: translate() para trasladar su foto de un lado a otro.
+   - translateX(valor)   mueve en horizontal (positivo = a la derecha)
+   - translateY(valor)   mueve en vertical (negativo = hacia arriba)
+   - translate(x, y)     mueve en las dos direcciones a la vez
+   Con porcentajes, translate se mide sobre el tamaño del propio elemento:
+   translateX(100%) lo mueve exactamente su propio ancho.
+   Para que el movimiento sea continuo se usa @keyframes + animation.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO
+   -------------------------------------------------------------------------- */
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(3rem, 13vw, 6rem);
+    line-height: 1;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.6rem, 5vw, 2.3rem);
+    margin-bottom: 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   ÓRBITA: LA PISTA POR DONDE VIAJA LA FOTO
+   .pista es el camino; la línea punteada (border-top dashed) dibuja la
+   trayectoria. La foto mide 40% del ancho de la pista.
+   -------------------------------------------------------------------------- */
+.orbita {
+    margin: 30px 0 40px;
+}
+
+.orbita-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+    margin-bottom: 8px;
+}
+
+.pista {
+    position: relative;
+    padding: 24px 0 18px;
+    border-top: 3px dashed rgba(30, 20, 12, 0.5);
+    border-bottom: 3px dashed rgba(30, 20, 12, 0.5);
+    border-radius: 50% / 18px;            /* curva suave, como una órbita */
+    overflow: hidden;                     /* la foto no se sale de la pista */
+}
+
+.foto-laika {
+    width: 40%;
+    padding: 8px 8px 4px;
+    background-color: #fbf3dc;
+    box-shadow: 4px 6px 12px rgba(30, 20, 12, 0.45);
+    /* La animación "viaje" mueve la foto con translate */
+    animation: viaje 9s ease-in-out infinite alternate;
+}
+
+.foto-laika img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.foto-laika figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* Al pasar el mouse, la foto se detiene donde va (animation-play-state) */
+.pista:hover .foto-laika {
+    animation-play-state: paused;
+}
+
+
+/* --------------------------------------------------------------------------
+   ANIMACIÓN "VIAJE"
+   La foto mide 40% de la pista, así que translateX(150%) la lleva al otro
+   extremo (150% de 40% = 60% de la pista, lo que le falta para llegar).
+   En medio sube un poco con translateY para dibujar una curva.
+   "alternate" hace que regrese por el mismo camino.
+   -------------------------------------------------------------------------- */
+@keyframes viaje {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(75%, -12px);
+    }
+
+    100% {
+        transform: translate(150%, 0);
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   CAPÍTULOS (CELULAR: UNO DEBAJO DE OTRO)
+   Al pasar el mouse, cada hoja sube un poco con translateY(-6px):
+   otro uso práctico de translate.
+   -------------------------------------------------------------------------- */
+.capitulos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.capitulo {
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 20px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 20px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    transition: transform 0.3s;
+}
+
+.capitulo:hover {
+    transform: translateY(-6px);
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+    color: var(--tinta-roja);
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.5rem, 5vw, 1.9rem);
+    line-height: 1.15;
+    padding-bottom: 6px;
+    border-bottom: 3px double var(--tinta);
+}
+
+.capitulo ul {
+    padding-left: 22px;
+}
+
+.capitulo li {
+    margin-bottom: 8px;
+}
+
+.capitulo li::marker {
+    color: var(--tinta-roja);
+}
+
+.ficha {
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-left: 5px solid var(--tinta-roja);
+    border-radius: 0 12px 12px 0;
+}
+
+.ficha-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    color: var(--tinta-roja);
+}
+
+blockquote {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    line-height: 1.15;
+    padding: 10px 16px;
+    border-left: 5px solid var(--tinta-roja);
+    background-color: rgba(255, 255, 255, 0.45);
+    border-radius: 0 12px 12px 0;
+}
+
+blockquote span {
+    display: block;
+    font-family: "Patrick Hand", cursive;
+    font-size: 1rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   TABLA DE VERSIONES (CELULAR: CADA FILA ES UNA TARJETA)
+   -------------------------------------------------------------------------- */
+table,
+tbody,
+tr,
+td {
+    display: block;
+}
+
+thead {
+    display: none;
+}
+
+tr {
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+}
+
+td::before {
+    content: attr(data-etiqueta) ": ";
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 44px;
+    font-size: 1rem;
+}
+
+.pie-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.fuentes {
+    padding-left: 26px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+
+/* --------------------------------------------------------------------------
+   MENOS MOVIMIENTO
+   Si la persona pidió a su sistema reducir el movimiento, la foto
+   no viaja y se queda en su lugar.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .foto-laika {
+        animation: none;
+    }
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX): 2 CAPÍTULOS POR FILA
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 95px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .capitulo {
+        flex: 1 1 calc(50% - 13px);
+        padding: 26px 26px;
+    }
+
+    .ancho {
+        flex-basis: 100%;
+    }
+
+    /* La tabla vuelve a ser tabla */
+    table {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tbody {
+        display: table-row-group;
+    }
+
+    tr {
+        display: table-row;
+        background-color: transparent;
+    }
+
+    th,
+    td {
+        display: table-cell;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1.5px dashed rgba(30, 20, 12, 0.45);
+    }
+
+    th {
+        font-family: "Caveat", cursive;
+        font-size: 1.5rem;
+        color: var(--tinta-roja);
+        border-bottom: 2px solid var(--tinta);
+    }
+
+    td::before {
+        content: none;
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX)
+   La foto es más chica (30% de la pista), así que necesita
+   translateX(233%) para cruzar: 233% de 30% = 70% que le falta.
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+
+    .foto-laika {
+        width: 30%;
+        animation-name: viaje-ancho;
+    }
+
+    @keyframes viaje-ancho {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(116%, -14px);
+        }
+
+        100% {
+            transform: translate(233%, 0);
+        }
+    }
+}

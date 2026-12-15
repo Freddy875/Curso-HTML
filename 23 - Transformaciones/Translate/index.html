@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: TRANSFORMACIONES (TRANSLATE)
+     Objetivo: contar la historia de Laika en el cuaderno de campo y usar
+     transform: translate() para mover su foto de un lado a otro, como si
+     cruzara su órbita (ver estilos.css).
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Laika: la primera en orbitar la Tierra</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- Encabezado -->
+            <header class="encabezado">
+                <p class="etiqueta">Cuaderno de campo · Carrera espacial, 1957</p>
+                <h1>Laika</h1>
+                <p class="subtitulo">La primera en orbitar la Tierra</p>
+                <p class="introduccion">Laika fue una perra callejera mestiza de Moscú y el primer ser vivo terrestre en orbitar la Tierra. Viajó a bordo del Sputnik 2, lanzado el 3 de noviembre de 1957 desde Baikonur, en una misión diseñada sin retorno.</p>
+            </header>
+
+            <!-- Órbita: la foto de Laika se traslada de un extremo al otro de la pista.
+                 La línea punteada marca el camino; al pasar el mouse, la foto se detiene. -->
+            <section class="orbita" aria-label="Laika cruzando su órbita">
+                <p class="orbita-titulo">En órbita · pasa el mouse para detenerla</p>
+                <div class="pista">
+                    <figure class="foto-laika">
+                        <img src="laika.jpg" alt="Perra con arnés y traje espacial soviético junto a una cápsula metálica" width="1200" height="800">
+                        <figcaption>Laika (recreación)</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- Capítulos: 1 columna en celular y 2 desde tablet -->
+            <main class="capitulos">
+
+                <!-- Capítulo 1 -->
+                <article class="capitulo">
+                    <p class="numero">Capítulo 1</p>
+                    <h2>El contexto: la carrera espacial</h2>
+                    <p>Un mes antes, el 4 de octubre de 1957, los soviéticos habían puesto en órbita el Sputnik 1, el primer satélite artificial de la historia. La presión de la carrera espacial pedía algo más espectacular: llevar a una persona al espacio. Antes había que saber si un organismo vivo soportaba el viaje.</p>
+                </article>
+                <!-- Capítulo 2 -->
+                <article class="capitulo">
+                    <p class="numero">Capítulo 2</p>
+                    <h2>La elegida</h2>
+                    <p>Laika fue reclutada de las calles de Moscú y entrenada para viajar a lo desconocido. Se prepararon perros callejeros por su resistencia al frío y al hambre, y se entrenaron en el Instituto de Medicina Militar.</p>
+                    <aside class="ficha"><p class="ficha-titulo">Dato curioso</p><p>Su nombre original era Kudryavka, que significa «pequeña de pelo rizado». Se hizo famosa como Laika por el nombre de su raza.</p></aside>
+                </article>
+                <!-- Capítulo 3 -->
+                <article class="capitulo">
+                    <p class="numero">Capítulo 3</p>
+                    <h2>Una nave improvisada</h2>
+                    <p>Para satisfacer a Jruschov, el ingeniero Serguéi Koroliov tuvo que improvisar sobre la marcha una cápsula sin módulo de retorno. La cabina tenía un arnés especial para la ingravidez y dispensadores de agua y de comida en forma de gelatina. El equipo y los alimentos estaban previstos para siete días.</p>
+                </article>
+                <!-- Capítulo 4 -->
+                <article class="capitulo">
+                    <p class="numero">Capítulo 4</p>
+                    <h2>El vuelo: 3 de noviembre de 1957</h2>
+                    <p>El Sputnik 2 se lanzó a las 02:30 UTC desde Baikonur y fue la segunda nave en órbita alrededor de la Tierra. Los signos vitales de Laika fueron relativamente normales durante el ascenso y la entrada en órbita.</p>
+                </article>
+                <!-- Capítulo 5 -->
+                <article class="capitulo ancho">
+                    <p class="numero">Capítulo 5</p>
+                    <h2>La verdad ocultada 45 años</h2>
+                    <p>Durante décadas, la Unión Soviética dio versiones contradictorias: que murió al sexto día por falta de oxígeno o que fue sacrificada con comida envenenada.</p>
+                    <p>En octubre de 2002, el científico Dimitri Malashenkov reveló la verdad en el Congreso Mundial del Espacio, en Houston: Laika murió entre cinco y siete horas después del despegue, por estrés y sobrecalentamiento. Dijo que resultó «prácticamente imposible crear un control de temperatura fiable en tan poco tiempo».</p>
+                    <!-- En celular cada fila se vuelve tarjeta; data-etiqueta da el nombre de la columna -->
+                    <table>
+                        <thead><tr><th>Versión</th><th>Qué se dijo</th></tr></thead>
+                        <tbody>
+                            <tr><td data-etiqueta="Versión">Soviética oficial</td><td data-etiqueta="Qué se dijo">Murió al sexto día, o fue sacrificada antes de que se agotara el oxígeno.</td></tr>
+                            <tr><td data-etiqueta="Versión">Revelada en 2002</td><td data-etiqueta="Qué se dijo">Murió a las 5-7 horas, por calor y pánico.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Las fuentes difieren en el detalle: una habla de cuatro horas y otra del paro cardiaco registrado a las seis. El consenso apunta a unas pocas horas tras el despegue.</p>
+                </article>
+                <!-- Capítulo 6 -->
+                <article class="capitulo">
+                    <p class="numero">Capítulo 6</p>
+                    <h2>El final de la nave</h2>
+                    <p>El Sputnik 2 se desintegró al reentrar en la atmósfera el 14 de abril de 1958.</p>
+                </article>
+                <!-- Capítulo 7 -->
+                <article class="capitulo">
+                    <p class="numero">Capítulo 7</p>
+                    <h2>El legado científico y ético</h2>
+                    <p>Su vuelo demostró que un ser vivo podía sobrevivir al lanzamiento y a la ingravidez inicial, y así abrió el camino a los vuelos tripulados. Pero su muerte generó un debate ético que sigue vigente.</p>
+                    <blockquote>«No debimos haberlo hecho». <span>— Oleg Gazenko, científico del programa</span></blockquote>
+                </article>
+                <!-- Capítulo 8 -->
+                <article class="capitulo">
+                    <p class="numero">Capítulo 8</p>
+                    <h2>Homenajes</h2>
+                    <ul>
+                        <li><b>Monumento en Moscú:</b> se inauguró el 11 de abril de 2008. Es una escultura de dos metros: un cohete que se convierte en una mano, con una perra encima.</li>
+                        <li><b>Para todos los animales:</b> se le conoce como el monumento a los animales que murieron en las pruebas.</li>
+                        <li><b>Sellos postales:</b> varios países la conmemoraron, como Rumanía en 1957.</li>
+                        <li><b>Marte:</b> un objetivo de suelo marciano fue bautizado Laika en una imagen de un rover de la NASA.</li>
+                    </ul>
+                </article>
+
+                <!-- Conclusión -->
+                <section class="capitulo ancho conclusion">
+                    <p class="numero">Conclusión</p>
+                    <h2>Una pionera que no eligió serlo</h2>
+                    <p>Laika no eligió ser pionera, pero su historia cambió la exploración espacial y la forma en que se discute el uso de animales en la ciencia. El éxito del programa descansó sobre un sacrificio que sus propios creadores lamentaron.</p>
+                    <blockquote>La mejor forma de honrarla es recordar que el progreso científico también necesita conciencia ética.</blockquote>
+                </section>
+
+            </main>
+
+            <footer class="pie">
+                <p class="pie-titulo">Fuentes</p>
+                <ol class="fuentes">
+                    <li><a href="https://www.noticiasdelcosmos.com/exploracion/laika/" target="_blank" rel="noopener">Laika: la perra espacial soviética que orbitó la Tierra (Noticias del Cosmos)</a></li>
+                    <li><a href="https://historia.nationalgeographic.com.es/a/laika-perra-que-llego-cielo_15813" target="_blank" rel="noopener">Laika, la perra astronauta que viajó al espacio exterior (National Geographic)</a></li>
+                    <li><a href="https://www.excelsior.com.mx/global/2017/11/03/1198584" target="_blank" rel="noopener">La historia de Laika, el primer ser vivo en el espacio (Excélsior)</a></li>
+                    <li><a href="https://qr.gbumac.ru/en/qr-person-en/monument-to-the-first-dog-in-orbit-laika" target="_blank" rel="noopener">Monument to the first dog in orbit Laika (GBU MAC)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Sputnik_2" target="_blank" rel="noopener">Sputnik 2 - Wikipedia</a></li>
+                    <li><a href="https://es-us.noticias.yahoo.com/cumplen-65-a%C3%B1os-ser-vivo-184746116.html" target="_blank" rel="noopener">Se cumplen 65 años del primer ser vivo enviado al espacio (Yahoo Noticias)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Laika" target="_blank" rel="noopener">Laika - Wikipedia</a></li>
+                    <li><a href="https://www.lostiempos.com/tendencias/interesante/20230414/muerte-espacio-perrita-laika-encierra-verdad-que-kremlin-oculto-45" target="_blank" rel="noopener">La muerte en el espacio de la perrita Laika (Los Tiempos)</a></li>
+                    <li><a href="https://www.lavozdegalicia.es/noticia/sociedad/2002/10/28/perra-muerte-laika/0003_1296272.htm" target="_blank" rel="noopener">La perra muerte de Laika (La Voz de Galicia)</a></li>
+                    <li><a href="https://www.abc.es/espana/catalunya/abci-perrita-laika-murio-cuatro-horas-despues-entrar-orbita-200210290300-139758_noticia.html" target="_blank" rel="noopener">La perrita Laika murió cuatro horas después de entrar en órbita (ABC)</a></li>
+                    <li><a href="https://www.xataka.com.mx/espacio/hace-64-anos-perro-volo-al-espacio-se-llamaba-laika-murio-para-probar-que-ser-vivo-podia-salir-tierra" target="_blank" rel="noopener">Hace 64 años un perro voló al espacio (Xataka)</a></li>
+                    <li><a href="https://amp.milenio.com/ciencia-y-salud/laika-primer-ser-vivo-orbitar-la-tierra-sputnik-2-este-fue-su-destino" target="_blank" rel="noopener">¿Qué pasó con Laika? (Milenio)</a></li>
+                    <li><a href="https://www.infobae.com/historias/2023/11/03/el-destino-fatal-de-laika-la-perra-vagabunda-lanzada-al-espacio-por-la-union-sovietica-no-debimos-haberlo-hecho/" target="_blank" rel="noopener">El destino fatal de Laika: «No debimos haberlo hecho» (Infobae)</a></li>
+                    <li><a href="https://www.bbc.com/mundo/noticias-41861654" target="_blank" rel="noopener">La increíble odisea de Laika (BBC Mundo)</a></li>
+                    <li><a href="https://www.abc.es/ciencia/abci-perra-laika-cosmonauta-mas-fotogenica-murio-calor-y-estres-201711022233_noticia.html" target="_blank" rel="noopener">La perra Laika, la «cosmonauta» más fotogénica (ABC)</a></li>
+                    <li><a href="https://vanguardia.com.mx/informacion/que-le-paso-a-laika-el-fatal-destino-de-la-perrita-lanzada-al-espacio-YL9863122" target="_blank" rel="noopener">¿Qué le pasó a Laika? (Vanguardia)</a></li>
+                    <li><a href="https://la100.cienradios.com/efemerides/laika-la-perra-que-viajo-al-espacio-la-historia-del-primer-ser-vivo-en-orbitar-la-tierra-y-el-sacrificio-que-marco-la-era-espacial" target="_blank" rel="noopener">El día que la perra Laika viajó al espacio (La 100)</a></li>
+                    <li><a href="https://vanguardia.com.mx/tech/3068267-laika-la-perra-que-nos-llevo-al-espacio-LOVG3068267" target="_blank" rel="noopener">Laika, la perra que nos llevó al espacio (Vanguardia)</a></li>
+                    <li><a href="https://www.milenio.com/ciencia-y-salud/la-perra-laika-esta-es-la-historia-del-primer-ser-vivo-en-el-espacio" target="_blank" rel="noopener">La perra Laika. Esta es la historia del primer ser vivo en el espacio (Milenio)</a></li>
+                </ol>
+            </footer>
+        </div>
+    </body>
+</html>
