@@ -1,0 +1,446 @@
+/* ==========================================================================
+   PRÁCTICA: ARIA (ACCESIBILIDAD)
+   Objetivo: dar estilo de cuaderno de campo a la investigación de Leonardo
+   y apoyar la accesibilidad desde el CSS:
+   - un enlace "Saltar al contenido" que solo aparece al usar el teclado
+   - un contorno visible (:focus-visible) en lo que tiene el foco
+   - buen contraste entre texto y fondo
+   Los atributos ARIA están documentados en el index.html.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES DE COLOR Y TAMAÑO
+   Se guardan en :root para reutilizarlas con var(--nombre) en todo el archivo.
+   -------------------------------------------------------------------------- */
+:root {
+    --tinta: #1e140c;          /* negro café, como tinta vieja */
+    --tinta-roja: #8a2f17;     /* tinta roja para títulos pequeños */
+    --papel: #dcbc7c;          /* fondo de la hoja */
+    --papel-claro: #f1e2b6;    /* papel de las cajas */
+    --cuero: #3d2413;          /* marco de cuero */
+    --dorado: #d9a636;         /* hebilla */
+    --grosor-marco: 12px;      /* ancho del marco de cuero (celular) */
+}
+
+
+/* --------------------------------------------------------------------------
+   REINICIO BÁSICO
+   Quita márgenes del navegador y hace que el padding no agrande las cajas.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOJA ARRUGADA (fondo de toda la página)
+   El fondo combina varias capas separadas por comas:
+   - manchas redondas (radial-gradient) que simulan humedad y café
+   - una textura de arrugas hecha con un SVG dentro del CSS (filtro de ruido)
+   background-blend-mode: multiply mezcla las capas como tinta sobre papel.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.1rem;               /* rem: relativo al tamaño de letra del navegador */
+    line-height: 1.55;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(120, 70, 20, 0.22) 0 50px, transparent 100px),
+        radial-gradient(circle at 90% 55%, rgba(120, 70, 20, 0.18) 0 40px, transparent 90px),
+        radial-gradient(circle at 25% 85%, rgba(90, 50, 10, 0.16) 0 60px, transparent 120px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff1cc' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 100% 1400px, 100% 1600px, 100% 1800px, 600px 600px;
+    background-blend-mode: multiply;
+
+    /* Espacio interior (versión celular): a la derecha más espacio por la hebilla */
+    padding: 32px 58px 40px 26px;
+}
+
+
+/* --------------------------------------------------------------------------
+   MARCO DE CUERO
+   position: fixed lo deja pegado a la ventana aunque hagas scroll.
+   inset: 0 equivale a top, right, bottom y left en 0 (ocupa toda la ventana).
+   pointer-events: none deja hacer clic "a través" del marco.
+   -------------------------------------------------------------------------- */
+.marco {
+    position: fixed;
+    inset: 0;
+    border: var(--grosor-marco) solid var(--cuero);
+    box-shadow: inset 0 0 50px 10px rgba(90, 45, 10, 0.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Costura punteada dibujada sobre el cuero con un pseudo-elemento */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px dashed rgba(214, 165, 85, 0.75);
+    border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEBILLA (siempre visible a la mitad del borde derecho)
+   Es un solo dibujo SVG (correa, costura, agujeros y argolla dorada juntos),
+   así sus piezas nunca se separan ni se desalinean.
+   top: 50% + transform: translateY(-50%) la centra exactamente en vertical.
+   -------------------------------------------------------------------------- */
+.hebilla {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 70px;                   /* tamaño en celular; crece en pantallas grandes */
+    line-height: 0;                /* quita el espacio extra debajo del SVG */
+    z-index: 11;
+    filter: drop-shadow(-3px 4px 4px rgba(30, 15, 5, 0.55));
+}
+
+.hebilla svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   ESQUINA ROTA (abajo a la derecha)
+   clip-path recorta el cuadro con una línea en zigzag para que parezca papel
+   roto que deja ver el cuero.
+   -------------------------------------------------------------------------- */
+.esquina-rota {
+    position: fixed;
+    right: var(--grosor-marco);
+    bottom: var(--grosor-marco);
+    width: 80px;
+    height: 80px;
+    background-color: var(--cuero);
+    clip-path: polygon(100% 100%, 100% 35%, 92% 44%, 85% 40%, 80% 55%, 70% 52%, 66% 66%, 55% 68%, 52% 80%, 40% 84%, 34% 100%);
+    z-index: 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   ENLACE "SALTAR AL CONTENIDO"
+   Está fuera de la pantalla (translateY(-150%)) y baja a la vista cuando
+   recibe el foco con la tecla Tab.
+   -------------------------------------------------------------------------- */
+.saltar {
+    position: fixed;
+    top: 0;
+    left: 30px;
+    z-index: 100;
+    padding: 8px 16px;
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: #fff8e6;
+    background-color: var(--tinta-roja);
+    border-radius: 0 0 10px 10px;
+    transform: translateY(-150%);
+    transition: transform 0.3s;
+}
+
+.saltar:focus {
+    transform: translateY(0);
+}
+
+
+/* --------------------------------------------------------------------------
+   FOCO VISIBLE
+   :focus-visible marca con un contorno el enlace en el que está el teclado,
+   para que quien no usa mouse sepa dónde está.
+   -------------------------------------------------------------------------- */
+a:focus-visible {
+    outline: 3px dashed var(--tinta-roja);
+    outline-offset: 3px;
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTAINER
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   PORTADA (CELULAR: TEXTO ARRIBA Y FOTO ABAJO)
+   -------------------------------------------------------------------------- */
+.portada {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.etiqueta {
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--tinta-roja);
+}
+
+h1 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(2.6rem, 10vw, 4.6rem);
+    line-height: 1.05;
+}
+
+.subtitulo {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    margin-bottom: 10px;
+}
+
+.foto {
+    padding: 10px 10px 6px;
+    background-color: #fbf3dc;
+    box-shadow: 4px 6px 12px rgba(30, 20, 12, 0.4);
+    transform: rotate(1deg);
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.foto figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 1.15rem;
+    text-align: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   ÍNDICE
+   -------------------------------------------------------------------------- */
+.indice {
+    margin: 30px 0;
+}
+
+.indice-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    color: var(--tinta-roja);
+}
+
+.indice ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.indice a {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 1rem;
+    color: var(--tinta);
+    text-decoration: none;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background-color: rgba(255, 248, 230, 0.5);
+}
+
+.indice a:hover {
+    background-color: var(--papel-claro);
+}
+
+
+/* --------------------------------------------------------------------------
+   CAPÍTULOS: UNA COLUMNA
+   -------------------------------------------------------------------------- */
+.capitulos {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.capitulo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 20px;
+    background-image: linear-gradient(180deg, #f8eed6, #e6c283, #b98a52);
+    border-radius: 20px;
+    box-shadow:
+        6px 8px 0 rgba(30, 20, 12, 0.28),
+        0 14px 22px rgba(30, 20, 12, 0.3);
+    scroll-margin-top: 20px;
+}
+
+.capitulo .contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.numero {
+    font-family: "Caveat", cursive;
+    font-size: 1.35rem;
+    color: var(--tinta-roja);
+}
+
+h2 {
+    font-family: "Kalam", cursive;
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    line-height: 1.15;
+    padding-bottom: 6px;
+    border-bottom: 3px double var(--tinta);
+}
+
+.ficha {
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-left: 5px solid var(--tinta-roja);
+    border-radius: 0 12px 12px 0;
+}
+
+.ficha-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    color: var(--tinta-roja);
+}
+
+blockquote {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    line-height: 1.15;
+    padding: 10px 16px;
+    border-left: 5px solid var(--tinta-roja);
+    background-color: rgba(255, 255, 255, 0.45);
+    border-radius: 0 12px 12px 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   LÍNEA DE TIEMPO (TABLA)
+   caption es el título de la tabla; th con scope="row" es el año.
+   -------------------------------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    margin-bottom: 8px;
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1.5px dashed rgba(30, 20, 12, 0.45);
+}
+
+thead th {
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    color: var(--tinta-roja);
+    border-bottom: 2px solid var(--tinta);
+}
+
+tbody th {
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    color: var(--tinta-roja);
+    white-space: nowrap;
+}
+
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+    margin-top: 44px;
+    font-size: 1rem;
+}
+
+.pie-titulo {
+    font-family: "Caveat", cursive;
+    font-size: 1.7rem;
+    font-weight: normal;
+    color: var(--tinta-roja);
+}
+
+.fuentes {
+    padding-left: 26px;
+    overflow-wrap: anywhere;
+}
+
+.fuentes a {
+    color: var(--tinta-roja);
+}
+
+
+/* ==========================================================================
+   TABLET (DESDE 700 PX): PORTADA EN FILA
+   ========================================================================== */
+@media (min-width: 700px) {
+    :root {
+        --grosor-marco: 16px;
+    }
+
+    body {
+        padding: 48px 95px 50px 44px;
+    }
+
+    .hebilla {
+        width: 95px;
+    }
+
+    .esquina-rota {
+        width: 110px;
+        height: 110px;
+    }
+
+    .portada {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .portada-texto,
+    .foto {
+        flex: 1;
+    }
+
+    .capitulo {
+        padding: 30px 34px;
+    }
+}
+
+
+/* ==========================================================================
+   ESCRITORIO (DESDE 1100 PX)
+   ========================================================================== */
+@media (min-width: 1100px) {
+    :root {
+        --grosor-marco: 20px;
+    }
+
+    body {
+        padding: 60px 120px 60px 60px;
+    }
+
+    .hebilla {
+        width: 120px;
+    }
+
+    .esquina-rota {
+        width: 130px;
+        height: 130px;
+    }
+}

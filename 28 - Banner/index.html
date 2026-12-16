@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: BANNER
+     Objetivo: abrir la investigación del pulpo Paul con un banner: una franja
+     ancha con la foto como imagen de fondo (background-image), una capa de
+     degradado para que el texto se lea y el título encima.
+     El resto de la página sigue el estilo del cuaderno de campo.
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Paul: ocho cajas, ocho aciertos</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- ------------------------------------------------------------------
+                 BANNER
+                 La foto no va en un <img>: es el fondo del header (ver .banner en
+                 estilos.css). Por eso el texto del banner debe explicar solo de
+                 qué trata la página.
+                 ------------------------------------------------------------------ -->
+            <header class="banner">
+                <div class="banner-texto">
+                    <p class="etiqueta">Cuaderno de campo · Mundial 2010</p>
+                    <h1>Paul: ocho cajas, ocho aciertos</h1>
+                    <p class="subtitulo">El oráculo de Oberhausen</p>
+                </div>
+            </header>
+
+            <!-- Introducción -->
+            <p class="introduccion">Paul fue un pulpo (<i>Octopus vulgaris</i>) que se hizo famoso en el Mundial de Sudáfrica 2010 por acertar ocho de ocho predicciones. Nació en Inglaterra y vivía en el acuario Sea Life de Oberhausen, Alemania.</p>
+
+            <!-- Capítulos -->
+            <main class="capitulos">
+
+                <!-- Capítulo 1 -->
+                <section class="capitulo">
+                    <p class="numero">Capítulo 1</p>
+                    <h2>El método</h2>
+                    <p>Para entretener a los visitantes, su cuidador Daniel Fey y el equipo del acuario colocaban antes de cada partido dos cajas transparentes. Cada una tenía un mejillón y la bandera de uno de los dos equipos.</p>
+                    <p>Paul abría una de las cajas para comer el mejillón, y esa primera caja se interpretaba como su «predicción».</p>
+                </section>
+
+                <!-- Capítulo 2 -->
+                <section class="capitulo">
+                    <p class="numero">Capítulo 2</p>
+                    <h2>Las predicciones del Mundial 2010</h2>
+                    <table>
+                        <caption>Las ocho elecciones de Paul en Sudáfrica 2010</caption>
+                        <thead>
+                            <tr><th>Partido</th><th>Paul eligió</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Alemania 4-0 Australia</td><td>Alemania</td></tr>
+                            <tr><td>Serbia 1-0 Alemania</td><td>Serbia</td></tr>
+                            <tr><td>Alemania 1-0 Ghana</td><td>Alemania</td></tr>
+                            <tr><td>Alemania 4-1 Inglaterra</td><td>Alemania</td></tr>
+                            <tr><td>Alemania 4-0 Argentina</td><td>Alemania</td></tr>
+                            <tr><td>Alemania 3-2 Uruguay (tercer puesto)</td><td>Alemania</td></tr>
+                            <tr><td>España 1-0 Alemania (semifinal)</td><td>España</td></tr>
+                            <tr><td>España 1-0 Países Bajos (final)</td><td>España</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Capítulo 3 -->
+                <section class="capitulo">
+                    <p class="numero">Capítulo 3</p>
+                    <h2>Antes del Mundial</h2>
+                    <p>Paul ya había predicho partidos de Alemania en la Eurocopa 2008. Una columna menciona que en total hizo catorce predicciones y acertó doce.</p>
+                    <p>Esa cifra incluye los torneos anteriores; la marca perfecta de ocho de ocho corresponde al Mundial 2010.</p>
+                </section>
+
+                <!-- Capítulo 4 -->
+                <section class="capitulo">
+                    <p class="numero">Capítulo 4</p>
+                    <h2>¿Magia o estadística?</h2>
+                    <p>Ocho aciertos seguidos tienen una probabilidad de uno entre 256. Parece poco probable, pero con muchos animales «prediciendo» en el mundo, alguno acabará acertando.</p>
+                    <p>Es el sesgo de supervivencia: solo recordamos al que acierta.</p>
+                </section>
+
+                <!-- Capítulo 5 -->
+                <section class="capitulo">
+                    <p class="numero">Capítulo 5</p>
+                    <h2>Fenómeno mediático</h2>
+                    <p>Su fama superó a la de los futbolistas: fue uno de los diez temas más comentados de 2010 en Twitter. Después de su pronóstico para España, empresarios gallegos intentaron comprarlo.</p>
+                    <p>También recibió amenazas de muerte en Alemania por «adivinar» las derrotas alemanas.</p>
+                </section>
+
+                <!-- Capítulo 6 -->
+                <section class="capitulo">
+                    <p class="numero">Capítulo 6</p>
+                    <h2>Su muerte y legado</h2>
+                    <p>Paul murió el 26 de octubre de 2010 en su acuario, por causas naturales, con menos de tres años. El acuario anunció que levantaría un monumento en su memoria.</p>
+                    <p>Hoy se le recuerda como el caso más famoso de los «oráculos» animales del fútbol.</p>
+                </section>
+
+                <!-- Conclusión -->
+                <section class="capitulo conclusion">
+                    <h2>Conclusión</h2>
+                    <p>Paul no predecía el futuro: elegía una caja. Lo que sí hizo fue demostrar cuánto nos atrae una buena historia, incluso cuando la estadística la explica de sobra.</p>
+                    <blockquote>Acertó más que muchos comentaristas, y no cobró ni un euro por consultoría.</blockquote>
+                </section>
+
+            </main>
+
+            <!-- Pie de página con las fuentes -->
+            <footer class="pie">
+                <h2 class="pie-titulo">Fuentes</h2>
+                <ol class="fuentes">
+                    <li><a href="https://elementos.buap.mx/post.php?id=2062" target="_blank" rel="noopener">Elementos (BUAP)</a></li>
+                    <li><a href="https://www.radionacional.co/actualidad/deportes/cuantos-dias-falta-para-el-mundial-pulpo-paul" target="_blank" rel="noopener">El pulpo Paul, una de las figuras de Sudáfrica 2010 (Radio Nacional)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Pulpo_Paul" target="_blank" rel="noopener">Pulpo Paul - Wikipedia</a></li>
+                    <li><a href="https://confabulario.eluniversal.com.mx/futbol-predicciones-aquiles-rusia-2018/" target="_blank" rel="noopener">Predíceme otra vez (Confabulario)</a></li>
+                    <li><a href="https://cnnespanol.cnn.com/2026/06/11/deportes/pulpos-nutrias-oraculos-animales-virales-mundial-orix" target="_blank" rel="noopener">Pulpos, nutrias y otros oráculos del fútbol (CNN en Español)</a></li>
+                    <li><a href="https://www.elcolombiano.com/tendencias/animales-predecir-mundiales-CH37650345" target="_blank" rel="noopener">Los animales que intentaron predecir los mundiales (El Colombiano)</a></li>
+                    <li><a href="https://www.laprensagrafica.com/deportes/Diez-anos-sin-Paul-el-pulpo-que-predijo-los-resultados-de-los-partidos-decisivos-del-Mundial-Sudafrica-2010-20201025-0032.html" target="_blank" rel="noopener">Diez años sin Paul (La Prensa Gráfica)</a></li>
+                    <li><a href="https://elpais.com/diario/2010/10/27/agenda/1288130401_850215.html" target="_blank" rel="noopener">Adiós al pulpo Paul, el adivino de La Roja (El País)</a></li>
+                    <li><a href="https://www.lanacion.com.ar/lifestyle/el-pulpo-paul-el-protagonista-del-mundial-2010-que-recibio-amenazas-de-muerte-por-adivinar-los-nid10062026/" target="_blank" rel="noopener">El pulpo Paul recibió amenazas de muerte (La Nación)</a></li>
+                    <li><a href="https://as.com/tikitakas/que-paso-con-el-pulpo-paul-el-oraculo-animal-que-acerto-la-victoria-de-espana-en-el-mundial-2010-f202606-n" target="_blank" rel="noopener">Qué pasó con el pulpo Paul (AS)</a></li>
+                    <li><a href="https://www.eleconomista.com.mx/deportes/Muere-el-pulpo-Paul--20101026-0085.html" target="_blank" rel="noopener">Muere el pulpo Paul (El Economista)</a></li>
+                    <li><a href="https://elpais.com/elpais/2010/10/26/actualidad/1288075732_850215.html" target="_blank" rel="noopener">Muere el pulpo Paul (El País)</a></li>
+                    <li><a href="https://www.elmundo.es/elmundodeporte/2010/10/26/futbol/1288108549.html" target="_blank" rel="noopener">A pulpo muerto, pulpo puesto (El Mundo)</a></li>
+                    <li><a href="https://www.tvn-2.com/tvmax/futbol-internacional/paul-pulpo-famoso-futbol-muere_1_1973629.html" target="_blank" rel="noopener">Paul, el pulpo más famoso del fútbol, muere (TVN)</a></li>
+                    <li><a href="https://larepublica.pe/datos-lr/respuestas/2022/10/26/qatar-2022-como-el-pulpo-paul-se-volvio-uno-de-los-adivinos-mas-famosos-del-futbol-mundial-mascota-del-mundial-evat/" target="_blank" rel="noopener">¿Qué pasó con el Pulpo Paul? (La República)</a></li>
+                    <li><a href="https://www.dw.com/es/el-pulpo-paul-se-retira-de-los-mundiales-convertido-en-una-celebridad/a-5783968" target="_blank" rel="noopener">El pulpo Paul se retira de los mundiales (DW)</a></li>
+                    <li><a href="https://www.eleconomista.com.mx/deportes/Pulpo-Paul-concluye-mundial-con-marca-perfecta-20100711-0080.html" target="_blank" rel="noopener">Pulpo Paul concluye mundial con marca perfecta (El Economista)</a></li>
+                </ol>
+            </footer>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: ARIA (ACCESIBILIDAD)
+     Objetivo: contar la vida de Leonardo da Vinci en el cuaderno de campo y
+     documentar cada elemento con atributos ARIA, para que un lector de
+     pantalla (el programa que lee la página en voz alta a personas ciegas)
+     entienda qué es cada parte y cómo moverse por ella.
+     Atributos que se usan:
+     - aria-label         da un nombre a un elemento que no tiene texto visible
+     - aria-labelledby    toma el nombre de otro elemento (por su id)
+     - aria-describedby   añade una descripción más larga (por su id)
+     - aria-hidden="true" oculta adornos que no aportan información
+     - role               dice qué tipo de elemento es (note, img...)
+     Regla de oro: primero se usan etiquetas HTML con significado (header,
+     nav, main, section, footer); ARIA solo completa lo que falta.
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Leonardo da Vinci: arte y ciencia con la misma curiosidad</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <!-- Enlace para saltar al contenido: es lo primero que encuentra quien
+             navega con teclado (Tab) y le evita recorrer todo el menú -->
+        <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+        <!-- Adornos del cuaderno: aria-hidden="true" porque son solo decoración;
+             el lector de pantalla los ignora -->
+        <!-- Adornos fijos del cuaderno: marco de cuero, hebilla y esquina rota -->
+        <div class="marco" aria-hidden="true"></div>
+        <div class="hebilla">
+            <svg viewBox="0 0 130 80" aria-hidden="true">
+                <defs>
+                    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fbe7a1"/>
+                        <stop offset=".45" stop-color="#d9a636"/>
+                        <stop offset=".7" stop-color="#9c6d16"/>
+                        <stop offset="1" stop-color="#e8c060"/>
+                    </linearGradient>
+                    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6b4220"/>
+                        <stop offset=".5" stop-color="#4a2c14"/>
+                        <stop offset="1" stop-color="#2e1a0b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 22 H14 Q2 22 2 40 Q2 58 14 58 H130 Z" fill="url(#piel)" stroke="#24150a" stroke-width="1.5"/>
+                <path d="M128 27 H16 Q8 27 8 40 Q8 53 16 53 H128" fill="none" stroke="#d6a555" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="22" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="96" cy="40" r="3" fill="#1e1108"/>
+                <circle cx="110" cy="40" r="3" fill="#1e1108"/>
+                <rect x="42" y="12" width="34" height="56" rx="6" fill="none" stroke="url(#oro)" stroke-width="7"/>
+                <path d="M42 40 H74" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M76 22 H86 V58 H76" fill="#3b2311" stroke="#24150a"/>
+            </svg>
+        </div>
+        <div class="esquina-rota" aria-hidden="true"></div>
+
+
+        <!-- .container: centra todo el contenido y limita su ancho -->
+        <div class="container">
+
+            <!-- header: el encabezado de la página (en ARIA equivale a role="banner") -->
+            <header class="portada">
+                <div class="portada-texto">
+                    <p class="etiqueta">Cuaderno de campo · Renacimiento</p>
+                    <h1>Leonardo da Vinci</h1>
+                    <p class="subtitulo">Arte y ciencia con la misma curiosidad</p>
+                    <!-- id="resumen": la foto lo usa con aria-describedby -->
+                    <p class="introduccion" id="resumen">Pintor, ingeniero, anatomista e inventor. Dejó pocas obras terminadas y miles de páginas de preguntas.</p>
+                </div>
+                <!-- figure con figcaption: el pie de foto ya funciona como nombre.
+                     aria-describedby añade el resumen como descripción extra -->
+                <figure class="foto" aria-describedby="resumen">
+                    <img src="leonardo.jpg" alt="Retrato de Leonardo da Vinci ya mayor, con barba larga y gorro negro, en su taller con el Hombre de Vitruvio y una máquina voladora al fondo" width="1200" height="800">
+                    <figcaption>Leonardo en su taller (ilustración)</figcaption>
+                </figure>
+            </header>
+
+            <!-- nav: menú de navegación. aria-label le da un nombre para
+                 distinguirlo si hubiera más de un menú en la página -->
+            <nav class="indice" aria-label="Capítulos de la investigación">
+                <p class="indice-titulo" aria-hidden="true">Índice</p>
+                <ol>
+                    <li><a href="#origenes">1. Orígenes</a></li>
+                    <li><a href="#milan">2. Milán: ingeniero antes que pintor</a></li>
+                    <li><a href="#ultima-cena">3. La Última Cena</a></li>
+                    <li><a href="#mona-lisa">4. La Mona Lisa</a></li>
+                    <li><a href="#cuadernos">5. Los cuadernos</a></li>
+                    <li><a href="#ciencia">6. Ciencia, anatomía e inventos</a></li>
+                    <li><a href="#ultimos-anos">7. Últimos años</a></li>
+                    <li><a href="#linea-tiempo">Línea de tiempo</a></li>
+                </ol>
+            </nav>
+
+            <!-- main: el contenido principal (solo debe haber uno por página).
+                 id="contenido" es el destino del enlace "Saltar al contenido" -->
+            <main id="contenido" class="capitulos">
+
+                <!-- Capítulo 1
+                     aria-labelledby: el nombre de esta sección es el texto de su h2
+                     (el lector de pantalla anuncia "región: Orígenes") -->
+                <section class="capitulo" id="origenes" aria-labelledby="titulo-origenes">
+                    <p class="numero" aria-hidden="true">Capítulo 1</p>
+                    <h2 id="titulo-origenes">Orígenes</h2>
+                    <div class="contenido">
+                        <p>Leonardo nació en 1452 en Vinci, Italia; era hijo de un notario y de una campesina. En 1466 entró al taller de Andrea del Verrocchio, en Florencia, donde se formó como artista.</p>
+                    </div>
+                </section>
+
+                <!-- Capítulo 2
+                     aria-labelledby: el nombre de esta sección es el texto de su h2
+                     (el lector de pantalla anuncia "región: Milán: ingeniero antes que pintor") -->
+                <section class="capitulo" id="milan" aria-labelledby="titulo-milan">
+                    <p class="numero" aria-hidden="true">Capítulo 2</p>
+                    <h2 id="titulo-milan">Milán: ingeniero antes que pintor</h2>
+                    <div class="contenido">
+                        <p>Hacia 1482 se trasladó a Milán para servir al duque Ludovico Sforza. Su carta de presentación destacaba sus habilidades como ingeniero militar y mencionaba la pintura solo al final.</p>
+                        <p>Dejó sin terminar su primer encargo en Florencia, <cite>La Adoración de los Magos</cite>. Permaneció en Milán diecisiete años.</p>
+                    </div>
+                </section>
+
+                <!-- Capítulo 3
+                     aria-labelledby: el nombre de esta sección es el texto de su h2
+                     (el lector de pantalla anuncia "región: La Última Cena") -->
+                <section class="capitulo" id="ultima-cena" aria-labelledby="titulo-ultima-cena">
+                    <p class="numero" aria-hidden="true">Capítulo 3</p>
+                    <h2 id="titulo-ultima-cena">La Última Cena</h2>
+                    <div class="contenido">
+                        <p>Completó la pintura en el convento de Santa Maria delle Grazie, en Milán, en 1498. Muestra a Jesús y sus doce discípulos reaccionando al anuncio de la traición, agrupados de tres en tres.</p>
+                    </div>
+                </section>
+
+                <!-- Capítulo 4
+                     aria-labelledby: el nombre de esta sección es el texto de su h2
+                     (el lector de pantalla anuncia "región: La Mona Lisa") -->
+                <section class="capitulo" id="mona-lisa" aria-labelledby="titulo-mona-lisa">
+                    <p class="numero" aria-hidden="true">Capítulo 4</p>
+                    <h2 id="titulo-mona-lisa">La Mona Lisa</h2>
+                    <div class="contenido">
+                        <p>Leonardo trabajó en el retrato de Lisa Gherardini y lo conservó hasta su muerte. Se robó del Louvre en 1911, y el espacio vacío con cuatro ganchos en la pared se volvió famoso en fotografías de la época.</p>
+                        <!-- role="note": avisa que este recuadro es información complementaria -->
+                        <aside class="ficha" role="note" aria-label="Curiosidad sobre la Mona Lisa">
+                            <p class="ficha-titulo">Curiosidad</p>
+                            <p>Rafael hizo hacia 1505 un dibujo basado en ella, hoy en el Louvre. En 1963 se exhibió en Washington, en la National Gallery of Art, con el presidente Kennedy presente.</p>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- Capítulo 5
+                     aria-labelledby: el nombre de esta sección es el texto de su h2
+                     (el lector de pantalla anuncia "región: Los cuadernos") -->
+                <section class="capitulo" id="cuadernos" aria-labelledby="titulo-cuadernos">
+                    <p class="numero" aria-hidden="true">Capítulo 5</p>
+                    <h2 id="titulo-cuadernos">Los cuadernos</h2>
+                    <div class="contenido">
+                        <p>Se conservan miles de páginas con dibujos y textos de temas muy variados. Uno de los grandes conjuntos, el Códice Atlántico, tenía 401 folios y más de mil dibujos, elaborados entre 1478 y 1518.</p>
+                        <aside class="ficha" role="note" aria-label="Dato sobre el Códice Leicester">
+                            <p class="ficha-titulo">Códice Leicester</p>
+                            <p>Son 18 folios escritos entre 1506 y 1508. Bill Gates lo compró en 1994 por 30,8 millones de dólares.</p>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- Capítulo 6
+                     aria-labelledby: el nombre de esta sección es el texto de su h2
+                     (el lector de pantalla anuncia "región: Ciencia, anatomía e inventos") -->
+                <section class="capitulo" id="ciencia" aria-labelledby="titulo-ciencia">
+                    <p class="numero" aria-hidden="true">Capítulo 6</p>
+                    <h2 id="titulo-ciencia">Ciencia, anatomía e inventos</h2>
+                    <div class="contenido">
+                        <p>Disecó animales para comparar su estructura con la humana y dejó más de 200 dibujos anatómicos. Sus diseños incluyen máquinas voladoras, tanques y aparatos para respirar bajo el agua, aunque casi ninguno se construyó en vida.</p>
+                    </div>
+                </section>
+
+                <!-- Capítulo 7
+                     aria-labelledby: el nombre de esta sección es el texto de su h2
+                     (el lector de pantalla anuncia "región: Últimos años") -->
+                <section class="capitulo" id="ultimos-anos" aria-labelledby="titulo-ultimos-anos">
+                    <p class="numero" aria-hidden="true">Capítulo 7</p>
+                    <h2 id="titulo-ultimos-anos">Últimos años</h2>
+                    <div class="contenido">
+                        <p>En 1499 los franceses tomaron Milán y Leonardo se marchó. En 1506 regresó, llamado por Charles d'Amboise como arquitecto y pintor de la corte. En 1516 se instaló en Francia, invitado por Francisco I, en Clos Lucé, cerca de Amboise. Murió allí el 2 de mayo de 1519, a los 67 años.</p>
+                    </div>
+                </section>
+
+                <!-- Línea de tiempo en tabla.
+                     caption: el título de la tabla, que el lector anuncia al llegar.
+                     scope="col" y scope="row": dicen si un th es encabezado de
+                     columna o de fila, para leer "1452, Hecho: Nace en Vinci" -->
+                <section class="capitulo" id="linea-tiempo" aria-labelledby="titulo-linea">
+                    <h2 id="titulo-linea">Línea de tiempo</h2>
+                    <table>
+                        <caption>Momentos clave en la vida de Leonardo, de 1452 a 1519</caption>
+                        <thead>
+                            <tr><th scope="col">Año</th><th scope="col">Hecho</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr><th scope="row">1452</th><td>Nace en Vinci</td></tr>
+                        <tr><th scope="row">1466</th><td>Ingresa al taller de Verrocchio</td></tr>
+                        <tr><th scope="row">1482</th><td>Se traslada a Milán</td></tr>
+                        <tr><th scope="row">1498</th><td>Completa <cite>La Última Cena</cite></td></tr>
+                        <tr><th scope="row">1499</th><td>Los franceses toman Milán</td></tr>
+                        <tr><th scope="row">1516</th><td>Se instala en Francia</td></tr>
+                        <tr><th scope="row">1519</th><td>Muere en Clos Lucé</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Conclusión -->
+                <section class="capitulo conclusion" aria-labelledby="titulo-conclusion">
+                    <h2 id="titulo-conclusion">Conclusión</h2>
+                    <p>Leonardo dejó pocas obras terminadas, pero miles de páginas de preguntas. Su legado no está solo en el Louvre, sino en la idea de que arte y ciencia pueden mirar el mundo con la misma curiosidad.</p>
+                    <blockquote>Si hoy tuviera una libreta, seguramente la llenaría de proyectos por empezar.</blockquote>
+                </section>
+
+            </main>
+
+            <!-- footer: pie de página (en ARIA equivale a role="contentinfo").
+                 Cada enlace avisa con aria-label que se abre en una pestaña nueva -->
+            <footer class="pie">
+                <h2 class="pie-titulo" id="titulo-fuentes">Fuentes</h2>
+                <ol class="fuentes" aria-labelledby="titulo-fuentes">
+                    <li><a href="https://proyectodescartes.org/iCartesiLibri/materiales_didacticos/Leonardo_da_Vinci/interactivos/timeline_Vida_y_obra_de_Leonardo_da_Vinci.html" target="_blank" rel="noopener" aria-label="Timeline: Vida y obra de Leonardo da Vinci (Proyecto Descartes) (se abre en una pestaña nueva)">Timeline: Vida y obra de Leonardo da Vinci (Proyecto Descartes)</a></li>
+                    <li><a href="https://www.bordersoftime.com/es/person/leonardo-da-vinci" target="_blank" rel="noopener" aria-label="Leonardo da Vinci (Borders of Time) (se abre en una pestaña nueva)">Leonardo da Vinci (Borders of Time)</a></li>
+                    <li><a href="https://www.biografiasyvidas.com/monografia/leonardo/cronologia.htm" target="_blank" rel="noopener" aria-label="Leonardo da Vinci. Cronología (Biografías y Vidas) (se abre en una pestaña nueva)">Leonardo da Vinci. Cronología (Biografías y Vidas)</a></li>
+                    <li><a href="https://aristotree.com/es/profiles/leonardo-da-vinci-q762" target="_blank" rel="noopener" aria-label="Leonardo da Vinci: historia, cronología y episodios (Aristotree) (se abre en una pestaña nueva)">Leonardo da Vinci: historia, cronología y episodios (Aristotree)</a></li>
+                    <li><a href="https://www.bne.es/export/sites/BNWEB1/es/Micrositios/Exposiciones/Leonardo/resources/img/CapI_part3.pdf" target="_blank" rel="noopener" aria-label="Producción manuscrita de Leonardo (Biblioteca Nacional de España) (se abre en una pestaña nueva)">Producción manuscrita de Leonardo (Biblioteca Nacional de España)</a></li>
+                    <li><a href="https://www.leonardodavinci.website/cuadernos/" target="_blank" rel="noopener" aria-label="Los cuadernos de Leonardo da Vinci (LDV en español) (se abre en una pestaña nueva)">Los cuadernos de Leonardo da Vinci (LDV en español)</a></li>
+                    <li><a href="https://www.agro.uba.ar/sites/default/files/documentos/biblioteca/folleto_manuscritos_da_vinci_20092015_2.pdf" target="_blank" rel="noopener" aria-label="Manuscritos de Da Vinci (FAUBA) (se abre en una pestaña nueva)">Manuscritos de Da Vinci (FAUBA)</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/Leonardo_da_Vinci" target="_blank" rel="noopener" aria-label="Leonardo da Vinci - Wikipedia (se abre en una pestaña nueva)">Leonardo da Vinci - Wikipedia</a></li>
+                    <li><a href="https://biblioguias.uam.es/Biografias_de_ingenieros/Leonardo_da_Vinci" target="_blank" rel="noopener" aria-label="Biografías de ingenieros: Leonardo da Vinci (UAM) (se abre en una pestaña nueva)">Biografías de ingenieros: Leonardo da Vinci (UAM)</a></li>
+                    <li><a href="https://www.senalcolombia.tv/cultura/obras-inventos-historia-leonardo-da-vinci" target="_blank" rel="noopener" aria-label="Leonardo da Vinci, el artista e inventor (Señal Colombia) (se abre en una pestaña nueva)">Leonardo da Vinci, el artista e inventor (Señal Colombia)</a></li>
+                    <li><a href="https://www.worldhistory.org/trans/es/1-18002/leonardo-da-vinci/" target="_blank" rel="noopener" aria-label="Leonardo da Vinci (World History) (se abre en una pestaña nueva)">Leonardo da Vinci (World History)</a></li>
+                    <li><a href="https://historia.nationalgeographic.com.es/edicion-impresa/articulos/maquinas-voladoras-leonardo-da-vinci_20193" target="_blank" rel="noopener" aria-label="Las máquinas voladoras de Leonardo da Vinci (National Geographic) (se abre en una pestaña nueva)">Las máquinas voladoras de Leonardo da Vinci (National Geographic)</a></li>
+                    <li><a href="https://mappedchronicles.com/es/routes/leonardo-da-vinci-from-vinci-to-amboise" target="_blank" rel="noopener" aria-label="Leonardo da Vinci: de Vinci a Amboise (Mapped Chronicles) (se abre en una pestaña nueva)">Leonardo da Vinci: de Vinci a Amboise (Mapped Chronicles)</a></li>
+                    <li><a href="https://historia.nationalgeographic.com.es/a/leonardo-da-vinci-ultimos-anos-genio-renacimiento_14142/6" target="_blank" rel="noopener" aria-label="Los últimos años del genio (National Geographic) (se abre en una pestaña nueva)">Los últimos años del genio (National Geographic)</a></li>
+                </ol>
+            </footer>
+        </div>
+    </body>
+</html>
