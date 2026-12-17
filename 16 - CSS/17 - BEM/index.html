@@ -1,137 +1,246 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Matemáticas con dinero — Cuaderno de Campo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
   <link rel="stylesheet" href="estilos.css">
 </head>
-<body class="desk">
+<body class="escritorio">
 
-  <main class="notebook">
-    <div class="notebook__stitching">
-      <article class="notebook__page">
+  <main class="cuaderno">
+    <!-- Textura del cuero -->
+    <svg class="cuaderno__textura cuaderno__textura--cuero" aria-hidden="true" preserveAspectRatio="none">
+      <filter id="cuero">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"></feTurbulence>
+        <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.07  0 0 0 0.9 0"></feColorMatrix>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#cuero)"></rect>
+    </svg>
+    <svg class="cuaderno__textura cuaderno__textura--arrugas" aria-hidden="true" preserveAspectRatio="none">
+      <filter id="arrugascuero">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="3"></feTurbulence>
+        <feDiffuseLighting lighting-color="#ffffff" surfaceScale="3">
+          <feDistantLight azimuth="45" elevation="55"></feDistantLight>
+        </feDiffuseLighting>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#arrugascuero)"></rect>
+    </svg>
+    <div class="cuaderno__costura" aria-hidden="true"></div>
 
-        <header class="notebook__header">
-          <p class="notebook__kicker">Expediente de Investigación · Criptografía en la criptoeconomía</p>
-          <h1 class="notebook__title">Matemáticas con dinero: la criptografía que sostiene a las criptomonedas</h1>
-          <p class="notebook__lead">
-            Las criptomonedas dependen de tres piezas criptográficas: funciones hash, claves públicas y privadas, y firmas digitales. Sin ellas, nadie podría demostrar que es dueño de unos fondos ni que una transacción es auténtica.
-          </p>
+    <div class="marco">
+      <div class="marco__fibra" aria-hidden="true"></div>
+
+      <article class="hoja">
+        <!-- Arrugas y grano del papel -->
+        <svg class="hoja__textura hoja__textura--arrugas" aria-hidden="true" preserveAspectRatio="none">
+          <filter id="arrugas">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="5" seed="11"></feTurbulence>
+            <feDiffuseLighting lighting-color="#fff6e0" surfaceScale="2.4">
+              <feDistantLight azimuth="135" elevation="58"></feDistantLight>
+            </feDiffuseLighting>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#arrugas)"></rect>
+        </svg>
+        <svg class="hoja__textura hoja__textura--grano" aria-hidden="true" preserveAspectRatio="none">
+          <filter id="grano">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5"></feTurbulence>
+            <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.8 0"></feColorMatrix>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#grano)"></rect>
+        </svg>
+        <div class="hoja__cafe" aria-hidden="true"></div>
+
+        <!-- ===================== Portada ===================== -->
+        <header class="hoja__etiqueta" id="inicio">
+          <span>Hoja n.º 1 · Criptografía en la criptoeconomía</span>
+          <span>Práctica BEM</span>
         </header>
 
-        <figure class="notebook__figure">
-          <img class="notebook__image" src="Criptografía.jpg" alt="Mesa antigua de criptografía con máquina Enigma, criptex, lupa y manuscritos cifrados">
-          <figcaption class="notebook__caption">Fig. 1 — Instrumentos clásicos de cifrado: el linaje histórico detrás de la seguridad criptográfica moderna.</figcaption>
-        </figure>
+        <h1 class="hoja__titulo">Matemáticas con dinero: la criptografía que sostiene a las criptomonedas</h1>
+        <svg class="hoja__subrayado" viewBox="0 0 380 16" aria-hidden="true">
+          <path d="M2 10 C 60 4, 120 15, 190 8 S 320 4, 378 11" fill="none" stroke="#1b1712" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
 
-        <section class="chapter">
-          <h2 class="chapter__title">Capítulo 1 — Hash: la huella digital</h2>
-          <ul class="chapter__list">
-            <li class="chapter__item">Una función hash como <strong>SHA-256</strong> recibe datos de cualquier tamaño y devuelve un valor fijo de 32 bytes (64 caracteres hexadecimales).</li>
-            <li class="chapter__item">Con la misma entrada, siempre produce la misma salida.</li>
-            <li class="chapter__item">La minería de Bitcoin se apoya en SHA-256.</li>
+        <div class="portada">
+          <figure class="foto">
+            <img class="foto__img" src="img/Criptografía.jpg" alt="Mesa antigua de criptografía con máquina Enigma, criptex, lupa y manuscritos cifrados">
+            <figcaption class="foto__caption">Fig. 1 — Instrumentos clásicos de cifrado</figcaption>
+          </figure>
+          <div class="portada__intro">
+            <p class="hoja__texto">
+              Las criptomonedas dependen de tres piezas criptográficas: <strong>funciones hash</strong>, <strong>claves públicas y privadas</strong>, y <strong>firmas digitales</strong>.
+            </p>
+            <p class="hoja__texto">
+              Sin ellas, nadie podría demostrar que es dueño de unos fondos ni que una transacción es auténtica.
+            </p>
+          </div>
+        </div>
+
+        <!-- ===================== Cards BEM ===================== -->
+        <h2 class="hoja__subtitulo">Piezas clave</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="card__badge card__badge--resistente">RESISTE MEJOR</span>
+            <h3 class="card__title">Hash (SHA-256)</h3>
+            <p class="card__description">Huella digital de 32 bytes que vincula los bloques y sostiene la minería de Bitcoin.</p>
+            <div class="card__actions">
+              <a class="card__button card__button--primary" href="#cap-1">Ver capítulo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card__badge card__badge--alerta">VULNERABLE A SHOR</span>
+            <h3 class="card__title">Curvas elípticas (ECDSA)</h3>
+            <p class="card__description">Autorizan transacciones mediante firmas digitales sin revelar tu clave privada.</p>
+            <div class="card__actions">
+              <a class="card__button card__button--primary" href="#cap-3">Ver capítulo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card__badge">EN DESARROLLO</span>
+            <h3 class="card__title">Criptografía Poscuántica</h3>
+            <p class="card__description">Nuevos esquemas como SHRINCS para blindar la red frente a futuros ordenadores cuánticos.</p>
+            <div class="card__actions">
+              <a class="card__button card__button--primary" href="#cap-6">Ver capítulo</a>
+              <button class="card__button card__button--disabled" disabled>Migración pendiente</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- ===================== Índice de capítulos ===================== -->
+        <h2 class="hoja__subtitulo">Capítulos</h2>
+        <nav class="fichas" aria-label="Capítulos">
+          <a class="ficha" href="#cap-1"><b class="ficha__etiqueta">Capítulo 1</b><span class="ficha__titulo">Hash: la huella digital</span></a>
+          <a class="ficha" href="#cap-2"><b class="ficha__etiqueta">Capítulo 2</b><span class="ficha__titulo">Clave privada y pública</span></a>
+          <a class="ficha" href="#cap-3"><b class="ficha__etiqueta">Capítulo 3</b><span class="ficha__titulo">Firma digital</span></a>
+          <a class="ficha" href="#cap-4"><b class="ficha__etiqueta">Capítulo 4</b><span class="ficha__titulo">El mapa de la seguridad</span></a>
+          <a class="ficha" href="#cap-5"><b class="ficha__etiqueta">Capítulo 5</b><span class="ficha__titulo">La amenaza cuántica</span></a>
+          <a class="ficha" href="#cap-6"><b class="ficha__etiqueta">Capítulo 6</b><span class="ficha__titulo">La carrera poscuántica</span></a>
+          <a class="ficha" href="#cap-7"><b class="ficha__etiqueta">Capítulo 7</b><span class="ficha__titulo">Cosechar ahora, descifrar después</span></a>
+        </nav>
+
+        <!-- ===================== Capítulos ===================== -->
+        <section class="capitulo" id="cap-1">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">1</span>Hash: la huella digital</h2>
+          <ul class="capitulo__lista">
+            <li class="capitulo__item">Una función hash como <strong>SHA-256</strong> recibe datos de cualquier tamaño y devuelve un valor fijo de 32 bytes (64 caracteres hexadecimales).</li>
+            <li class="capitulo__item">Con la misma entrada, siempre produce la misma salida.</li>
+            <li class="capitulo__item">La minería de Bitcoin se apoya en SHA-256.</li>
           </ul>
-          <p class="chapter__note chapter__note--gold">
-            <strong>Para qué sirve:</strong> vincula los bloques entre sí y permite detectar cualquier alteración del historial.
+          <p class="nota-pegada">
+            <b class="nota-pegada__titulo">Para qué sirve:</b> vincula los bloques entre sí y permite detectar cualquier alteración del historial.
           </p>
         </section>
 
-        <section class="chapter">
-          <h2 class="chapter__title">Capítulo 2 — Clave privada y clave pública</h2>
-          <p class="chapter__text">
+        <section class="capitulo" id="cap-2">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">2</span>Clave privada y clave pública</h2>
+          <p class="capitulo__texto">
             La criptografía asimétrica vincula la clave privada, que solo conoces tú, con la clave pública, que ve la red. Los usuarios usan sus claves privadas para autorizar transacciones.
           </p>
-          <p class="chapter__note chapter__note--gold">
-            <strong>Regla de oro:</strong> quien controla la clave privada controla los fondos.
+          <p class="nota-pegada nota-pegada--dorada">
+            <b class="nota-pegada__titulo">Regla de oro:</b> quien controla la clave privada controla los fondos.
           </p>
         </section>
 
-        <section class="chapter">
-          <h2 class="chapter__title">Capítulo 3 — Firma digital</h2>
-          <p class="chapter__text">
+        <section class="capitulo" id="cap-3">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">3</span>Firma digital</h2>
+          <p class="capitulo__texto">
             La firma demuestra que el titular de la clave privada autorizó una operación, sin revelar la clave. Bitcoin firma sus transacciones con la curva elíptica <code>secp256k1</code>. El proceso, en términos generales, es firmar el hash del mensaje con la clave privada.
           </p>
         </section>
 
-        <section class="chapter">
-          <h2 class="chapter__title">Capítulo 4 — El mapa de la seguridad</h2>
-          <div class="security-table__wrapper">
-            <table class="security-table">
-              <thead class="security-table__head">
-                <tr class="security-table__row">
-                  <th class="security-table__cell security-table__cell--header">Pieza</th>
-                  <th class="security-table__cell security-table__cell--header">Función</th>
-                  <th class="security-table__cell security-table__cell--header">Frente a un ordenador cuántico</th>
+        <section class="capitulo" id="cap-4">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">4</span>El mapa de la seguridad</h2>
+          <div class="tabla__contenedor">
+            <table class="tabla">
+              <thead class="tabla__encabezado">
+                <tr class="tabla__fila">
+                  <th class="tabla__celda tabla__celda--titulo">Pieza</th>
+                  <th class="tabla__celda tabla__celda--titulo">Función</th>
+                  <th class="tabla__celda tabla__celda--titulo">Frente a un ordenador cuántico</th>
                 </tr>
               </thead>
-              <tbody class="security-table__body">
-                <tr class="security-table__row">
-                  <td class="security-table__cell"><strong>Hash (SHA-256)</strong></td>
-                  <td class="security-table__cell">Integridad y minería</td>
-                  <td class="security-table__cell">
-                    <span class="badge badge--resistant">Resiste mejor</span>
-                  </td>
+              <tbody>
+                <tr class="tabla__fila">
+                  <td class="tabla__celda"><strong>Hash (SHA-256)</strong></td>
+                  <td class="tabla__celda">Integridad y minería</td>
+                  <td class="tabla__celda"><span class="badge badge--resistente">Resiste mejor</span></td>
                 </tr>
-                <tr class="security-table__row">
-                  <td class="security-table__cell"><strong>Curvas elípticas (ECDSA)</strong></td>
-                  <td class="security-table__cell">Firmas de transacciones</td>
-                  <td class="security-table__cell">
-                    <span class="badge badge--vulnerable">Vulnerable al algoritmo de Shor</span>
-                  </td>
+                <tr class="tabla__fila">
+                  <td class="tabla__celda"><strong>Curvas elípticas (ECDSA)</strong></td>
+                  <td class="tabla__celda">Firmas de transacciones</td>
+                  <td class="tabla__celda"><span class="badge badge--vulnerable">Vulnerable al algoritmo de Shor</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="chapter__text">
+          <p class="capitulo__texto">
             Los dos algoritmos cuánticos se confunden a menudo. <strong>Shor</strong> rompe las firmas de curva elíptica que autorizan gastos. <strong>Grover</strong> solo da una aceleración cuadrática, que no amenaza de forma significativa a la minería.
           </p>
         </section>
 
-        <section class="chapter">
-          <h2 class="chapter__title">Capítulo 5 — La amenaza cuántica</h2>
-          <p class="chapter__text">
+        <section class="capitulo" id="cap-5">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">5</span>La amenaza cuántica</h2>
+          <p class="capitulo__texto">
             <strong>Lo que ocurre:</strong> un ordenador cuántico lo bastante potente podría falsificar firmas y gastar monedas que no son suyas. <strong>Hoy no existe:</strong> ninguna computadora cuántica actual puede romper esta criptografía.
           </p>
-          <p class="chapter__text">
+          <p class="capitulo__texto">
             <strong>Plazos:</strong> una estimación de Clear Street habla de 10 a 15 años. La migración completa a criptografía poscuántica se estima en cinco a siete años.
           </p>
-          <p class="chapter__text">
+          <p class="capitulo__texto">
             <strong>Cifras recientes:</strong> una máquina tolerante a fallos tardaría unos 292 segundos en descifrar una clave privada, según un artículo que insiste en que ese hardware aún no existe. Otros investigadores mencionan casi cinco minutos.
           </p>
         </section>
 
-        <section class="chapter">
-          <h2 class="chapter__title">Capítulo 6 — La carrera poscuántica</h2>
-          <ul class="chapter__list">
-            <li class="chapter__item">Ninguna de las veinte principales criptomonedas es plenamente poscuántica.</li>
-            <li class="chapter__item">Entre las propuestas están nuevos esquemas de firma, su integración en Bitcoin Script y un nuevo tipo de salida de transacción.</li>
-            <li class="chapter__item">Una opción citada son las firmas <strong>SHRINCS</strong>, basadas en hashes.</li>
-            <li class="chapter__item">El obstáculo es la gobernanza: migrar Bitcoin exige un consenso amplio de la red, sin jerarquía que coordine.</li>
+        <section class="capitulo" id="cap-6">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">6</span>La carrera poscuántica</h2>
+          <ul class="capitulo__lista">
+            <li class="capitulo__item">Ninguna de las veinte principales criptomonedas es plenamente poscuántica.</li>
+            <li class="capitulo__item">Entre las propuestas están nuevos esquemas de firma, su integración en Bitcoin Script y un nuevo tipo de salida de transacción.</li>
+            <li class="capitulo__item">Una opción citada son las firmas <strong>SHRINCS</strong>, basadas en hashes.</li>
+            <li class="capitulo__item">El obstáculo es la gobernanza: migrar Bitcoin exige un consenso amplio de la red, sin jerarquía que coordine.</li>
           </ul>
         </section>
 
-        <section class="chapter">
-          <h2 class="chapter__title">Capítulo 7 — «Cosechar ahora, descifrar después»</h2>
-          <p class="chapter__text">
+        <section class="capitulo" id="cap-7">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">7</span>«Cosechar ahora, descifrar después»</h2>
+          <p class="capitulo__texto">
             Es un ataque en el que se almacenan datos hoy para descifrarlos cuando exista el hardware necesario. Para las criptomonedas, preocupa sobre todo que ciertas claves públicas ya expuestas puedan ser objetivo futuro.
           </p>
         </section>
 
-        <footer class="conclusion">
-          <h2 class="conclusion__title">🏁 Conclusión</h2>
-          <p class="conclusion__text">
-            La criptografía es el notario invisible de la criptoeconomía: no pide confianza, pide matemáticas. Su punto débil futuro no está en el hash, sino en las firmas. Por ahora el riesgo es teórico, aunque el sector ya trabaja en la transición.
-          </p>
-          <p class="conclusion__rule">
-            Como regla práctica: protege tu clave privada como si fuera la llave de una caja fuerte sin cerrajero.
-          </p>
-        </footer>
+        <!-- ===================== Conclusión ===================== -->
+        <h2 class="hoja__subtitulo">🏁 Conclusión</h2>
+        <p class="hoja__texto">
+          La criptografía es el notario invisible de la criptoeconomía: no pide confianza, pide matemáticas. Su punto débil futuro no está en el hash, sino en las firmas. Por ahora el riesgo es teórico, aunque el sector ya trabaja en la transición.
+        </p>
+        <p class="nota-pegada nota-pegada--dorada">
+          <b class="nota-pegada__titulo">Regla práctica:</b> protege tu clave privada como si fuera la llave de una caja fuerte sin cerrajero.
+        </p>
 
+        <div class="botones">
+          <a class="boton" href="#inicio">
+            <svg class="boton__icono" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M3 14 L9 8 L15 14 M3 9 L9 3 L15 9"></path>
+            </svg>
+            Volver al inicio
+          </a>
+        </div>
       </article>
+    </div>
+
+    <!-- Correa de cuero con hebilla dorada -->
+    <div class="correa" aria-hidden="true">
+      <i class="correa__puntada"></i>
+      <i class="correa__remache"></i>
+      <i class="correa__hebilla"></i>
+      <i class="correa__lengueta"></i>
+      <i class="correa__pasador"></i>
     </div>
   </main>
 

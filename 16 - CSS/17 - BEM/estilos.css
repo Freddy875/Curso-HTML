@@ -1,265 +1,675 @@
-/* =========================================
-   VARIABLES & BASE
-   ========================================= */
+/* ==========================================================
+   Cuaderno de campo — Criptografía (Metodología BEM)
+   ========================================================== */
 :root {
-  --desk-bg: #241912;
-  --paper-edge: #bfa273;
-  --paper-sepia-light: #f3e6cb;
-  --paper-sepia-mid: #e6d2aa;
-  --paper-sepia-dark: #c9ae7e;
-  --gold-stitch: #c59b38;
-  --gold-stitch-dark: #8c681c;
-  --ink-primary: #2e2016;
-  --ink-secondary: #5a4330;
-  --wax-red: #7a231d;
-  --moss-green: #2f5233;
+  --escritorio: #140d07;
+  --cuero-oscuro: #33200f;
+  --cuero: #5c3a1e;
+  --cuero-claro: #74492a;
+  --hoja: #ead6a6;
+  --hoja-media: #dcbf86;
+  --borde-quemado: #b48a4e;
+  --fibra: #f2e4c0;
+  --tinta: #1b1712;
+  --tinta-suave: #3a2e20;
+  --dorado: #c9a24a;
+  --dorado-claro: #e8c873;
+  --dorado-oscuro: #8a6a22;
+  --verde-musgo: #2f5233;
+  --rojo-lacre: #7a1f14;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 * {
   box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--escritorio);
+}
+
+.escritorio {
   margin: 0;
-  padding: 0;
-}
-
-/* =========================================
-   BLOQUE: DESK (FONDO DE ESCRITORIO)
-   ========================================= */
-.desk {
-  background-color: var(--desk-bg);
-  background-image: radial-gradient(circle at top, #3b281c 0%, #1a110c 100%);
-  color: var(--ink-primary);
-  font-family: 'Crimson Pro', Georgia, serif;
-  line-height: 1.65;
-  padding: 2.5rem 1rem;
   min-height: 100vh;
+  background: radial-gradient(ellipse at 45% 30%, #2a1c11 0%, var(--escritorio) 70%) fixed;
+  color: var(--tinta);
+  font: 19px/1.5 'Patrick Hand', 'Segoe Print', cursive;
+  overflow-x: clip;
 }
 
-/* =========================================
-   BLOQUE: NOTEBOOK (CUADERNO ANTIGUO)
-   ========================================= */
-.notebook {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 14px;
-  background: linear-gradient(145deg, #d8be92, var(--paper-edge) 50%, #9e7f52);
-  border-radius: 6px;
-  border: 2px solid #6b5233;
+:focus-visible {
+  outline: 2px dashed var(--tinta);
+  outline-offset: 3px;
+}
+
+/* ---------- Bloque: CUADERNO ---------- */
+.cuaderno {
+  position: relative;
+  max-width: 1120px;
+  margin: 48px auto;
+  padding: 46px;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 30% 20%, #6b4224 0%, #4e2f17 45%, var(--cuero-oscuro) 100%);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(0, 0, 0, 0.55);
+}
+
+.cuaderno__textura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.cuaderno__textura--cuero {
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+.cuaderno__textura--arrugas {
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+}
+
+.cuaderno__costura {
+  position: absolute;
+  inset: 16px;
+  border: 3px dashed var(--dorado);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+/* ---------- Bloque: CORREA ---------- */
+.correa {
+  position: fixed;
+  right: calc(max((100vw - 1120px) / 2, 0px) - 30px);
+  top: 50%;
+  width: 120px;
+  height: 46px;
+  margin-top: -23px;
+  border-radius: 10px 0 0 10px;
+  background: linear-gradient(180deg, var(--cuero-claro) 0%, #563419 55%, #3b2210 100%);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6);
+  z-index: 20;
+}
+
+.correa__puntada,
+.correa__remache,
+.correa__hebilla,
+.correa__lengueta,
+.correa__pasador {
+  position: absolute;
+  display: block;
+}
+
+.correa__puntada {
+  left: 10px;
+  right: 0;
+  top: 6px;
+  bottom: 6px;
+  border: 2px dashed var(--dorado);
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.correa__remache {
+  left: 6px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1e120a;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.correa__hebilla {
+  left: 30px;
+  top: -12px;
+  width: 44px;
+  height: 70px;
+  border: 6px solid var(--dorado);
+  border-radius: 12px;
   box-shadow:
-    0 24px 55px rgba(0, 0, 0, 0.7),
-    inset 0 0 20px rgba(74, 48, 22, 0.55);
+    inset 0 0 0 2px var(--dorado-oscuro),
+    0 0 0 1px #7a5a1a,
+    0 4px 8px rgba(0, 0, 0, 0.6),
+    inset 0 2px 0 3px rgba(255, 236, 170, 0.35);
 }
 
-.notebook__stitching {
-  border: 2px dashed var(--gold-stitch);
-  outline: 1px solid rgba(140, 104, 28, 0.6);
-  outline-offset: 4px;
-  border-radius: 3px;
-  padding: 10px;
-  background-color: rgba(197, 155, 56, 0.08);
+.correa__lengueta {
+  left: 16px;
+  top: 19px;
+  width: 52px;
+  height: 8px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f3d886 0%, var(--dorado) 50%, var(--dorado-oscuro) 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
 }
 
-.notebook__page {
-  background-color: var(--paper-sepia-light);
-  background-image:
-    radial-gradient(ellipse at center, transparent 58%, rgba(122, 86, 40, 0.28) 100%),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 31px,
-      rgba(138, 104, 62, 0.1) 32px
-    );
-  padding: 3rem 3.2rem;
-  border: 1px solid var(--paper-sepia-dark);
-  box-shadow: inset 0 0 45px rgba(102, 68, 28, 0.35);
+.correa__pasador {
+  left: 96px;
+  top: -5px;
+  width: 16px;
+  height: 56px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #3b2210, #5e3a1d 50%, #3b2210);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.55);
 }
 
-.notebook__header {
-  text-align: center;
-  border-bottom: 2px double var(--gold-stitch-dark);
-  padding-bottom: 1.8rem;
-  margin-bottom: 2rem;
+/* ---------- Bloques: MARCO y HOJA ---------- */
+.marco {
+  position: relative;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
 }
 
-.notebook__kicker {
-  font-family: 'Special Elite', monospace;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-secondary);
-  margin-bottom: 0.75rem;
+.marco__fibra {
+  position: absolute;
+  inset: 0;
+  background: var(--fibra);
+  clip-path: polygon(
+    100% 0, 0 0, 0 100%,
+    calc(100% - 156px) 100%, calc(100% - 144px) calc(100% - 5px),
+    calc(100% - 132px) 100%, calc(100% - 118px) calc(100% - 13px),
+    calc(100% - 104px) calc(100% - 8px), calc(100% - 92px) calc(100% - 25px),
+    calc(100% - 76px) calc(100% - 21px), calc(100% - 66px) calc(100% - 39px),
+    calc(100% - 50px) calc(100% - 36px), calc(100% - 42px) calc(100% - 55px),
+    calc(100% - 26px) calc(100% - 52px), calc(100% - 18px) calc(100% - 73px),
+    100% calc(100% - 79px)
+  );
 }
 
-.notebook__title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  color: var(--ink-primary);
+.hoja {
+  position: relative;
+  overflow: hidden;
+  padding: 52px 96px 130px 64px;
+  background: radial-gradient(ellipse at 50% 35%, var(--hoja) 0%, var(--hoja-media) 70%, var(--borde-quemado) 100%);
+  box-shadow: inset 0 0 80px rgba(90, 50, 15, 0.5);
+  text-shadow: 0 0 0.6px rgba(27, 23, 18, 0.6);
+  clip-path: polygon(
+    100% 0, 0 0, 0 100%,
+    calc(100% - 150px) 100%, calc(100% - 138px) calc(100% - 8px),
+    calc(100% - 126px) calc(100% - 3px), calc(100% - 112px) calc(100% - 16px),
+    calc(100% - 98px) calc(100% - 11px), calc(100% - 86px) calc(100% - 28px),
+    calc(100% - 70px) calc(100% - 24px), calc(100% - 60px) calc(100% - 42px),
+    calc(100% - 44px) calc(100% - 39px), calc(100% - 36px) calc(100% - 58px),
+    calc(100% - 20px) calc(100% - 55px), calc(100% - 12px) calc(100% - 76px),
+    100% calc(100% - 82px)
+  );
+}
+
+.hoja > * {
+  position: relative;
+}
+
+.hoja__textura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hoja__textura--arrugas {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+.hoja__textura--grano {
+  mix-blend-mode: multiply;
+  opacity: 0.25;
+}
+
+.hoja__cafe {
+  position: absolute;
+  right: -40px;
+  top: -44px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 6px solid rgba(110, 62, 20, 0.2);
+  box-shadow: inset 0 0 14px rgba(110, 62, 20, 0.14);
+  pointer-events: none;
+}
+
+/* ---------- Tipografía de la hoja ---------- */
+.hoja__etiqueta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 17px;
+  color: var(--tinta-suave);
+}
+
+.hoja__titulo,
+.hoja__subtitulo {
+  font-family: Kalam, 'Segoe Print', cursive;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.hoja__titulo {
+  margin: 10px 0 0;
+  font-size: clamp(26px, 3.6vw, 40px);
   line-height: 1.25;
-  margin-bottom: 1rem;
 }
 
-.notebook__lead {
-  font-size: 1.15rem;
-  font-style: italic;
-  color: var(--ink-secondary);
-  max-width: 700px;
-  margin: 0 auto;
+.hoja__subtitulo {
+  margin: 34px 0 6px;
+  font-size: clamp(20px, 2.4vw, 25px);
+  line-height: 1.3;
 }
 
-.notebook__figure {
-  margin: 0 auto 2.4rem;
-  padding: 10px;
-  background-color: #f7ecd6;
-  border: 1px solid var(--paper-sepia-dark);
-  box-shadow: 0 6px 16px rgba(46, 32, 22, 0.28);
-  transform: rotate(-0.4deg);
+.hoja__subrayado {
+  display: block;
+  width: min(380px, 80%);
+  height: 16px;
+  margin-top: -4px;
 }
 
-.notebook__image {
+.hoja__texto {
+  margin: 8px 0 0;
+  max-width: 42em;
+}
+
+/* ---------- Bloques: PORTADA y FOTO ---------- */
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.foto {
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 14px;
+  background: #f3ead2;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  transform: rotate(-2.5deg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.foto__img {
   display: block;
   width: 100%;
-  height: auto;
-  filter: sepia(25%) contrast(1.04);
-  border: 1px solid #8a6d43;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  filter: sepia(0.55) contrast(1.05);
+  transition: filter 0.6s ease;
 }
 
-.notebook__caption {
-  font-family: 'Special Elite', monospace;
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
+.foto::before,
+.foto::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 86px;
+  height: 24px;
+  background: rgba(236, 224, 190, 0.82);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.4s ease;
+}
+
+.foto::before { left: 22px; transform: rotate(-7deg); }
+.foto::after { right: 22px; transform: rotate(6deg); }
+
+.foto__caption {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--tinta-suave);
   text-align: center;
-  margin-top: 0.65rem;
 }
 
-/* =========================================
-   BLOQUE: CHAPTER (CAPÍTULOS)
-   ========================================= */
-.chapter {
-  margin-bottom: 2.2rem;
-  padding-bottom: 1.6rem;
-  border-bottom: 1px solid rgba(140, 104, 28, 0.3);
+.foto:hover {
+  transform: rotate(0) scale(1.04);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
 }
 
-.chapter__title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.35rem;
-  color: var(--ink-primary);
-  margin-bottom: 0.8rem;
-  letter-spacing: 0.02em;
+.foto:hover .foto__img { filter: none; }
+.foto:hover::before { transform: rotate(-16deg) translateY(-6px); }
+.foto:hover::after { transform: rotate(15deg) translateY(-6px); }
+
+/* ---------- Bloques: CARDS y CARD (BEM) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 16px;
 }
 
-.chapter__text {
-  font-size: 1.08rem;
-  margin-bottom: 0.85rem;
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: #f4e6c2;
+  border: 2px solid var(--tinta);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.chapter__list {
-  margin: 0 0 1rem 1.4rem;
-  font-size: 1.08rem;
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px rgba(90, 50, 15, 0.3);
 }
 
-.chapter__item {
-  margin-bottom: 0.45rem;
+.card__badge {
+  align-self: flex-start;
+  padding: 2px 10px;
+  margin-bottom: 10px;
+  background: var(--dorado-oscuro);
+  color: #fffaf0;
+  font-size: 13px;
+  border-radius: 4px;
 }
 
-.chapter__note {
-  padding: 0.85rem 1.1rem;
-  margin-top: 0.9rem;
-  font-size: 1.02rem;
-  border-left: 4px solid var(--ink-secondary);
-  background-color: rgba(197, 155, 56, 0.12);
+.card__badge--resistente {
+  background: var(--verde-musgo);
 }
 
-.chapter__note--gold {
-  border-left-color: var(--gold-stitch-dark);
-  background-color: rgba(197, 155, 56, 0.18);
+.card__badge--alerta {
+  background: var(--rojo-lacre);
 }
 
-/* =========================================
-   BLOQUE: SECURITY-TABLE (TABLA CAP. 4)
-   ========================================= */
-.security-table__wrapper {
+.card__title {
+  margin: 0 0 8px;
+  font-family: Kalam, 'Segoe Print', cursive;
+  font-size: 22px;
+  color: var(--tinta);
+}
+
+.card__description {
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: var(--tinta-suave);
+  flex-grow: 1;
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card__button {
+  padding: 6px 14px;
+  font: 16px/1.2 'Patrick Hand', cursive;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.card__button--primary {
+  background: var(--tinta);
+  color: var(--hoja);
+}
+
+.card__button--primary:hover {
+  background: var(--cuero);
+  border-color: var(--cuero);
+}
+
+.card__button--disabled {
+  background: transparent;
+  color: var(--tinta-suave);
+  border-style: dashed;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ---------- Bloques: FICHAS y FICHA ---------- */
+.fichas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.ficha {
+  position: relative;
+  display: block;
+  padding: 14px 16px 16px;
+  background: #f1e3bc;
+  color: var(--tinta);
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  transform: rotate(-1deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.ficha:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.ficha__etiqueta {
+  display: block;
+  font-family: Kalam, cursive;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--tinta-suave);
+}
+
+.ficha__titulo {
+  display: block;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.ficha::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e8c873, #8a6a22);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.ficha:hover,
+.ficha:focus-visible {
+  transform: translateY(-8px) rotate(0);
+  background: #f7edd0;
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Bloque: CAPITULO ---------- */
+.capitulo {
+  scroll-margin-top: 20px;
+  margin: 22px -18px 0;
+  padding: 6px 18px 16px;
+  border: 2px dashed transparent;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.capitulo:hover {
+  background: rgba(255, 248, 225, 0.5);
+  border-color: rgba(27, 23, 18, 0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 18px rgba(90, 50, 15, 0.25);
+}
+
+.capitulo__titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 6px;
+  font-family: Kalam, 'Segoe Print', cursive;
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 25px);
+  line-height: 1.3;
+}
+
+.capitulo__num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--tinta);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  font-size: 20px;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.capitulo:hover .capitulo__num {
+  background: var(--tinta);
+  color: var(--hoja);
+  transform: rotate(-8deg);
+}
+
+.capitulo__texto {
+  margin: 8px 0 0;
+  max-width: 42em;
+}
+
+.capitulo__lista {
+  margin: 8px 0 0;
+  padding-left: 24px;
+  max-width: 42em;
+}
+
+.capitulo__item {
+  margin-bottom: 4px;
+}
+
+/* ---------- Bloque: NOTA-PEGADA ---------- */
+.nota-pegada {
+  max-width: 34em;
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  background: #f4e6a8;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  transform: rotate(-1.2deg);
+  transform-origin: top left;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.nota-pegada--dorada {
+  background: #f3df91;
+  border-left: 4px solid var(--dorado-oscuro);
+}
+
+.nota-pegada__titulo {
+  font-family: Kalam, cursive;
+}
+
+.nota-pegada:hover {
+  transform: rotate(1.5deg) translate(4px, -4px);
+  box-shadow: 8px 10px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Bloques: TABLA y BADGE ---------- */
+.tabla__contenedor {
   overflow-x: auto;
-  margin: 1rem 0 1.2rem;
+  margin: 14px 0;
 }
 
-.security-table {
+.tabla {
   width: 100%;
   border-collapse: collapse;
-  background-color: rgba(247, 236, 214, 0.65);
-  border: 1px solid var(--gold-stitch-dark);
+  background: rgba(247, 237, 208, 0.6);
+  border: 2px solid var(--tinta);
 }
 
-.security-table__cell {
-  padding: 0.75rem 0.9rem;
+.tabla__celda {
+  padding: 10px 12px;
   text-align: left;
-  border-bottom: 1px solid rgba(140, 104, 28, 0.35);
-  font-size: 1rem;
+  border-bottom: 1px dashed rgba(27, 23, 18, 0.4);
 }
 
-.security-table__cell--header {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 0.92rem;
-  background-color: rgba(140, 104, 28, 0.18);
-  color: var(--ink-primary);
+.tabla__celda--titulo {
+  font-family: Kalam, cursive;
+  background: rgba(201, 162, 74, 0.25);
+  border-bottom: 2px solid var(--tinta);
 }
 
-/* =========================================
-   BLOQUE: BADGE (ETIQUETAS DE ESTADO)
-   ========================================= */
 .badge {
   display: inline-block;
-  font-family: 'Special Elite', monospace;
-  font-size: 0.8rem;
-  padding: 0.25rem 0.55rem;
-  border-radius: 3px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 16px;
   color: #fffaf0;
 }
 
-.badge--resistant {
-  background-color: var(--moss-green);
+.badge--resistente {
+  background: var(--verde-musgo);
 }
 
 .badge--vulnerable {
-  background-color: var(--wax-red);
+  background: var(--rojo-lacre);
 }
 
-/* =========================================
-   BLOQUE: CONCLUSION (CIERRE DE ARCHIVO)
-   ========================================= */
-.conclusion {
-  margin-top: 2rem;
-  padding: 1.6rem;
-  background-color: rgba(122, 35, 29, 0.06);
-  border: 1px solid var(--gold-stitch-dark);
-  outline: 1px dashed var(--gold-stitch);
-  outline-offset: -6px;
+/* ---------- Bloques: BOTONES y BOTON ---------- */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
 }
 
-.conclusion__title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.3rem;
-  color: var(--wax-red);
-  margin-bottom: 0.7rem;
+.boton {
+  min-height: 48px;
+  padding: 6px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 2px solid var(--tinta);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  font: 20px/1.2 'Patrick Hand', cursive;
+  color: var(--tinta);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
-.conclusion__text {
-  font-size: 1.08rem;
-  margin-bottom: 0.9rem;
+.boton__icono {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.conclusion__rule {
-  font-family: 'Special Elite', monospace;
-  font-size: 0.95rem;
-  color: var(--ink-primary);
-  border-top: 1px dashed rgba(122, 35, 29, 0.35);
-  padding-top: 0.75rem;
+.boton:hover {
+  background: var(--tinta);
+  color: var(--hoja);
 }
 
-/* =========================================
-   RESPONSIVE
-   ========================================= */
-@media (max-width: 640px) {
-  .notebook__page {
-    padding: 1.6rem 1.25rem;
-  }
+/* ---------- Pantallas chicas ---------- */
+@media (max-width: 760px) {
+  .escritorio { font-size: 18px; }
+  .cuaderno { margin: 12px 6px; padding: 12px; }
+  .cuaderno__costura { inset: 8px; }
+  .hoja { padding: 30px 50px 120px 16px; }
+  .correa { right: -10px; width: 66px; height: 36px; margin-top: -18px; }
+  .correa__puntada { top: 5px; bottom: 5px; }
+  .correa__hebilla { left: 14px; top: -8px; width: 32px; height: 52px; border-width: 5px; }
+  .correa__lengueta { left: 6px; top: 14px; width: 38px; height: 8px; }
+  .correa__remache, .correa__pasador { display: none; }
+  .portada { grid-template-columns: minmax(0, 1fr); }
+  .capitulo { margin: 18px -8px 0; padding: 6px 8px 14px; }
 }
