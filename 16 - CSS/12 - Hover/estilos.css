@@ -1,0 +1,136 @@
+/* ==========================================================
+   Cuaderno de campo — Gala y Dalí (estilos con :hover)
+   Colores y letras del sistema de diseño "Cuaderno de campo"
+   ========================================================== */
+:root{
+  --escritorio:#140d07;--cuero-oscuro:#33200f;--cuero:#5c3a1e;--cuero-claro:#74492a;
+  --hoja:#ead6a6;--hoja-media:#dcbf86;--borde-quemado:#b48a4e;--fibra:#f2e4c0;
+  --tinta:#1b1712;--tinta-suave:#3a2e20;--dorado:#c9a24a;--dorado-claro:#e8c873;--dorado-oscuro:#8a6a22;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--escritorio)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 45% 30%,#2a1c11 0%,var(--escritorio) 70%) fixed;color:var(--tinta);font:19px/1.5 'Patrick Hand','Segoe Print',cursive;overflow-x:clip}
+a{color:var(--tinta)}
+a:hover{color:#5c3a1e}
+:focus-visible{outline:2px dashed var(--tinta);outline-offset:3px}
+
+/* ---------- Tapa de cuero con costura dorada ---------- */
+.cuaderno{position:relative;max-width:1120px;margin:48px auto;padding:46px;border-radius:22px;background:radial-gradient(ellipse at 30% 20%,#6b4224 0%,#4e2f17 45%,var(--cuero-oscuro) 100%);box-shadow:0 24px 50px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.55)}
+.cuaderno>.textura{position:absolute;inset:0;width:100%;height:100%;border-radius:22px;pointer-events:none}
+.costura{position:absolute;inset:16px;border:3px dashed var(--dorado);border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.6),inset 0 1px 0 rgba(0,0,0,.6);pointer-events:none}
+
+/* ---------- Correa con hebilla dorada (mitad del borde derecho) ---------- */
+.correa{position:fixed;right:calc(max((100vw - 1120px) / 2, 0px) - 30px);top:50%;width:120px;height:46px;margin-top:-23px;border-radius:10px 0 0 10px;background:linear-gradient(180deg,var(--cuero-claro) 0%,#563419 55%,#3b2210 100%);box-shadow:0 8px 14px rgba(0,0,0,.6);z-index:20}
+.correa i{position:absolute;display:block}
+.correa .puntada{left:10px;right:0;top:6px;bottom:6px;border:2px dashed var(--dorado);border-right:0;border-radius:6px 0 0 6px}
+.correa .remache{left:6px;top:18px;width:10px;height:10px;border-radius:50%;background:#1e120a;box-shadow:inset 0 1px 2px rgba(0,0,0,.9)}
+.correa .hebilla{left:30px;top:-12px;width:44px;height:70px;border:6px solid var(--dorado);border-radius:12px;box-shadow:inset 0 0 0 2px var(--dorado-oscuro),0 0 0 1px #7a5a1a,0 4px 8px rgba(0,0,0,.6),inset 0 2px 0 3px rgba(255,236,170,.35)}
+.correa .lengueta{left:16px;top:19px;width:52px;height:8px;border-radius:5px;background:linear-gradient(180deg,#f3d886 0%,var(--dorado) 50%,var(--dorado-oscuro) 100%);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.correa .pasador{left:96px;top:-5px;width:16px;height:56px;border-radius:4px;background:linear-gradient(90deg,#3b2210,#5e3a1d 50%,#3b2210);box-shadow:0 3px 6px rgba(0,0,0,.55)}
+
+/* ---------- Hoja sepia con esquina inferior izquierda arrancada ---------- */
+.marco{position:relative;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.fibra{position:absolute;inset:0;background:var(--fibra);clip-path:polygon(100% 0,0 0,0 100%,calc(100% - 156px) 100%,calc(100% - 144px) calc(100% - 5px),calc(100% - 132px) 100%,calc(100% - 118px) calc(100% - 13px),calc(100% - 104px) calc(100% - 8px),calc(100% - 92px) calc(100% - 25px),calc(100% - 76px) calc(100% - 21px),calc(100% - 66px) calc(100% - 39px),calc(100% - 50px) calc(100% - 36px),calc(100% - 42px) calc(100% - 55px),calc(100% - 26px) calc(100% - 52px),calc(100% - 18px) calc(100% - 73px),100% calc(100% - 79px))}
+.hoja{position:relative;overflow:hidden;padding:52px 96px 130px 64px;background:radial-gradient(ellipse at 50% 35%,var(--hoja) 0%,var(--hoja-media) 70%,var(--borde-quemado) 100%);box-shadow:inset 0 0 80px rgba(90,50,15,.5);text-shadow:0 0 .6px rgba(27,23,18,.6);clip-path:polygon(100% 0,0 0,0 100%,calc(100% - 150px) 100%,calc(100% - 138px) calc(100% - 8px),calc(100% - 126px) calc(100% - 3px),calc(100% - 112px) calc(100% - 16px),calc(100% - 98px) calc(100% - 11px),calc(100% - 86px) calc(100% - 28px),calc(100% - 70px) calc(100% - 24px),calc(100% - 60px) calc(100% - 42px),calc(100% - 44px) calc(100% - 39px),calc(100% - 36px) calc(100% - 58px),calc(100% - 20px) calc(100% - 55px),calc(100% - 12px) calc(100% - 76px),100% calc(100% - 82px))}
+.hoja>.textura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hoja>*{position:relative}
+.hoja>.textura{position:absolute}
+.cafe{position:absolute!important;right:-40px;top:-44px;width:150px;height:150px;border-radius:50%;border:6px solid rgba(110,62,20,.2);box-shadow:inset 0 0 14px rgba(110,62,20,.14);pointer-events:none}
+
+/* ---------- Letras a mano ---------- */
+.etiqueta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:17px;color:var(--tinta-suave)}
+h1,h2{font-family:Kalam,'Segoe Print',cursive;font-weight:700;color:var(--tinta)}
+h1{margin:10px 0 0;font-size:clamp(26px,3.6vw,40px);line-height:1.25}
+h2{margin:34px 0 6px;font-size:clamp(20px,2.4vw,25px);line-height:1.3}
+.subrayado{display:block;width:min(380px,80%);height:16px;margin-top:-4px}
+p{margin:8px 0 0;max-width:42em}
+.nota{font-size:17px;color:var(--tinta-suave)}
+sup{font-size:13px;line-height:0}
+sup a{text-decoration:none;color:var(--tinta-suave)}
+
+/* ==========================================================
+   PRÁCTICA :hover — cada bloque cambia al pasar el cursor
+   (transition hace que el cambio sea suave)
+   ========================================================== */
+
+/* ---------- 1. Foto pegada: se endereza, crece y la cinta se levanta ---------- */
+.portada{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin-top:18px}
+.foto{position:relative;margin:0;padding:10px 10px 14px;background:#f3ead2;box-shadow:0 6px 14px rgba(0,0,0,.4);transform:rotate(-2.5deg);transition:transform .4s ease,box-shadow .4s ease}
+.foto img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:sepia(.55) contrast(1.05);transition:filter .6s ease}
+.foto::before,.foto::after{content:"";position:absolute;top:-11px;width:86px;height:24px;background:rgba(236,224,190,.82);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .4s ease}
+.foto::before{left:22px;transform:rotate(-7deg)}
+.foto::after{right:22px;transform:rotate(6deg)}
+.foto figcaption{margin-top:10px;font-size:16px;color:var(--tinta-suave);text-align:center}
+.foto:hover{transform:rotate(0) scale(1.04);box-shadow:0 16px 30px rgba(0,0,0,.45)}
+.foto:hover img{filter:none}
+.foto:hover::before{transform:rotate(-16deg) translateY(-6px)}
+.foto:hover::after{transform:rotate(15deg) translateY(-6px)}
+
+/* ---------- 2. Reloj blando (homenaje a Dalí): se derrite con :hover ---------- */
+.reloj{display:inline-block;width:56px;height:56px;vertical-align:middle;margin-left:10px;transition:transform .8s ease}
+.reloj circle{transition:all .8s ease}
+h1:hover .reloj,.reloj:hover{transform:skewX(-18deg) scaleY(1.25) translateY(10px) rotate(8deg)}
+
+/* ---------- 3. Fichas del índice: se levantan como papel suelto ---------- */
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin-top:14px}
+.ficha{position:relative;display:block;padding:14px 16px 16px;background:#f1e3bc;color:var(--tinta);text-decoration:none;box-shadow:0 2px 4px rgba(0,0,0,.25);transform:rotate(-1deg);transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
+.ficha:nth-child(even){transform:rotate(1.2deg)}
+.ficha b{display:block;font-family:Kalam,cursive;font-weight:700;font-size:15px;color:var(--tinta-suave)}
+.ficha span{display:block;font-size:19px;line-height:1.3}
+.ficha::after{content:"";position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8c873,#8a6a22);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.ficha:hover,.ficha:focus-visible{transform:translateY(-8px) rotate(0);background:#f7edd0;box-shadow:0 14px 22px rgba(0,0,0,.35);color:var(--tinta)}
+
+/* ---------- 4. Títulos de capítulo: el número se rellena de tinta ---------- */
+.capitulo{scroll-margin-top:20px;margin:22px -18px 0;padding:6px 18px 16px;border:2px dashed transparent;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;transition:background .3s ease,border-color .3s ease,transform .3s ease,box-shadow .3s ease}
+.capitulo h2{margin-top:10px}
+/* El cuadro del capítulo se ilumina, se marca con tinta y se levanta */
+.capitulo:hover{background:rgba(255,248,225,.5);border-color:rgba(27,23,18,.6);transform:translateY(-4px);box-shadow:0 10px 18px rgba(90,50,15,.25)}
+.capitulo h2{display:flex;align-items:center;gap:12px}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid var(--tinta);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font-size:20px;transition:background .3s ease,color .3s ease,transform .3s ease}
+.capitulo:hover .num{background:var(--tinta);color:var(--hoja);transform:rotate(-8deg)}
+
+/* ---------- 5. Dato curioso: nota adhesiva que se despega ---------- */
+.nota-pegada{max-width:34em;margin:16px 0 0;padding:14px 18px;background:#f4e6a8;box-shadow:0 3px 6px rgba(0,0,0,.25);transform:rotate(-1.2deg);transform-origin:top left;transition:transform .35s ease,box-shadow .35s ease}
+.nota-pegada b{font-family:Kalam,cursive}
+.nota-pegada:hover{transform:rotate(1.5deg) translate(4px,-4px);box-shadow:8px 10px 14px rgba(0,0,0,.3)}
+
+/* ---------- 6. Enlaces: subrayado de tinta que se dibuja ---------- */
+.ref{font-size:15px;color:var(--tinta-suave);text-decoration:none;background:linear-gradient(var(--tinta),var(--tinta)) 0 100%/0 2px no-repeat;transition:background-size .3s ease,color .3s ease}
+.ref:hover{background-size:100% 2px;color:var(--tinta)}
+
+/* ---------- 7. Línea de tiempo: cada año se marca al pasar el cursor ---------- */
+.tiempo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border-top:2px solid var(--tinta)}
+.hito{position:relative;padding:26px 10px 8px;text-align:center;transition:transform .3s ease}
+.hito::before{content:"";position:absolute;left:50%;top:-9px;width:16px;height:16px;margin-left:-8px;border:2px solid var(--tinta);border-radius:50%;background:var(--hoja);transition:background .3s ease,transform .3s ease}
+.hito strong{display:block;font-family:Kalam,cursive;font-size:28px;line-height:1.1;transition:color .3s ease}
+.hito span{display:block;font-size:17px;line-height:1.3;color:var(--tinta-suave)}
+.hito:hover{transform:translateY(-4px)}
+.hito:hover::before{background:var(--tinta);transform:scale(1.4)}
+.hito:hover strong{color:#7a1f14}
+
+/* ---------- 8. Botón de tinta: se rellena ---------- */
+.botones{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.boton{min-height:48px;padding:6px 18px;display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid var(--tinta);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font:20px/1.2 'Patrick Hand',cursive;color:var(--tinta);text-decoration:none;cursor:pointer;transition:background .25s ease,color .25s ease}
+.boton svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.boton:hover{background:var(--tinta);color:var(--hoja)}
+
+.fuentes{margin:6px 0 0;padding-left:26px;font-size:16px;color:var(--tinta-suave);overflow-wrap:anywhere}
+.fuentes a{color:var(--tinta-suave)}
+
+/* ---------- Pantallas chicas ---------- */
+@media (max-width:760px){
+  body{font-size:18px}
+  .cuaderno{margin:12px 6px;padding:12px}
+  .costura{inset:8px}
+  .hoja{padding:30px 50px 120px 16px}
+  .correa{right:-10px;width:66px;height:36px;margin-top:-18px}
+  .correa .puntada{top:5px;bottom:5px}
+  .correa .hebilla{left:14px;top:-8px;width:32px;height:52px;border-width:5px}
+  .correa .lengueta{left:6px;top:14px;width:38px;height:8px}
+  .correa .remache,.correa .pasador{display:none}
+  .portada{grid-template-columns:minmax(0,1fr)}
+  .capitulo{margin:18px -8px 0;padding:6px 8px 14px}
+  .tiempo{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+}

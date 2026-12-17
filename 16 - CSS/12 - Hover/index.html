@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gala y Dalí: musa, mánager y misterio</title>
+<meta name="claude:search" content="Cuaderno de campo con una investigación en siete capítulos sobre la relación entre Salvador Dalí y Gala, de Cadaqués en 1929 al castillo de Púbol. Página de práctica de CSS :hover: la foto pegada se endereza, las fichas del índice se levantan, los números de capítulo se rellenan de tinta y un reloj blando se derrite. Hoja sepia arrancada sobre tapa de cuero con costura y hebilla doradas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main class="cuaderno">
+  <!-- Textura del cuero -->
+  <svg class="textura" aria-hidden="true" preserveAspectRatio="none" style="mix-blend-mode:multiply;opacity:.55">
+    <filter id="cuero"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"></feTurbulence><feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.07  0 0 0 0.9 0"></feColorMatrix></filter>
+    <rect width="100%" height="100%" filter="url(#cuero)"></rect>
+  </svg>
+  <svg class="textura" aria-hidden="true" preserveAspectRatio="none" style="mix-blend-mode:soft-light;opacity:.6">
+    <filter id="arrugascuero"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="3"></feTurbulence><feDiffuseLighting lighting-color="#ffffff" surfaceScale="3"><feDistantLight azimuth="45" elevation="55"></feDistantLight></feDiffuseLighting></filter>
+    <rect width="100%" height="100%" filter="url(#arrugascuero)"></rect>
+  </svg>
+  <div class="costura" aria-hidden="true"></div>
+
+  <div class="marco">
+    <div class="fibra" aria-hidden="true"></div>
+    <div class="hoja">
+      <!-- Arrugas y grano del papel -->
+      <svg class="textura" aria-hidden="true" preserveAspectRatio="none" style="mix-blend-mode:multiply;opacity:.5">
+        <filter id="arrugas"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="5" seed="11"></feTurbulence><feDiffuseLighting lighting-color="#fff6e0" surfaceScale="2.4"><feDistantLight azimuth="135" elevation="58"></feDistantLight></feDiffuseLighting></filter>
+        <rect width="100%" height="100%" filter="url(#arrugas)"></rect>
+      </svg>
+      <svg class="textura" aria-hidden="true" preserveAspectRatio="none" style="mix-blend-mode:multiply;opacity:.25">
+        <filter id="grano"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5"></feTurbulence><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.8 0"></feColorMatrix></filter>
+        <rect width="100%" height="100%" filter="url(#grano)"></rect>
+      </svg>
+      <div class="cafe" aria-hidden="true"></div>
+
+      <!-- ===================== Portada ===================== -->
+      <div class="etiqueta" id="inicio"><span>Hoja n.º 1 · Investigación</span><span>Cadaqués, 1929 – Púbol, 1982</span></div>
+      <h1>Gala y Dalí: musa, mánager y misterio
+        <!-- Reloj blando: se derrite con :hover -->
+        <svg class="reloj" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#1b1712" stroke-width="2.2" stroke-linecap="round"><circle cx="28" cy="28" r="22"></circle><path d="M28 14 L28 28 L38 33"></path><path d="M28 7 v3 M28 46 v3 M7 28 h3 M46 28 h3"></path></g></svg>
+      </h1>
+      <svg class="subrayado" viewBox="0 0 380 16" aria-hidden="true"><path d="M2 10 C 60 4, 120 15, 190 8 S 320 4, 378 11" fill="none" stroke="#1b1712" stroke-width="2.2" stroke-linecap="round"></path></svg>
+
+      <div class="portada">
+        <figure class="foto">
+          <img src="img/dali-gala.jpg" alt="Salvador Dalí y Gala, mejilla con mejilla, frente a una pintura con relojes blandos">
+          <figcaption>Fig. 1 — Dalí y Gala</figcaption>
+        </figure>
+        <div>
+          <p>Dalí y Gala: una investigación sobre un gran amor.</p>
+          <p>Es una de las parejas más unidas del arte, aunque su relación no fue convencional. Ella era su musa y él, su eterno amante. <a class="ref" href="https://www.sdpnoticias.com/estilo-de-vida/historia-amor-gala-dali.html">[sdpnoticias]</a></p>
+        </div>
+      </div>
+
+      <!-- ===================== Índice de capítulos ===================== -->
+      <h2>Capítulos</h2>
+      <nav class="fichas" aria-label="Capítulos">
+        <a class="ficha" href="#cap-1"><b>Capítulo 1</b><span>Los protagonistas</span></a>
+        <a class="ficha" href="#cap-2"><b>Capítulo 2</b><span>Cadaqués, agosto de 1929</span></a>
+        <a class="ficha" href="#cap-3"><b>Capítulo 3</b><span>Musa y socia</span></a>
+        <a class="ficha" href="#cap-4"><b>Capítulo 4</b><span>La boda secreta</span></a>
+        <a class="ficha" href="#cap-5"><b>Capítulo 5</b><span>Cartas y dibujos</span></a>
+        <a class="ficha" href="#cap-6"><b>Capítulo 6</b><span>El castillo de Púbol</span></a>
+        <a class="ficha" href="#cap-7"><b>Capítulo 7</b><span>La parte compleja</span></a>
+      </nav>
+
+      <!-- ===================== Capítulos ===================== -->
+      <section class="capitulo" id="cap-1">
+        <h2><span class="num">1</span>Los protagonistas</h2>
+        <p>Salvador Dalí (1904-1989) era un joven pintor surrealista catalán. Gala, nacida Helena Ivánovna Diákonova (1894-1982), era una rusa casada con el poeta francés Paul Éluard. <a class="ref" href="https://www.minutouno.com/historias-amor/gala-eluard-y-salvador-dali-n17234">[minutouno]</a></p>
+      </section>
+
+      <section class="capitulo" id="cap-2">
+        <h2><span class="num">2</span>Cadaqués, agosto de 1929</h2>
+        <p>Dalí invitó a Éluard a pasar unos días en Cadaqués. Éluard viajó con su esposa Gala y su hija Cécile, y se alojaron en el hotel Miramar. <a class="ref" href="https://www.lavanguardia.com/cultura/20161002/41720935816/la-nina-de-los-surrealistas.html">[lavanguardia]</a> Entre los invitados estaban Magritte y Buñuel. <a class="ref" href="https://www.sdpnoticias.com/estilo-de-vida/historia-amor-gala-dali.html">[sdpnoticias]</a></p>
+        <p>Dalí tenía 25 años y Gala era unos diez años mayor. <a class="ref" href="https://www.hola.com/actualidad/20260610906561/gala-musa-eterna-salvador-dali-sorprendentes-secretos-castillo-sarcofago/">[hola]</a> El amor surgió rápido, y desde entonces no se separaron hasta la muerte de ella, en junio de 1982. <a class="ref" href="https://www.salvador-dali.org/es/fundacion-dali/noticia/ultimas-adquisiciones-de-obra/">[salvador-dali]</a> Gala dejó a Éluard para quedarse con él. <a class="ref" href="https://www.hola.com/actualidad/20260610906561/gala-musa-eterna-salvador-dali-sorprendentes-secretos-castillo-sarcofago/">[hola]</a></p>
+        <p class="nota-pegada"><b>Dato curioso:</b> una de las crónicas la describe como el comienzo de «un proyecto de vida» con «inauditas complicidades creativas», más que una simple historia de amor. <a class="ref" href="https://elpais.com/diario/2004/03/28/cultura/1080428401_850215.html">[elpais]</a></p>
+      </section>
+
+      <section class="capitulo" id="cap-3">
+        <h2><span class="num">3</span>Musa y socia</h2>
+        <p>Gala no solo inspiró al pintor. Formaron un tándem en lo personal y profesional, en un matrimonio que duró 53 años. <a class="ref" href="https://www.hola.com/actualidad/20260610906561/gala-musa-eterna-salvador-dali-sorprendentes-secretos-castillo-sarcofago/">[hola]</a> Una fuente la presenta como una artista con «máscara de musa», para subrayar que fue más que eso. <a class="ref" href="https://historia.nationalgeographic.com.es/a/gala-carismatica-artista-mas-alla-dali_19560">[nationalgeographic]</a></p>
+      </section>
+
+      <section class="capitulo" id="cap-4">
+        <h2><span class="num">4</span>La boda secreta</h2>
+        <p>Se casaron en secreto por la Iglesia el 8 de agosto de 1958. <a class="ref" href="https://es.aleteia.org/2018/08/07/dali-y-gala-se-casaron-en-secreto-por-la-iglesia-un-8-de-agosto/">[aleteia]</a></p>
+      </section>
+
+      <section class="capitulo" id="cap-5">
+        <h2><span class="num">5</span>Cartas y dibujos</h2>
+        <p>Mantuvieron una intensa relación epistolar. Se escribían cartas con dibujos, y así mantuvieron viva la llama del amor. <a class="ref" href="https://historia.nationalgeographic.com.es/a/gala-carismatica-artista-mas-alla-dali_19560">[nationalgeographic]</a></p>
+      </section>
+
+      <section class="capitulo" id="cap-6">
+        <h2><span class="num">6</span>El castillo de Púbol</h2>
+        <p>En 1969, Dalí le regaló a Gala el castillo de Púbol. Fue su famosa «habitación propia», el espacio que Virginia Woolf reclamaba para las mujeres creativas. <a class="ref" href="https://historia.nationalgeographic.com.es/a/gala-carismatica-artista-mas-alla-dali_19560">[nationalgeographic]</a> Gala descansa allí, donde la enterraron en 1982. <a class="ref" href="https://www.lavanguardia.com/edicion-impresa/20180622/45331071830/gala-un-proyecto-propio.html">[lavanguardia]</a></p>
+      </section>
+
+      <section class="capitulo" id="cap-7">
+        <h2><span class="num">7</span>La parte compleja</h2>
+        <p>Su historia incluye controversia. Gala tuvo amantes, entre ellos Jeff Fenholt, intérprete de Jesucristo Superstar en Broadway. <a class="ref" href="https://es.scribd.com/document/517584634/Dali-y-Gala">[scribd]</a> Una crónica habla de «poliamor y voyerismo» en su vida privada. <a class="ref" href="https://www.latercera.com/culto/2022/05/11/poliamor-voyerismo-y-un-romance-imposible-viaje-al-habitat-privado-de-salvador-dali/">[latercera]</a> Antes de Dalí, Gala fue amante del pintor Max Ernst mientras seguía casada con Éluard. <a class="ref" href="https://www.sdpnoticias.com/estilo-de-vida/historia-amor-gala-dali.html">[sdpnoticias]</a></p>
+      </section>
+
+      <!-- ===================== Línea de tiempo ===================== -->
+      <h2>Línea de tiempo</h2>
+      <div class="tiempo">
+        <div class="hito"><strong>1929</strong><span>Se conocen en Cadaqués</span><a class="ref" href="https://www.salvador-dali.org/es/fundacion-dali/noticia/ultimas-adquisiciones-de-obra/">[salvador-dali]</a></div>
+        <div class="hito"><strong>1958</strong><span>Se casan por la Iglesia</span><a class="ref" href="https://es.aleteia.org/2018/08/07/dali-y-gala-se-casaron-en-secreto-por-la-iglesia-un-8-de-agosto/">[aleteia]</a></div>
+        <div class="hito"><strong>1969</strong><span>Dalí le regala el castillo de Púbol</span><a class="ref" href="https://historia.nationalgeographic.com.es/a/gala-carismatica-artista-mas-alla-dali_19560">[nationalgeographic]</a></div>
+        <div class="hito"><strong>1982</strong><span>Muere Gala; Dalí murió en 1989</span><a class="ref" href="https://www.salvador-dali.org/es/fundacion-dali/noticia/ultimas-adquisiciones-de-obra/">[salvador-dali]</a></div>
+      </div>
+
+      <!-- ===================== Conclusión ===================== -->
+      <h2>Conclusión</h2>
+      <p>Dalí y Gala no fueron una pareja de cuento, sino una alianza creativa sin reglas. Ella lo ayudó a convertirse en Dalí, y él la convirtió en la musa más famosa del siglo XX. Fue un gran amor, pero también un amor complejo.</p>
+
+      <div class="botones">
+        <a class="boton" href="#inicio"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 14 L9 8 L15 14 M3 9 L9 3 L15 9"></path></svg>Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Correa de cuero con hebilla dorada -->
+  <div class="correa" aria-hidden="true"><i class="puntada"></i><i class="remache"></i><i class="hebilla"></i><i class="lengueta"></i><i class="pasador"></i></div>
+</main>
+</body>
+</html>
