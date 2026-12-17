@@ -80,51 +80,19 @@
           </div>
         </div>
 
-        <!-- ===================== Cards BEM ===================== -->
-        <h2 class="hoja__subtitulo">Piezas clave</h2>
-        <div class="cards">
-          <article class="card">
-            <span class="card__badge card__badge--resistente">RESISTE MEJOR</span>
-            <h3 class="card__title">Hash (SHA-256)</h3>
-            <p class="card__description">Huella digital de 32 bytes que vincula los bloques y sostiene la minería de Bitcoin.</p>
-            <div class="card__actions">
-              <a class="card__button card__button--primary" href="#cap-1">Ver capítulo</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <span class="card__badge card__badge--alerta">VULNERABLE A SHOR</span>
-            <h3 class="card__title">Curvas elípticas (ECDSA)</h3>
-            <p class="card__description">Autorizan transacciones mediante firmas digitales sin revelar tu clave privada.</p>
-            <div class="card__actions">
-              <a class="card__button card__button--primary" href="#cap-3">Ver capítulo</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <span class="card__badge">EN DESARROLLO</span>
-            <h3 class="card__title">Criptografía Poscuántica</h3>
-            <p class="card__description">Nuevos esquemas como SHRINCS para blindar la red frente a futuros ordenadores cuánticos.</p>
-            <div class="card__actions">
-              <a class="card__button card__button--primary" href="#cap-6">Ver capítulo</a>
-              <button class="card__button card__button--disabled" disabled>Migración pendiente</button>
-            </div>
-          </article>
-        </div>
-
-        <!-- ===================== Índice de capítulos ===================== -->
+        <!-- ===================== Índice con pines rojos ===================== -->
         <h2 class="hoja__subtitulo">Capítulos</h2>
         <nav class="fichas" aria-label="Capítulos">
-          <a class="ficha" href="#cap-1"><b class="ficha__etiqueta">Capítulo 1</b><span class="ficha__titulo">Hash: la huella digital</span></a>
-          <a class="ficha" href="#cap-2"><b class="ficha__etiqueta">Capítulo 2</b><span class="ficha__titulo">Clave privada y pública</span></a>
-          <a class="ficha" href="#cap-3"><b class="ficha__etiqueta">Capítulo 3</b><span class="ficha__titulo">Firma digital</span></a>
-          <a class="ficha" href="#cap-4"><b class="ficha__etiqueta">Capítulo 4</b><span class="ficha__titulo">El mapa de la seguridad</span></a>
-          <a class="ficha" href="#cap-5"><b class="ficha__etiqueta">Capítulo 5</b><span class="ficha__titulo">La amenaza cuántica</span></a>
-          <a class="ficha" href="#cap-6"><b class="ficha__etiqueta">Capítulo 6</b><span class="ficha__titulo">La carrera poscuántica</span></a>
-          <a class="ficha" href="#cap-7"><b class="ficha__etiqueta">Capítulo 7</b><span class="ficha__titulo">Cosechar ahora, descifrar después</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-1"><b class="ficha__etiqueta">Capítulo 1</b><span class="ficha__titulo">Hash: la huella digital</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-2"><b class="ficha__etiqueta">Capítulo 2</b><span class="ficha__titulo">Clave privada y pública</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-3"><b class="ficha__etiqueta">Capítulo 3</b><span class="ficha__titulo">Firma digital</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-4"><b class="ficha__etiqueta">Capítulo 4</b><span class="ficha__titulo">El mapa de la seguridad</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-5"><b class="ficha__etiqueta">Capítulo 5</b><span class="ficha__titulo">La amenaza cuántica</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-6"><b class="ficha__etiqueta">Capítulo 6</b><span class="ficha__titulo">La carrera poscuántica</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-7"><b class="ficha__etiqueta">Capítulo 7</b><span class="ficha__titulo">Cosechar ahora, descifrar después</span></a>
         </nav>
 
-        <!-- ===================== Capítulos ===================== -->
+        <!-- ===================== Capítulo 1 ===================== -->
         <section class="capitulo" id="cap-1">
           <h2 class="capitulo__titulo"><span class="capitulo__num">1</span>Hash: la huella digital</h2>
           <ul class="capitulo__lista">
@@ -132,28 +100,40 @@
             <li class="capitulo__item">Con la misma entrada, siempre produce la misma salida.</li>
             <li class="capitulo__item">La minería de Bitcoin se apoya en SHA-256.</li>
           </ul>
-          <p class="nota-pegada">
-            <b class="nota-pegada__titulo">Para qué sirve:</b> vincula los bloques entre sí y permite detectar cualquier alteración del historial.
-          </p>
+          <div class="card card--verde card--pin-rojo">
+            <span class="card__badge card__badge--verde">INTEGRIDAD</span>
+            <h3 class="card__title">¿Para qué sirve el Hash?</h3>
+            <p class="card__description">Vincula los bloques entre sí y permite detectar cualquier alteración del historial de forma inmediata.</p>
+          </div>
         </section>
 
+        <!-- ===================== Capítulo 2 ===================== -->
         <section class="capitulo" id="cap-2">
           <h2 class="capitulo__titulo"><span class="capitulo__num">2</span>Clave privada y clave pública</h2>
           <p class="capitulo__texto">
             La criptografía asimétrica vincula la clave privada, que solo conoces tú, con la clave pública, que ve la red. Los usuarios usan sus claves privadas para autorizar transacciones.
           </p>
-          <p class="nota-pegada nota-pegada--dorada">
-            <b class="nota-pegada__titulo">Regla de oro:</b> quien controla la clave privada controla los fondos.
-          </p>
+          <div class="card card--dorada card--pin-rojo">
+            <span class="card__badge card__badge--rojo">REGLA DE ORO</span>
+            <h3 class="card__title">Control absoluto de fondos</h3>
+            <p class="card__description">Quien controla la clave privada controla los fondos. Si se pierde o se filtra, no hay banco que la recupere.</p>
+          </div>
         </section>
 
+        <!-- ===================== Capítulo 3 ===================== -->
         <section class="capitulo" id="cap-3">
           <h2 class="capitulo__titulo"><span class="capitulo__num">3</span>Firma digital</h2>
           <p class="capitulo__texto">
-            La firma demuestra que el titular de la clave privada autorizó una operación, sin revelar la clave. Bitcoin firma sus transacciones con la curva elíptica <code>secp256k1</code>. El proceso, en términos generales, es firmar el hash del mensaje con la clave privada.
+            La firma demuestra que el titular de la clave privada autorizó una operación, sin revelar la clave. Bitcoin firma sus transacciones con la curva elíptica <code>secp256k1</code>.
           </p>
+          <div class="card card--azul card--pin-rojo">
+            <span class="card__badge card__badge--azul">AUTENTICACIÓN</span>
+            <h3 class="card__title">Proceso de firma</h3>
+            <p class="card__description">En términos generales, consiste en firmar el hash del mensaje usando la clave privada para que la red lo valide con la pública.</p>
+          </div>
         </section>
 
+        <!-- ===================== Capítulo 4 ===================== -->
         <section class="capitulo" id="cap-4">
           <h2 class="capitulo__titulo"><span class="capitulo__num">4</span>El mapa de la seguridad</h2>
           <div class="tabla__contenedor">
@@ -169,59 +149,85 @@
                 <tr class="tabla__fila">
                   <td class="tabla__celda"><strong>Hash (SHA-256)</strong></td>
                   <td class="tabla__celda">Integridad y minería</td>
-                  <td class="tabla__celda"><span class="badge badge--resistente">Resiste mejor</span></td>
+                  <td class="tabla__celda"><span class="card__badge card__badge--verde">Resiste mejor</span></td>
                 </tr>
                 <tr class="tabla__fila">
                   <td class="tabla__celda"><strong>Curvas elípticas (ECDSA)</strong></td>
                   <td class="tabla__celda">Firmas de transacciones</td>
-                  <td class="tabla__celda"><span class="badge badge--vulnerable">Vulnerable al algoritmo de Shor</span></td>
+                  <td class="tabla__celda"><span class="card__badge card__badge--rojo">Vulnerable al algoritmo de Shor</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="capitulo__texto">
-            Los dos algoritmos cuánticos se confunden a menudo. <strong>Shor</strong> rompe las firmas de curva elíptica que autorizan gastos. <strong>Grover</strong> solo da una aceleración cuadrática, que no amenaza de forma significativa a la minería.
-          </p>
+          <div class="cards">
+            <div class="card card--roja card--pin-rojo">
+              <span class="card__badge card__badge--rojo">RIESGO ALTO</span>
+              <h3 class="card__title">Algoritmo de Shor</h3>
+              <p class="card__description">Rompe las firmas de curva elíptica que autorizan gastos en la red.</p>
+            </div>
+            <div class="card card--verde card--pin-rojo">
+              <span class="card__badge card__badge--verde">RIESGO BAJO</span>
+              <h3 class="card__title">Algoritmo de Grover</h3>
+              <p class="card__description">Solo da una aceleración cuadrática, lo que no amenaza de forma significativa a la minería.</p>
+            </div>
+          </div>
         </section>
 
+        <!-- ===================== Capítulo 5 ===================== -->
         <section class="capitulo" id="cap-5">
           <h2 class="capitulo__titulo"><span class="capitulo__num">5</span>La amenaza cuántica</h2>
           <p class="capitulo__texto">
             <strong>Lo que ocurre:</strong> un ordenador cuántico lo bastante potente podría falsificar firmas y gastar monedas que no son suyas. <strong>Hoy no existe:</strong> ninguna computadora cuántica actual puede romper esta criptografía.
           </p>
           <p class="capitulo__texto">
-            <strong>Plazos:</strong> una estimación de Clear Street habla de 10 a 15 años. La migración completa a criptografía poscuántica se estima en cinco a siete años.
-          </p>
-          <p class="capitulo__texto">
             <strong>Cifras recientes:</strong> una máquina tolerante a fallos tardaría unos 292 segundos en descifrar una clave privada, según un artículo que insiste en que ese hardware aún no existe. Otros investigadores mencionan casi cinco minutos.
           </p>
+          <div class="card card--roja card--pin-rojo">
+            <span class="card__badge card__badge--rojo">PLAZOS ESTIMADOS</span>
+            <h3 class="card__title">Ventana de transición</h3>
+            <p class="card__description">Clear Street estima entre 10 y 15 años para el riesgo real; la migración completa a criptografía poscuántica tomaría de 5 a 7 años.</p>
+          </div>
         </section>
 
+        <!-- ===================== Capítulo 6 ===================== -->
         <section class="capitulo" id="cap-6">
           <h2 class="capitulo__titulo"><span class="capitulo__num">6</span>La carrera poscuántica</h2>
           <ul class="capitulo__lista">
             <li class="capitulo__item">Ninguna de las veinte principales criptomonedas es plenamente poscuántica.</li>
             <li class="capitulo__item">Entre las propuestas están nuevos esquemas de firma, su integración en Bitcoin Script y un nuevo tipo de salida de transacción.</li>
             <li class="capitulo__item">Una opción citada son las firmas <strong>SHRINCS</strong>, basadas en hashes.</li>
-            <li class="capitulo__item">El obstáculo es la gobernanza: migrar Bitcoin exige un consenso amplio de la red, sin jerarquía que coordine.</li>
           </ul>
+          <div class="card card--morada card--pin-rojo">
+            <span class="card__badge card__badge--morado">GOBERNANZA</span>
+            <h3 class="card__title">El verdadero obstáculo</h3>
+            <p class="card__description">Migrar Bitcoin exige un consenso amplio de toda la red, sin una jerarquía central que coordine el cambio.</p>
+            <div class="card__actions">
+              <button class="card__button card__button--disabled" disabled>Migración en curso</button>
+            </div>
+          </div>
         </section>
 
+        <!-- ===================== Capítulo 7 ===================== -->
         <section class="capitulo" id="cap-7">
           <h2 class="capitulo__titulo"><span class="capitulo__num">7</span>«Cosechar ahora, descifrar después»</h2>
-          <p class="capitulo__texto">
-            Es un ataque en el que se almacenan datos hoy para descifrarlos cuando exista el hardware necesario. Para las criptomonedas, preocupa sobre todo que ciertas claves públicas ya expuestas puedan ser objetivo futuro.
-          </p>
+          <div class="card card--roja card--pin-rojo">
+            <span class="card__badge card__badge--rojo">ATAQUE FUTURO</span>
+            <h3 class="card__title">Almacenamiento pasivo de claves</h3>
+            <p class="card__description">Es un ataque en el que se almacenan datos hoy para descifrarlos cuando exista el hardware necesario. Preocupa sobre todo que ciertas claves públicas ya expuestas puedan ser objetivo futuro.</p>
+          </div>
         </section>
 
-        <!-- ===================== Conclusión ===================== -->
-        <h2 class="hoja__subtitulo">🏁 Conclusión</h2>
-        <p class="hoja__texto">
-          La criptografía es el notario invisible de la criptoeconomía: no pide confianza, pide matemáticas. Su punto débil futuro no está en el hash, sino en las firmas. Por ahora el riesgo es teórico, aunque el sector ya trabaja en la transición.
-        </p>
-        <p class="nota-pegada nota-pegada--dorada">
-          <b class="nota-pegada__titulo">Regla práctica:</b> protege tu clave privada como si fuera la llave de una caja fuerte sin cerrajero.
-        </p>
+        <!-- ===================== Conclusión con :hover ===================== -->
+        <footer class="conclusion">
+          <span class="card__badge card__badge--rojo">CIERRE DEL EXPEDIENTE</span>
+          <h2 class="conclusion__titulo">🏁 Conclusión</h2>
+          <p class="conclusion__texto">
+            La criptografía es el notario invisible de la criptoeconomía: no pide confianza, pide matemáticas. Su punto débil futuro no está en el hash, sino en las firmas. Por ahora el riesgo es teórico, aunque el sector ya trabaja en la transición.
+          </p>
+          <p class="conclusion__regla">
+            <strong>Regla práctica:</strong> protege tu clave privada como si fuera la llave de una caja fuerte sin cerrajero.
+          </p>
+        </footer>
 
         <div class="botones">
           <a class="boton" href="#inicio">
