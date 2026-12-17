@@ -1,24 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>BEM</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matemáticas con dinero — Cuaderno de Campo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
-    <h1>BEM: Block Element Modifier</h1>
+<body class="desk">
 
-    <!-- Ejemplo: Tarjeta de producto -->
-    <div class="card">
-        <h2 class="card__title">Producto 1</h2>
-        <p class="card__description">Descripción del producto 1</p>
-        <span class="card__badge">OFERTA</span>
-        <p class="card__price">$999</p>
-        <button class="card__button card__button--primary">Comprar</button>
-        <button class="card__button card__button_disabled">Agotado</button>
+  <main class="notebook">
+    <div class="notebook__stitching">
+      <article class="notebook__page">
+
+        <header class="notebook__header">
+          <p class="notebook__kicker">Expediente de Investigación · Criptografía en la criptoeconomía</p>
+          <h1 class="notebook__title">Matemáticas con dinero: la criptografía que sostiene a las criptomonedas</h1>
+          <p class="notebook__lead">
+            Las criptomonedas dependen de tres piezas criptográficas: funciones hash, claves públicas y privadas, y firmas digitales. Sin ellas, nadie podría demostrar que es dueño de unos fondos ni que una transacción es auténtica.
+          </p>
+        </header>
+
+        <figure class="notebook__figure">
+          <img class="notebook__image" src="Criptografía.jpg" alt="Mesa antigua de criptografía con máquina Enigma, criptex, lupa y manuscritos cifrados">
+          <figcaption class="notebook__caption">Fig. 1 — Instrumentos clásicos de cifrado: el linaje histórico detrás de la seguridad criptográfica moderna.</figcaption>
+        </figure>
+
+        <section class="chapter">
+          <h2 class="chapter__title">Capítulo 1 — Hash: la huella digital</h2>
+          <ul class="chapter__list">
+            <li class="chapter__item">Una función hash como <strong>SHA-256</strong> recibe datos de cualquier tamaño y devuelve un valor fijo de 32 bytes (64 caracteres hexadecimales).</li>
+            <li class="chapter__item">Con la misma entrada, siempre produce la misma salida.</li>
+            <li class="chapter__item">La minería de Bitcoin se apoya en SHA-256.</li>
+          </ul>
+          <p class="chapter__note chapter__note--gold">
+            <strong>Para qué sirve:</strong> vincula los bloques entre sí y permite detectar cualquier alteración del historial.
+          </p>
+        </section>
+
+        <section class="chapter">
+          <h2 class="chapter__title">Capítulo 2 — Clave privada y clave pública</h2>
+          <p class="chapter__text">
+            La criptografía asimétrica vincula la clave privada, que solo conoces tú, con la clave pública, que ve la red. Los usuarios usan sus claves privadas para autorizar transacciones.
+          </p>
+          <p class="chapter__note chapter__note--gold">
+            <strong>Regla de oro:</strong> quien controla la clave privada controla los fondos.
+          </p>
+        </section>
+
+        <section class="chapter">
+          <h2 class="chapter__title">Capítulo 3 — Firma digital</h2>
+          <p class="chapter__text">
+            La firma demuestra que el titular de la clave privada autorizó una operación, sin revelar la clave. Bitcoin firma sus transacciones con la curva elíptica <code>secp256k1</code>. El proceso, en términos generales, es firmar el hash del mensaje con la clave privada.
+          </p>
+        </section>
+
+        <section class="chapter">
+          <h2 class="chapter__title">Capítulo 4 — El mapa de la seguridad</h2>
+          <div class="security-table__wrapper">
+            <table class="security-table">
+              <thead class="security-table__head">
+                <tr class="security-table__row">
+                  <th class="security-table__cell security-table__cell--header">Pieza</th>
+                  <th class="security-table__cell security-table__cell--header">Función</th>
+                  <th class="security-table__cell security-table__cell--header">Frente a un ordenador cuántico</th>
+                </tr>
+              </thead>
+              <tbody class="security-table__body">
+                <tr class="security-table__row">
+                  <td class="security-table__cell"><strong>Hash (SHA-256)</strong></td>
+                  <td class="security-table__cell">Integridad y minería</td>
+                  <td class="security-table__cell">
+                    <span class="badge badge--resistant">Resiste mejor</span>
+                  </td>
+                </tr>
+                <tr class="security-table__row">
+                  <td class="security-table__cell"><strong>Curvas elípticas (ECDSA)</strong></td>
+                  <td class="security-table__cell">Firmas de transacciones</td>
+                  <td class="security-table__cell">
+                    <span class="badge badge--vulnerable">Vulnerable al algoritmo de Shor</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="chapter__text">
+            Los dos algoritmos cuánticos se confunden a menudo. <strong>Shor</strong> rompe las firmas de curva elíptica que autorizan gastos. <strong>Grover</strong> solo da una aceleración cuadrática, que no amenaza de forma significativa a la minería.
+          </p>
+        </section>
+
+        <section class="chapter">
+          <h2 class="chapter__title">Capítulo 5 — La amenaza cuántica</h2>
+          <p class="chapter__text">
+            <strong>Lo que ocurre:</strong> un ordenador cuántico lo bastante potente podría falsificar firmas y gastar monedas que no son suyas. <strong>Hoy no existe:</strong> ninguna computadora cuántica actual puede romper esta criptografía.
+          </p>
+          <p class="chapter__text">
+            <strong>Plazos:</strong> una estimación de Clear Street habla de 10 a 15 años. La migración completa a criptografía poscuántica se estima en cinco a siete años.
+          </p>
+          <p class="chapter__text">
+            <strong>Cifras recientes:</strong> una máquina tolerante a fallos tardaría unos 292 segundos en descifrar una clave privada, según un artículo que insiste en que ese hardware aún no existe. Otros investigadores mencionan casi cinco minutos.
+          </p>
+        </section>
+
+        <section class="chapter">
+          <h2 class="chapter__title">Capítulo 6 — La carrera poscuántica</h2>
+          <ul class="chapter__list">
+            <li class="chapter__item">Ninguna de las veinte principales criptomonedas es plenamente poscuántica.</li>
+            <li class="chapter__item">Entre las propuestas están nuevos esquemas de firma, su integración en Bitcoin Script y un nuevo tipo de salida de transacción.</li>
+            <li class="chapter__item">Una opción citada son las firmas <strong>SHRINCS</strong>, basadas en hashes.</li>
+            <li class="chapter__item">El obstáculo es la gobernanza: migrar Bitcoin exige un consenso amplio de la red, sin jerarquía que coordine.</li>
+          </ul>
+        </section>
+
+        <section class="chapter">
+          <h2 class="chapter__title">Capítulo 7 — «Cosechar ahora, descifrar después»</h2>
+          <p class="chapter__text">
+            Es un ataque en el que se almacenan datos hoy para descifrarlos cuando exista el hardware necesario. Para las criptomonedas, preocupa sobre todo que ciertas claves públicas ya expuestas puedan ser objetivo futuro.
+          </p>
+        </section>
+
+        <footer class="conclusion">
+          <h2 class="conclusion__title">🏁 Conclusión</h2>
+          <p class="conclusion__text">
+            La criptografía es el notario invisible de la criptoeconomía: no pide confianza, pide matemáticas. Su punto débil futuro no está en el hash, sino en las firmas. Por ahora el riesgo es teórico, aunque el sector ya trabaja en la transición.
+          </p>
+          <p class="conclusion__rule">
+            Como regla práctica: protege tu clave privada como si fuera la llave de una caja fuerte sin cerrajero.
+          </p>
+        </footer>
+
+      </article>
     </div>
-
+  </main>
 
 </body>
 </html>
