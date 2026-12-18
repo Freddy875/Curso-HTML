@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="sepia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aire en disputa — Cuaderno de Campo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="escritorio">
+
+  <main class="cuaderno">
+    <!-- Textura del cuero (fija en todos los temas) -->
+    <svg class="cuaderno__textura cuaderno__textura--cuero" aria-hidden="true" preserveAspectRatio="none">
+      <filter id="cuero">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"></feTurbulence>
+        <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.07  0 0 0 0.9 0"></feColorMatrix>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#cuero)"></rect>
+    </svg>
+    <svg class="cuaderno__textura cuaderno__textura--arrugas" aria-hidden="true" preserveAspectRatio="none">
+      <filter id="arrugascuero">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="3"></feTurbulence>
+        <feDiffuseLighting lighting-color="#ffffff" surfaceScale="3">
+          <feDistantLight azimuth="45" elevation="55"></feDistantLight>
+        </feDiffuseLighting>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#arrugascuero)"></rect>
+    </svg>
+    <div class="cuaderno__costura" aria-hidden="true"></div>
+
+    <div class="marco">
+      <div class="marco__fibra" aria-hidden="true"></div>
+
+      <article class="hoja">
+        <!-- Arrugas y grano del papel (varían según el tema en :root) -->
+        <svg class="hoja__textura hoja__textura--arrugas" aria-hidden="true" preserveAspectRatio="none">
+          <filter id="arrugas">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="5" seed="11"></feTurbulence>
+            <feDiffuseLighting lighting-color="#fff6e0" surfaceScale="2.6">
+              <feDistantLight azimuth="135" elevation="58"></feDistantLight>
+            </feDiffuseLighting>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#arrugas)"></rect>
+        </svg>
+        <svg class="hoja__textura hoja__textura--grano" aria-hidden="true" preserveAspectRatio="none">
+          <filter id="grano">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5"></feTurbulence>
+            <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.8 0"></feColorMatrix>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#grano)"></rect>
+        </svg>
+        <div class="hoja__cafe" aria-hidden="true"></div>
+
+        <!-- ===================== Encabezado y Selector de Papel ===================== -->
+        <header class="hoja__etiqueta" id="inicio">
+          <span>Hoja n.º 2 · La batalla del cuerpo contra las infecciones respiratorias</span>
+          <div class="temas" role="group" aria-label="Cambiar tipo de papel">
+            <button class="temas__boton" type="button" data-tema="blanco">Hoja blanca</button>
+            <button class="temas__boton" type="button" data-tema="crema">Crema amarillento</button>
+            <button class="temas__boton temas__boton--activo" type="button" data-tema="sepia">Sepia antiguo</button>
+          </div>
+        </header>
+
+        <h1 class="hoja__titulo">Aire en disputa: cómo defiende el cuerpo sus pulmones</h1>
+        <svg class="hoja__subrayado" viewBox="0 0 380 16" aria-hidden="true">
+          <path d="M2 10 C 60 4, 120 15, 190 8 S 320 4, 378 11" fill="none" stroke="#1b1712" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+
+        <div class="portada">
+          <figure class="foto">
+            <img class="foto__img" src="img/Pulmones inflamados con infección severa.png" alt="Ilustración anatómica de pulmones inflamados con infección respiratoria severa">
+            <figcaption class="foto__caption">Fig. 1 — Pulmones frente a una infección respiratoria severa</figcaption>
+          </figure>
+          <div class="portada__intro">
+            <p class="hoja__texto">
+              Cada respiración introduce microorganismos y partículas, y el aparato respiratorio tiene un <strong>sistema de defensa por capas</strong> que casi siempre los detiene antes de que causen una infección.
+            </p>
+          </div>
+        </div>
+
+        <!-- ===================== Índice con pines rojos ===================== -->
+        <h2 class="hoja__subtitulo">Capítulos</h2>
+        <nav class="fichas" aria-label="Capítulos">
+          <a class="ficha ficha--pin-rojo" href="#cap-1"><b class="ficha__etiqueta">Capítulo 1</b><span class="ficha__titulo">Primera línea: moco y cilios</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-2"><b class="ficha__etiqueta">Capítulo 2</b><span class="ficha__titulo">Macrófagos alveolares</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-3"><b class="ficha__etiqueta">Capítulo 3</b><span class="ficha__titulo">Más refuerzos</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-4"><b class="ficha__etiqueta">Capítulo 4</b><span class="ficha__titulo">Los invasores</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-5"><b class="ficha__etiqueta">Capítulo 5</b><span class="ficha__titulo">Cuando la defensa falla</span></a>
+          <a class="ficha ficha--pin-rojo" href="#cap-6"><b class="ficha__etiqueta">Capítulo 6</b><span class="ficha__titulo">Las vacunas como refuerzo</span></a>
+        </nav>
+
+        <!-- ===================== Capítulo 1 ===================== -->
+        <section class="capitulo" id="cap-1">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">1</span>Primera línea: moco y cilios</h2>
+          <ul class="capitulo__lista">
+            <li class="capitulo__item">Los cilios propulsan una capa líquida de mucosidad que recubre las vías respiratorias.</li>
+            <li class="capitulo__item">Esa capa atrapa microorganismos y partículas e impide que lleguen a los pulmones.</li>
+            <li class="capitulo__item">Lo atrapado se expulsa al toser o se arrastra hasta la boca y se traga.</li>
+          </ul>
+          <div class="card card--verde card--pin-rojo">
+            <span class="card__badge card__badge--verde">PRIMERA LÍNEA</span>
+            <h3 class="card__title">Escalera mucociliar</h3>
+            <p class="card__description">Este sistema se llama barrido o «escalera» mucociliar, y es la primera línea de defensa del epitelio respiratorio.</p>
+          </div>
+        </section>
+
+        <!-- ===================== Capítulo 2 ===================== -->
+        <section class="capitulo" id="cap-2">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">2</span>Segunda línea: macrófagos alveolares</h2>
+          <p class="capitulo__texto">
+            Si las partículas llegan a los alvéolos, intervienen los macrófagos alveolares, glóbulos blancos que buscan las partículas depositadas, las ingieren, las matan si están vivas y las digieren.
+          </p>
+          <div class="card card--azul card--pin-rojo">
+            <span class="card__badge card__badge--azul">VÍAS INFERIORES</span>
+            <h3 class="card__title">Centinelas del alvéolo</h3>
+            <p class="card__description">Son la primera defensa frente a todo aquello que logra alcanzar las vías respiratorias inferiores.</p>
+          </div>
+        </section>
+
+        <!-- ===================== Capítulo 3 ===================== -->
+        <section class="capitulo" id="cap-3">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">3</span>Más refuerzos</h2>
+          <p class="capitulo__texto">
+            Las células epiteliales, las células dendríticas y los macrófagos son los primeros puntos de control que detectan antígenos inhalados y activan respuestas inmunitarias.
+          </p>
+          <div class="card card--morada card--pin-rojo">
+            <span class="card__badge card__badge--morado">RESPUESTA INNATA</span>
+            <h3 class="card__title">Despliegue de emergencia</h3>
+            <p class="card__description">Los neutrófilos, las células dendríticas y otras células innatas detectan e intervienen frente a los patógenos que logran invadir.</p>
+          </div>
+        </section>
+
+        <!-- ===================== Capítulo 4 ===================== -->
+        <section class="capitulo" id="cap-4">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">4</span>Los invasores</h2>
+          <div class="cards">
+            <div class="card card--roja card--pin-rojo">
+              <span class="card__badge card__badge--rojo">VIRUS</span>
+              <h3 class="card__title">Influenza</h3>
+              <p class="card__description">Se caracteriza por fiebre de inicio repentino.</p>
+            </div>
+            <div class="card card--roja card--pin-rojo">
+              <span class="card__badge card__badge--rojo">VIRUS</span>
+              <h3 class="card__title">Virus sincicial respiratorio (VSR)</h3>
+              <p class="card__description">Es la causa más importante de bronquiolitis y neumonía.</p>
+            </div>
+            <div class="card card--dorada card--pin-rojo">
+              <span class="card__badge card__badge--rojo">INFECCIÓN</span>
+              <h3 class="card__title">Neumonía</h3>
+              <p class="card__description">Produce tos y dificultad para respirar (disnea).</p>
+            </div>
+            <div class="card card--morada card--pin-rojo">
+              <span class="card__badge card__badge--morado">BACTERIA</span>
+              <h3 class="card__title">Tuberculosis</h3>
+              <p class="card__description">La vacuna BCG protege contra sus formas meníngea y miliar en recién nacidos.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Capítulo 5 ===================== -->
+        <section class="capitulo" id="cap-5">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">5</span>Cuando la defensa falla</h2>
+          <p class="capitulo__texto">
+            La neumonía aparece cuando un microorganismo supera las defensas y llega a las vías respiratorias inferiores. El sistema inmune residente del pulmón es clave para evitar esa invasión.
+          </p>
+          <div class="card card--roja card--pin-rojo">
+            <span class="card__badge card__badge--rojo">FACTOR DE RIESGO</span>
+            <h3 class="card__title">Contaminación del aire</h3>
+            <p class="card__description">La contaminación del aire por partículas finas puede afectar estas defensas, según una revisión sobre inmunidad respiratoria.</p>
+          </div>
+        </section>
+
+        <!-- ===================== Capítulo 6 ===================== -->
+        <section class="capitulo" id="cap-6">
+          <h2 class="capitulo__titulo"><span class="capitulo__num">6</span>Las vacunas como refuerzo</h2>
+          <p class="capitulo__texto">
+            La vacuna contra la influenza protege contra la gripe estacional y las bronquitis y neumonías agudas por los virus de la influenza. Se aplica a niños, gestantes y adultos.
+          </p>
+          <div class="card card--verde card--pin-rojo">
+            <span class="card__badge card__badge--verde">PREVENCIÓN</span>
+            <h3 class="card__title">Esquema de protección</h3>
+            <p class="card__description">Además de la influenza estacional, en el esquema peruano figura también la vacuna BCG.</p>
+          </div>
+        </section>
+
+        <!-- ===================== Cuadro resumen ===================== -->
+        <h2 class="hoja__subtitulo">Cuadro resumen</h2>
+        <div class="tabla__contenedor">
+          <table class="tabla">
+            <thead class="tabla__encabezado">
+              <tr class="tabla__fila">
+                <th class="tabla__celda tabla__celda--titulo">Defensa</th>
+                <th class="tabla__celda tabla__celda--titulo">Qué hace</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="tabla__fila">
+                <td class="tabla__celda"><strong>Moco y cilios</strong></td>
+                <td class="tabla__celda">Atrapan y arrastran microbios</td>
+              </tr>
+              <tr class="tabla__fila">
+                <td class="tabla__celda"><strong>Tos</strong></td>
+                <td class="tabla__celda">Expulsa lo atrapado</td>
+              </tr>
+              <tr class="tabla__fila">
+                <td class="tabla__celda"><strong>Macrófagos alveolares</strong></td>
+                <td class="tabla__celda">Ingieren y destruyen lo que llega a los alvéolos</td>
+              </tr>
+              <tr class="tabla__fila">
+                <td class="tabla__celda"><strong>Células epiteliales y dendríticas</strong></td>
+                <td class="tabla__celda">Detectan antígenos y activan la respuesta</td>
+              </tr>
+              <tr class="tabla__fila">
+                <td class="tabla__celda"><strong>Vacunas</strong></td>
+                <td class="tabla__celda">Entrenan al sistema inmune de antemano</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ===================== Conclusión con :hover ===================== -->
+        <footer class="conclusion">
+          <span class="card__badge card__badge--rojo">CIERRE DEL EXPEDIENTE</span>
+          <h2 class="conclusion__titulo">🏁 Conclusión</h2>
+          <p class="conclusion__texto">
+            El aparato respiratorio funciona como una fortaleza con foso, guardias y un ejército de reserva. Casi todos los días gana la batalla sin que lo notemos.
+          </p>
+          <p class="conclusion__regla">
+            <strong>Señal de alerta:</strong> cuando pierde, aparecen la fiebre, la tos y la falta de aire, y es el momento de consultar a un profesional de salud.
+          </p>
+        </footer>
+
+        <div class="botones">
+          <a class="boton" href="#inicio">
+            <svg class="boton__icono" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M3 14 L9 8 L15 14 M3 9 L9 3 L15 9"></path>
+            </svg>
+            Volver al inicio
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Correa de cuero con hebilla dorada (siempre fija al centro derecho) -->
+    <div class="correa" aria-hidden="true">
+      <i class="correa__puntada"></i>
+      <i class="correa__remache"></i>
+      <i class="correa__hebilla"></i>
+      <i class="correa__lengueta"></i>
+      <i class="correa__pasador"></i>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
